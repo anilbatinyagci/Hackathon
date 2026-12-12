@@ -9,12 +9,19 @@ export const YAKIN_KM = 25
 // Haritada aranacak tamirci türü ve ekranda görünen adı (eşyanın kategorisine göre)
 const HARITA_ARAMALARI = {
   telefon: ['telefon tamircisi', 'telefon tamircilerini'],
+  bilgisayar: ['bilgisayar tamircisi', 'bilgisayar tamircilerini'],
   kulaklik: ['kulaklık tamiri', 'kulaklık tamircilerini'],
   'sarj-kablosu': ['telefon tamircisi', 'telefon tamircilerini'],
   'sarj-adaptoru': ['elektronik tamircisi', 'elektronik tamircilerini'],
+  'beyaz-esya': ['beyaz eşya servisi', 'beyaz eşya servislerini'],
+  'ev-aleti': ['elektrikli ev aletleri tamiri', 'ev aleti tamircilerini'],
+  tesisat: ['tesisatçı', 'tesisatçıları'],
+  elektrik: ['elektrikçi', 'elektrikçileri'],
+  mobilya: ['mobilya tamiri', 'mobilya tamircilerini'],
+  giyim: ['terzi', 'terzi ve kunduracıları'],
   bisiklet: ['bisiklet tamircisi', 'bisiklet tamircilerini'],
   scooter: ['elektrikli scooter tamiri', 'scooter tamircilerini'],
-  diger: ['elektronik tamircisi', 'elektronik tamircilerini'],
+  diger: ['tamirci', 'tamircileri'],
 }
 
 /** [haritada aranan, ekranda görünen] örnek: ['telefon tamircisi', 'telefon tamircilerini'] */

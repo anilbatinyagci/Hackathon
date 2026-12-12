@@ -13,9 +13,16 @@ Bütün dosyalarda eşya türü için **sadece** bu kimlikler kullanılır:
 | Kimlik | Eşya |
 |---|---|
 | `telefon` | Cep telefonu |
+| `bilgisayar` | Dizüstü/masaüstü bilgisayar, tablet, klavye, mouse, monitör, yazıcı, oyun konsolu |
 | `kulaklik` | Kablolu ya da kablosuz kulaklık |
 | `sarj-kablosu` | Şarj ve veri kablosu |
 | `sarj-adaptoru` | Şarj adaptörü (priz başlığı) |
+| `beyaz-esya` | Çamaşır/bulaşık makinesi, buzdolabı, fırın, ocak, klima |
+| `ev-aleti` | Süpürge, ütü, su ısıtıcı, saç kurutma makinesi, televizyon gibi küçük ev aletleri |
+| `tesisat` | Musluk, lavabo, gider, klozet, duş, su kaçağı, kombi ve petek |
+| `elektrik` | Priz, elektrik düğmesi, sigorta, lamba, uzatma kablosu |
+| `mobilya` | Dolap, masa, sandalye, yatak, raf, kapı, menteşe, kilit |
+| `giyim` | Giysi, fermuar, düğme, ayakkabı, çanta, bavul |
 | `bisiklet` | Bisiklet |
 | `scooter` | Elektrikli scooter |
 | `diger` | Listede olmayan her şey |

@@ -17,10 +17,10 @@ export default function EnYakinYer({ sonuc }) {
   // Usta gerektiren iş: konum gerekmez, tek dokunuşla harita açılır
   if (sonuc.zorluk === 'usta') {
     return (
-      <section className="en-yakin" aria-label="En yakın tamirci">
+      <section className="en-yakin" aria-label="En yakın usta">
         <a className="btn btn-secondary btn-lg" href={haritaAramaUrl(sonuc.kategori)} target="_blank" rel="noopener noreferrer">
           <IconPin />
-          En yakın tamirciye götür
+          En yakın ustaya götür
         </a>
         <p className="en-yakin-not">
           Harita çevrendeki {gorunenAd} gösterir. Faturalı ve garantili iş yapan bir yer seç.{ucret}
@@ -69,7 +69,7 @@ export default function EnYakinYer({ sonuc }) {
 
   const aciklama =
     secim.neden === 'konum-yok'
-      ? 'Konumuna ulaşılamadı. Harita, telefonunun konumuna göre en yakın tamircileri gösterir.'
+      ? 'Konumuna ulaşılamadı. Harita, telefonunun konumuna göre en yakın ustaları gösterir.'
       : `${YAKIN_KM} km içinde tamir buluşması yok${secim.enYakinKm != null ? ` (en yakını ${mesafeMetni(secim.enYakinKm)})` : ''}. Çevrendeki ${gorunenAd} haritada aç.`
 
   return (
@@ -77,7 +77,7 @@ export default function EnYakinYer({ sonuc }) {
       <p className="en-yakin-not">{aciklama}{ucret}</p>
       <a className="btn btn-primary" href={secim.url} target="_blank" rel="noopener noreferrer">
         <IconPin />
-        Haritada en yakın tamirciler
+        Haritada en yakın ustalar
       </a>
     </section>
   )

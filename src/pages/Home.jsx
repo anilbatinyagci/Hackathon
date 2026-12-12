@@ -24,7 +24,7 @@ const KATEGORILER = Object.entries(KATEGORI_ADLARI).map(([kimlik, ad]) => ({
 
 const RAKAMLAR = [
   { sayi: Object.keys(KATEGORI_ADLARI).length, ek: '', metin: 'eşya türü tanınıyor' },
-  { sayi: tamirciler.length, ek: '', metin: 'tamirci genç seni bekliyor' },
+  { sayi: tamirciler.length, ek: '', metin: 'gönüllü tamirci seni bekliyor' },
   { sayi: bulusmalar.length, ek: '', metin: 'tamir buluşması' },
   { sayi: 0, ek: ' TL', metin: 'ücret, üyelik yok' },
 ]
@@ -63,7 +63,7 @@ function SayanRakam({ hedef, ek }) {
   )
 }
 
-const ONERILER = ['Telefonum şarj olmuyor', 'Kulaklığın bir tarafı çalışmıyor', 'Bisiklet lastiğim patladı']
+const ONERILER = ['Musluk damlatıyor', 'Çamaşır makinesi suyu boşaltmıyor', 'Telefonum şarj olmuyor']
 
 const OZELLIKLER = [
   {
@@ -72,16 +72,16 @@ const OZELLIKLER = [
     baslik: 'Fotoğrafla teşhis',
     metin: 'Fotoğrafını çek, yapay zeka eşyayı ve arızayı bulsun, gerekirse kısa sorular sorsun.',
     dugme: 'Teşhise başla',
-    ikonlar: ['telefon', 'kulaklik', 'sarj-adaptoru'],
+    ikonlar: ['telefon', 'tesisat', 'mobilya'],
     tema: 'yesil',
   },
   {
     to: '/yardim',
-    rozet: `${tamirciler.length} tamirci genç · ${bulusmalar.length} buluşma`,
+    rozet: `${tamirciler.length} gönüllü · ${bulusmalar.length} buluşma`,
     baslik: 'Yalnız onarma',
-    metin: 'Zor arızalarda yakınındaki tamirden anlayan gençlerle ve tamir buluşmalarıyla tanış.',
+    metin: 'Zor arızalarda yakınındaki gönüllülere, tamir buluşmalarına ya da doğru ustaya ulaş.',
     dugme: 'Yardım bul',
-    ikonlar: ['bisiklet', 'scooter'],
+    ikonlar: ['beyaz-esya', 'bisiklet'],
     tema: 'sari',
   },
   {
@@ -90,28 +90,30 @@ const OZELLIKLER = [
     baslik: 'Etkini gör',
     metin: 'Her tamir cebinde kalan parayı, çöpe gitmeyen eşyayı ve önlenen karbonu biriktirir.',
     dugme: 'Etki panelim',
-    ikonlar: ['sarj-kablosu', 'diger'],
+    ikonlar: ['giyim', 'bilgisayar'],
     tema: 'koyu',
   },
 ]
 
 // Giriş altındaki kayan şerit: Onar'ın yardım ettiği tipik arızalar
 const ARIZALAR = [
-  'Kopan kulaklık kablosu',
+  'Damlatan musluk',
   'Şarj almayan telefon',
+  'Kapağı sarkan dolap',
+  'Suyu boşaltmayan çamaşır makinesi',
+  'Tuşu çıkan klavye',
+  'Tıkanan lavabo',
+  'Kayan fermuar',
   'Patlak bisiklet lastiği',
-  'Paslanmış zincir',
-  'Cızırdayan hoparlör',
-  'Gevşek şarj kablosu',
-  'Kayan bisiklet freni',
-  'Tıkanmış kulaklık ızgarası',
+  'Sallanan sandalye',
+  'Kopan kulaklık kablosu',
 ]
 
 const ADIMLAR = [
   { icon: IconCamera, baslik: 'Fotoğrafını çek', metin: 'Bozuk eşyanın fotoğrafını çek, istersen sorunu bir cümleyle anlat.' },
   { icon: IconQuestion, baslik: 'Birkaç soruya cevap ver', metin: 'Yapay zeka bir tamirci gibi kısa sorular sorar, arızayı netleştirir.' },
   { icon: IconWrench, baslik: 'Kendin onar', metin: 'Kolay arızalarda fotoğraflı, sade Türkçe adım adım rehber alırsın.' },
-  { icon: IconPeople, baslik: 'Ya da yardım al', metin: 'Zor arızalarda yakınındaki tamirden anlayan gençlerle buluşursun.' },
+  { icon: IconPeople, baslik: 'Ya da yardım al', metin: 'Zor arızalarda seni yakınındaki gönüllülere ya da doğru ustaya götürürüz.' },
 ]
 
 export default function Home() {
@@ -123,15 +125,15 @@ export default function Home() {
           <div className="ana-giris-metin">
             <p className="eyebrow">
               <IconLeaf />
-              Gençler için yapay zeka destekli tamir
+              Bozulan her şey için yapay zeka destekli tamir
             </p>
             <h1 className="kelimeli" aria-label="Atma, onar.">
               <span aria-hidden="true" style={{ '--i': 0 }}>Atma,</span>{' '}
               <span aria-hidden="true" style={{ '--i': 1 }}>onar.</span>
             </h1>
             <p className="lead">
-              Bozulan kulaklığın, şarj olmayan telefonun ya da patlak bisiklet lastiğin çöpe gitmesin. Fotoğrafını
-              çek; arızayı birlikte bulalım, adım adım onaralım.
+              Damlatan musluk, kapağı sarkan dolap, şarj olmayan telefon… Evde ne bozulursa fotoğrafını çek;
+              arızayı birlikte bulalım, adım adım onaralım ya da seni doğru ustaya götürelim.
             </p>
             <AramaKutusu oneriler={ONERILER} />
             <div className="ana-eylemler">
@@ -259,9 +261,9 @@ export default function Home() {
             <article className="ana-yol gorun">
               <span className="ana-yol-ikon ana-yol-ikon-sari"><IconPeople /></span>
               <h3>Yardım al</h3>
-              <p>Usta işi arızalarda seni yakınındaki tamirden anlayan gençlere ve tamir buluşmalarına yönlendiririz.</p>
+              <p>Usta işi arızalarda seni yakınındaki gönüllülere, tamir buluşmalarına ya da haritada doğru ustaya (tesisatçı, elektrikçi, servis) götürürüz.</p>
               <ul>
-                <li><IconCheck />Yakınındaki tamirci gençler</li>
+                <li><IconCheck />Tek dokunuşla en yakın usta</li>
                 <li><IconCheck />Tamir kafeler ve kampüs buluşmaları</li>
               </ul>
             </article>

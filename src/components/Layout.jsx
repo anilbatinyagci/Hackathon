@@ -89,7 +89,7 @@ export default function Layout() {
             <h2>Uygulama</h2>
             <ul>
               <li><Link to="/teshis">Fotoğrafla teşhis</Link></li>
-              <li><Link to="/yardim">Tamirci gençler</Link></li>
+              <li><Link to="/yardim">Gönüllü tamirciler</Link></li>
               <li><Link to="/yardim">Tamir buluşmaları</Link></li>
               <li><Link to="/etki">Etki panelim</Link></li>
             </ul>

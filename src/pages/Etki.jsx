@@ -160,7 +160,7 @@ export default function Etki() {
       const ekAtik = kgBicimle(Number(katsayi?.ortalamaAgirlikKg) || 0)
       const ekKarbon = kgBicimle(Number(katsayi?.uretimKarbonuKg) || 0, 1)
       setBildirim((onceki) =>
-        onceki || `Harika! ${son.esya || kategoriAdi(son.kategori)} etkine eklendi (+${ekTL}, +${ekAtik} e-atık, +${ekKarbon} CO₂).`,
+        onceki || `Harika! ${son.esya || kategoriAdi(son.kategori)} etkine eklendi (+${ekTL}, +${ekAtik} atık, +${ekKarbon} CO₂).`,
       )
     }
   }, [katsayiHaritasi])
@@ -281,7 +281,7 @@ export default function Etki() {
     const ekTL = tlBicimle(Number(katsayi?.yeniFiyatiTL) || 0)
     const ekAtik = kgBicimle(Number(katsayi?.ortalamaAgirlikKg) || 0)
     const ekKarbon = kgBicimle(Number(katsayi?.uretimKarbonuKg) || 0, 1)
-    setBildirim(`${temizEsya} kaydedildi: +${ekTL}, +${ekAtik} e-atık, +${ekKarbon} CO₂ önlendi.`)
+    setBildirim(`${temizEsya} kaydedildi: +${ekTL}, +${ekAtik} atık, +${ekKarbon} CO₂ önlendi.`)
   }
 
   function yardimiOnarildiIsaretle(kayit) {
@@ -309,7 +309,7 @@ export default function Etki() {
     const ekTL = tlBicimle(Number(katsayi?.yeniFiyatiTL) || 0)
     const ekAtik = kgBicimle(Number(katsayi?.ortalamaAgirlikKg) || 0)
     const ekKarbon = kgBicimle(Number(katsayi?.uretimKarbonuKg) || 0, 1)
-    setBildirim(`${ad} onarıldı olarak eklendi: +${ekTL}, +${ekAtik} e-atık, +${ekKarbon} CO₂ önlendi.`)
+    setBildirim(`${ad} onarıldı olarak eklendi: +${ekTL}, +${ekAtik} atık, +${ekKarbon} CO₂ önlendi.`)
   }
 
   function aktifTeshisiKapat() {
@@ -338,7 +338,7 @@ export default function Etki() {
         <div>
           <h1>Etkim</h1>
           <p className="lead">
-            Çöpe atmadan onardığın her eşya cebinde para, doğada önlenen elektronik atık ve karbon olarak birikir.
+            Çöpe atmadan onardığın her eşya cebinde kalan para, önlenen atık ve karbon olarak birikir.
           </p>
         </div>
         {yardimKayitlari.length > 0 && (
@@ -409,7 +409,7 @@ export default function Etki() {
         </article>
 
         <article className="card etki-kpi-kart">
-          <span className="etki-kpi-etiket">Önlenen elektronik atık</span>
+          <span className="etki-kpi-etiket">Önlenen atık</span>
           <strong className="etki-kpi-deger">{kgBicimle(toplamEtki.atikKg)}</strong>
           <span className="etki-kpi-alt">Çöpe gitmeyen donanım ağırlığı</span>
         </article>
