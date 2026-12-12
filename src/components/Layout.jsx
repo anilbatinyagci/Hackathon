@@ -1,5 +1,5 @@
-import { NavLink, Outlet, Link } from 'react-router-dom'
-import { IconHome, IconCamera, IconPeople, IconLeaf } from './Icons.jsx'
+import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
+import { IconHome, IconCamera, IconPeople, IconLeaf, OnarLogo } from './Icons.jsx'
 
 const NAV = [
   { to: '/', label: 'Ana sayfa', icon: IconHome, end: true },
@@ -9,12 +9,15 @@ const NAV = [
 ]
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  const anaSayfa = pathname === '/'
+
   return (
     <div className="app">
       <header className="topbar">
         <div className="topbar-inner">
           <Link to="/" className="brand" aria-label="Onar ana sayfa">
-            <img src="/favicon.svg" alt="" width="32" height="32" />
+            <OnarLogo />
             <span>Onar</span>
           </Link>
           <nav className="topnav" aria-label="Ana menü">
@@ -24,12 +27,28 @@ export default function Layout() {
               </NavLink>
             ))}
           </nav>
+          {pathname !== '/teshis' && (
+            <Link to="/teshis" className="btn btn-primary topbar-cta">
+              <IconCamera />
+              Teşhis et
+            </Link>
+          )}
         </div>
       </header>
 
-      <main className="content">
+      <main className={`content${anaSayfa ? ' genis' : ''}`}>
         <Outlet />
       </main>
+
+      <footer className="altbilgi">
+        <div className="altbilgi-ic">
+          <Link to="/" className="brand" aria-label="Onar ana sayfa">
+            <OnarLogo />
+            <span>Onar</span>
+          </Link>
+          <p>Atma, onar. Yapay zeka ile sürdürülebilir bir gelecek için.</p>
+        </div>
+      </footer>
 
       <nav className="bottomnav" aria-label="Alt menü">
         {NAV.map(({ to, label, icon: Icon, end }) => (

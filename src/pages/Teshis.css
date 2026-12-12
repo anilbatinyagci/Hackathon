@@ -1,12 +1,51 @@
 /* Teşhis ekranı · sahibi: Yiğit */
 
+.teshis-duzen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .teshis-duzen { grid-template-columns: minmax(0, 1fr) 280px; }
+}
+
 .teshis-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-4);
-  margin-top: var(--s-5);
-  max-width: 560px;
 }
+
+.teshis-ipuclari { display: grid; gap: var(--s-4); }
+.teshis-ipuclari h2 { display: flex; align-items: center; gap: var(--s-2); font-size: 1rem; }
+.teshis-ipuclari h2 svg { width: 20px; height: 20px; color: var(--c-primary); }
+
+.teshis-ipuclari ul {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--c-text-muted);
+  font-size: 0.92rem;
+}
+
+.teshis-ipuclari li { display: flex; gap: 10px; align-items: flex-start; }
+
+.teshis-ipuclari li svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: var(--r-sm);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.teshis-ipucu-guvenlik { background: var(--c-accent-soft); border-color: rgb(242 165 22 / 30%); }
+.teshis-ipucu-guvenlik h2 svg { color: var(--c-accent); }
+.teshis-ipucu-guvenlik p { margin: 0; font-size: 0.92rem; }
 
 .foto-cerceve img {
   display: block;
@@ -388,4 +427,10 @@
 .durum {
   margin: var(--s-3) 0 0;
   color: var(--c-text-muted);
+}
+
+/* Soru ve sonuç aşamasında sayfa tek, ortalanmış sütun olur */
+.page.teshis:not(:has(.teshis-duzen)) {
+  max-width: 560px;
+  margin-inline: auto;
 }

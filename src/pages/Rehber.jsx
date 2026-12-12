@@ -6,9 +6,15 @@ import { tamirKaydet } from '../lib/tamirKayitlari.js'
 import { ApiHatasi } from '../lib/api.js'
 import { IconCamera, IconPeople, IconWrench, IconLeaf } from '../components/Icons.jsx'
 import TakildimPaneli from '../components/TakildimPaneli.jsx'
+import OnarYukleniyor from '../components/OnarYukleniyor.jsx'
 import './Rehber.css'
 
-const BEKLEME_MESAJLARI = ['iFixit\'te rehber aranıyor…', 'En uygun rehber seçiliyor…', 'Sade Türkçeye çevriliyor…', 'Neredeyse hazır…']
+const BEKLEME_MESAJLARI = [
+  'Arızana uygun tamir yöntemleri aranıyor',
+  'En kolay ve güvenli yol seçiliyor',
+  'Adımlar sade Türkçeye çevriliyor',
+  'Son kontroller yapılıyor',
+]
 const ZORLUK_ADI = { kolay: 'Kolay', orta: 'Orta', zor: 'Zor' }
 
 export default function Rehber() {
@@ -16,7 +22,6 @@ export default function Rehber() {
   const [rehber, setRehber] = useState(() => (teshis ? kayitliRehber(teshis) : null))
   const [adim, setAdim] = useState(() => (teshis ? kayitliAdim(teshis) : -1))
   const [yukleniyor, setYukleniyor] = useState(false)
-  const [beklemeSirasi, setBeklemeSirasi] = useState(0)
   const [hata, setHata] = useState('')
 
   const uygun = teshis?.fotografUygun && teshis.zorluk !== 'usta'
@@ -40,13 +45,6 @@ export default function Rehber() {
     istendi.current = true
     yukle()
   }, [])
-
-  useEffect(() => {
-    if (!yukleniyor) return
-    setBeklemeSirasi(0)
-    const z = setInterval(() => setBeklemeSirasi((s) => Math.min(s + 1, BEKLEME_MESAJLARI.length - 1)), 2000)
-    return () => clearInterval(z)
-  }, [yukleniyor])
 
   function adimaGit(yeni) {
     setAdim(yeni)
@@ -99,10 +97,8 @@ export default function Rehber() {
             <button type="button" className="btn btn-primary btn-lg" onClick={yukle}>Tekrar dene</button>
           </div>
         ) : (
-          <div className="card rehber-yukleniyor" role="status">
-            <span className="donen donen-koyu" aria-hidden="true" />
-            <p>{BEKLEME_MESAJLARI[beklemeSirasi]}</p>
-            <div className="iskelet" aria-hidden="true"><span /><span /><span /></div>
+          <div className="card rehber-yukleniyor">
+            <OnarYukleniyor baslik="Tamir rehberin hazırlanıyor" asamalar={BEKLEME_MESAJLARI} />
           </div>
         )}
       </Sayfa>
