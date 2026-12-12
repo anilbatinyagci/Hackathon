@@ -5,6 +5,7 @@ import { ApiHatasi } from '../lib/api.js'
 import { IconCamera } from '../components/Icons.jsx'
 import TeshisSonucu from '../components/TeshisSonucu.jsx'
 import TeshisSorusu from '../components/TeshisSorusu.jsx'
+import { useKamera } from '../components/Kamera.jsx'
 import './Teshis.css'
 
 const ACIKLAMA_SINIRI = 300
@@ -30,6 +31,7 @@ export default function Teshis() {
   const [cevapBekleniyor, setCevapBekleniyor] = useState(false)
   const [soruHatasi, setSoruHatasi] = useState('')
   const guncel = yanitlar.at(-1)
+  const kamera = useKamera((dosya) => dosyaIsle(dosya), kameraGirdisi, galeriGirdisi)
 
   // Teşhis sürerken bekleme mesajını değiştir
   useEffect(() => {
@@ -42,10 +44,13 @@ export default function Teshis() {
     return () => clearInterval(zamanlayici)
   }, [teshisEdiliyor])
 
-  async function dosyaSecildi(olay) {
+  function dosyaSecildi(olay) {
     const dosya = olay.target.files?.[0]
     olay.target.value = '' // aynı fotoğraf tekrar seçilebilsin
-    if (!dosya) return
+    if (dosya) dosyaIsle(dosya)
+  }
+
+  async function dosyaIsle(dosya) {
     setHata('')
     setHazirlaniyor(true)
     try {
@@ -169,6 +174,7 @@ export default function Teshis() {
         hidden
       />
       <input ref={galeriGirdisi} type="file" accept="image/*" onChange={dosyaSecildi} hidden />
+      {kamera.pencere}
 
       <form onSubmit={teshisEt} className="teshis-form">
         {fotograf ? (
@@ -179,7 +185,7 @@ export default function Teshis() {
             </div>
             {!teshisEdiliyor && (
               <figcaption>
-                <button type="button" className="btn btn-secondary" onClick={() => kameraGirdisi.current.click()}>
+                <button type="button" className="btn btn-secondary" onClick={kamera.ac}>
                   Yeniden çek
                 </button>
                 <button type="button" className="btn btn-secondary" onClick={() => galeriGirdisi.current.click()}>
@@ -200,7 +206,7 @@ export default function Teshis() {
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={() => kameraGirdisi.current.click()}
+                onClick={kamera.ac}
                 disabled={hazirlaniyor}
               >
                 <IconCamera />
