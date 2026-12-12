@@ -1,24 +1,112 @@
 [
   {
     "id": "t1",
-    "ad": "Örnek: Deniz K.",
+    "ad": "Deniz K.",
     "sehir": "İstanbul",
     "semt": "Kadıköy",
     "konum": { "lat": 40.9903, "lng": 29.029 },
-    "beceriler": ["telefon", "kulaklik", "sarj-kablosu"],
-    "puan": 4.8,
-    "tamirSayisi": 23,
-    "hakkinda": "Örnek kayıt. Arda gerçek örnek verilerle değiştirecek."
+    "beceriler": ["telefon", "sarj-kablosu", "sarj-adaptoru"],
+    "puan": 4.9,
+    "tamirSayisi": 24,
+    "hakkinda": "USB-C şarj girişi temizliği, kablo kopukluğu testi ve makaronlama yaparım. Hafta içi 18.00 sonrası ve cumartesi öğleden sonra müsaitim."
   },
   {
     "id": "t2",
-    "ad": "Örnek: Ece T.",
+    "ad": "Mert A.",
     "sehir": "İstanbul",
     "semt": "Beşiktaş",
     "konum": { "lat": 41.0422, "lng": 29.0083 },
     "beceriler": ["bisiklet", "scooter"],
+    "puan": 4.7,
+    "tamirSayisi": 18,
+    "hakkinda": "İç lastik yama ve değişimi, fren ayarı, scooter lastik ve fren kontrolü. Salı ve perşembe 17.30–20.30 arası kampüs çevresinde buluşabiliriz."
+  },
+  {
+    "id": "t3",
+    "ad": "Zeynep T.",
+    "sehir": "Ankara",
+    "semt": "Çankaya",
+    "konum": { "lat": 39.9179, "lng": 32.8627 },
+    "beceriler": ["kulaklik", "telefon"],
+    "puan": 4.8,
+    "tamirSayisi": 15,
+    "hakkinda": "Kulaklık ızgarası temizliği, şarj kutusu pin bakımı, telefon hoparlör ve mikrofon temizliği. Hafta sonu 12.00–17.00 arası müsaitim."
+  },
+  {
+    "id": "t4",
+    "ad": "Emre S.",
+    "sehir": "İzmir",
+    "semt": "Bornova",
+    "konum": { "lat": 38.4697, "lng": 27.2211 },
+    "beceriler": ["sarj-kablosu", "kulaklik"],
+    "puan": 4.5,
+    "tamirSayisi": 9,
+    "hakkinda": "Şarj kablosu ucu onarımı ve lehim, kablo bükülme koruması, kulaklık eşleştirme. Pazartesi, çarşamba ve cuma 16.00–19.30 arası uygunum."
+  },
+  {
+    "id": "t5",
+    "ad": "İrem B.",
+    "sehir": "Bursa",
+    "semt": "Nilüfer",
+    "konum": { "lat": 40.2132, "lng": 28.985 },
+    "beceriler": ["bisiklet"],
+    "puan": 4.8,
+    "tamirSayisi": 16,
+    "hakkinda": "Vites teli ve aktarıcı ayarı, zincir temizliği ve yağlama, jant kontrolü. Cumartesi ve pazar 10.00–14.00 arası müsaitim."
+  },
+  {
+    "id": "t6",
+    "ad": "Caner Y.",
+    "sehir": "İstanbul",
+    "semt": "Üsküdar",
+    "konum": { "lat": 41.023, "lng": 29.015 },
+    "beceriler": ["scooter", "sarj-adaptoru"],
     "puan": 4.6,
+    "tamirSayisi": 12,
+    "hakkinda": "Scooter katlama mekanizması ve gidon boşluğu ayarı, şarj portu ve adaptör kontrolü. Hafta içi 19.00–21.00 arası çevrim içi ya da yakında buluşabiliriz."
+  },
+  {
+    "id": "t7",
+    "ad": "Selin D.",
+    "sehir": "İzmir",
+    "semt": "Karşıyaka",
+    "konum": { "lat": 38.4594, "lng": 27.115 },
+    "beceriler": ["telefon", "kulaklik"],
+    "puan": 4.4,
+    "tamirSayisi": 7,
+    "hakkinda": "Şarj girişinden toz ve tiftik çıkarma, Bluetooth kulaklık ses dengesi kontrolü. Çarşamba öğleden sonra ve cumartesi müsaitim."
+  },
+  {
+    "id": "t8",
+    "ad": "Burak E.",
+    "sehir": "İstanbul",
+    "semt": "Bakırköy",
+    "konum": { "lat": 40.98, "lng": 28.872 },
+    "beceriler": ["scooter", "bisiklet"],
+    "puan": 4.3,
+    "tamirSayisi": 6,
+    "hakkinda": "Scooter lastik ve fren balatası kontrolü, bisiklet pedal ve sele montajı. Hafta sonu 13.00–18.00 arası uygunum."
+  },
+  {
+    "id": "t9",
+    "ad": "Ayşe N.",
+    "sehir": "Ankara",
+    "semt": "Yenimahalle",
+    "konum": { "lat": 39.97, "lng": 32.81 },
+    "beceriler": ["sarj-adaptoru", "sarj-kablosu", "telefon"],
+    "puan": 4.7,
     "tamirSayisi": 11,
-    "hakkinda": "Örnek kayıt. Arda gerçek örnek verilerle değiştirecek."
+    "hakkinda": "Multimetreyle adaptör çıkış kontrolü, kablodaki temassızlık noktasını bulma. Hafta içi 17.00–19.30 arası öğrenci topluluğu masasındayım."
+  },
+  {
+    "id": "t10",
+    "ad": "Kaan Ö.",
+    "sehir": "İstanbul",
+    "semt": "Ataşehir",
+    "konum": { "lat": 40.9833, "lng": 29.1167 },
+    "beceriler": ["kulaklik", "scooter"],
+    "puan": 4.2,
+    "tamirSayisi": 4,
+    "hakkinda": "Kulaklık şarj kutusu ve kontak temizliği, scooter far ve zil bağlantısı. Pazar 14.00–18.00 arası müsaitim."
   }
 ]
