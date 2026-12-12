@@ -1,5 +1,10 @@
 [
-  { "okul": "Örnek Üniversitesi A", "sehir": "İstanbul", "tamirSayisi": 128 },
-  { "okul": "Örnek Üniversitesi B", "sehir": "Ankara", "tamirSayisi": 96 },
-  { "okul": "Örnek Üniversitesi C", "sehir": "İzmir", "tamirSayisi": 74 }
+  { "okul": "Karabük Üniversitesi", "sehir": "Karabük", "tamirSayisi": 142 },
+  { "okul": "İstanbul Teknik Üniversitesi", "sehir": "İstanbul", "tamirSayisi": 128 },
+  { "okul": "Orta Doğu Teknik Üniversitesi", "sehir": "Ankara", "tamirSayisi": 115 },
+  { "okul": "TED Üniversitesi", "sehir": "Ankara", "tamirSayisi": 96 },
+  { "okul": "Bursa Uludağ Üniversitesi", "sehir": "Bursa", "tamirSayisi": 84 },
+  { "okul": "Ege Üniversitesi", "sehir": "İzmir", "tamirSayisi": 74 },
+  { "okul": "Yıldız Teknik Üniversitesi", "sehir": "İstanbul", "tamirSayisi": 69 },
+  { "okul": "Hacettepe Üniversitesi", "sehir": "Ankara", "tamirSayisi": 58 }
 ]
