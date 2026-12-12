@@ -31,8 +31,8 @@
 | G-01 | [ ] Depo ayarları: main'in korunması kontrol edilir (gizli depoda olmuyorsa ekip kuralı ya da depoyu açık yapma kararı). Herkesin erişimi doğrulanır. | Anıl | – | Dört kişi de depoya dal açıp PR açabiliyor |
 | G-02 | [ ] Depo, Yiğit'in Netlify hesabına bağlanır. Depo Anıl'ın olduğu için Netlify'ın depoya erişim isteğini **Anıl onaylar**. Ücretsiz planda başkalarının PR'ları yayımlanabiliyor ve PR önizleme adresi oluşuyor mu kontrol edilir. **Proje bittiğinde yapılacak** (Saat 28–30 civarı, son kontrolden önce). O zamana kadar herkes kendi bilgisayarında dener. | Yiğit (onay: Anıl) | G-01 | main canlı adreste açılıyor |
 | G-03 | [ ] Yapay zeka anahtarı: Google Gemini ücretsiz planından anahtar alınır (**alındı**). Organizatörlere yapay zeka kredisi soruldu: **kredi yok**, ücretsiz planla devam. Anahtar sadece Netlify ayarlarına ve gizli ayar dosyasına girilir. Hiçbir dosyaya, sohbete ya da PR'a yazılmaz. | Yiğit | G-02 (Netlify'a girmek için) | Anahtar Netlify'da tanımlı |
-| G-04 | [ ] Uygulama iskeleti: boş ama çalışan web uygulaması, ana sayfa, ekranlar arası geçiş, ortak tasarım kuralları | Yiğit | – | Boş uygulama bilgisayarda çalışıyor, telefon ve bilgisayar ekran boyutlarında düzgün görünüyor. |
-| G-05 | [ ] Ekip kuralları dosyası: kod yazarken uyulacak sade kurallar (gereksiz kütüphane yok, sadece isteneni yaz vb.) | Yiğit | – | Dosya depoda |
+| G-04 | [x] Uygulama iskeleti: boş ama çalışan web uygulaması, ana sayfa, ekranlar arası geçiş, ortak tasarım kuralları | Yiğit | – | Boş uygulama bilgisayarda çalışıyor, telefon ve bilgisayar ekran boyutlarında düzgün görünüyor. |
+| G-05 | [x] Ekip kuralları dosyası: kod yazarken uyulacak sade kurallar (gereksiz kütüphane yok, sadece isteneni yaz vb.) | Yiğit | – | Dosya depoda |
 
 ### Yapay zeka çekirdeği (Saat 2–10)
 
