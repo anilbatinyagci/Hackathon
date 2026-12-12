@@ -211,6 +211,7 @@ export default function Teshis() {
   }
 
   // Soru ve sonuç ekranları: solda içerik, sağda eşyanın döndürülebilir 3D modeli
+  // Onay ekranında (ekSinif verilince) eşya henüz kesinleşmediği için genel sorunlar gösterilmez
   const ikiliDuzen = (teshis, baslik, icerik, ekSinif = '') => (
     <section className={`page teshis teshis-ikili ${ekSinif}`.trim()}>
       <div className="teshis-ikili-baslik">{baslik}</div>
@@ -219,7 +220,7 @@ export default function Teshis() {
       </aside>
       <div className="teshis-ikili-icerik">
         {icerik}
-        <KronikArizalar kronik={kronik} />
+        <KronikArizalar kronik={kronik} teshis={ekSinif ? null : teshis} />
       </div>
     </section>
   )
