@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
+import { OnarLogo } from './Icons.jsx'
 import './Acilis.css'
 
-// Site ilk açıldığında (oturumda bir kez) kısa açılış animasyonu:
-// logo çizilir, yaprak açar, "Onar" yazısı yükselir, perde yukarı kalkar.
+// Site ilk açıldığında (oturumda bir kez) yükleme ekranı:
+// arkada sayfa koyu perdenin altından seçilir, ortada logo ışıltıyla nabız gibi atar,
+// altında yükleme çubuğu kayar. Sayfa yüklenince ekran yavaşça kaybolur.
 // Hareket azaltma tercihi olanlara gösterilmez; tıklayınca ya da tuşa basınca geçilir.
 const GORULDU = 'onar.acilisGoruldu'
-const PERDE_KALKAR_MS = 1900
-const BITER_MS = 2600
+const EN_AZ_MS = 1400 // çok hızlı yüklemede bile logo görünsün
+const EN_FAZLA_MS = 3500 // yavaş bağlantıda genci bekletmesin
+const KAYBOLMA_MS = 700
 
 function gosterilsinMi() {
   try {
@@ -19,36 +22,36 @@ function gosterilsinMi() {
 }
 
 export default function Acilis() {
-  const [durum, setDurum] = useState(() => (gosterilsinMi() ? 'oynuyor' : 'bitti'))
+  const [durum, setDurum] = useState(() => (gosterilsinMi() ? 'yukleniyor' : 'bitti'))
 
   useEffect(() => {
-    if (durum === 'bitti') return
+    if (durum !== 'yukleniyor') return undefined
     const kok = document.documentElement
     kok.classList.add('acilis-var')
-    const kalk = () => {
+    const baslangic = performance.now()
+    let bitti = false
+    const kaybol = () => {
+      if (bitti) return
+      bitti = true
       kok.classList.remove('acilis-var')
-      setDurum((d) => (d === 'bitti' ? d : 'kalkiyor'))
+      setDurum('kayboluyor')
     }
-    const t1 = setTimeout(kalk, PERDE_KALKAR_MS)
-    const t2 = setTimeout(() => setDurum('bitti'), BITER_MS)
-    const gec = () => {
-      clearTimeout(t1)
-      kalk()
-    }
-    window.addEventListener('keydown', gec, { once: true })
+    const yuklendi = () => setTimeout(kaybol, Math.max(0, EN_AZ_MS - (performance.now() - baslangic)))
+    if (document.readyState === 'complete') yuklendi()
+    else window.addEventListener('load', yuklendi, { once: true })
+    const sinir = setTimeout(kaybol, EN_FAZLA_MS)
+    window.addEventListener('keydown', kaybol, { once: true })
     return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
-      window.removeEventListener('keydown', gec)
+      clearTimeout(sinir)
+      window.removeEventListener('load', yuklendi)
+      window.removeEventListener('keydown', kaybol)
       kok.classList.remove('acilis-var')
     }
-    // sadece ilk açılışta bir kez kurulur
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [durum])
 
   useEffect(() => {
-    if (durum !== 'kalkiyor') return
-    const t = setTimeout(() => setDurum('bitti'), 700)
+    if (durum !== 'kayboluyor') return undefined
+    const t = setTimeout(() => setDurum('bitti'), KAYBOLMA_MS)
     return () => clearTimeout(t)
   }, [durum])
 
@@ -56,29 +59,17 @@ export default function Acilis() {
 
   return (
     <div
-      className={`acilis${durum === 'kalkiyor' ? ' kalkiyor' : ''}`}
+      className={`acilis${durum === 'kayboluyor' ? ' kayboluyor' : ''}`}
       aria-hidden="true"
       onClick={() => {
         document.documentElement.classList.remove('acilis-var')
-        setDurum('kalkiyor')
+        setDurum('kayboluyor')
       }}
     >
-      <div className="acilis-isik" />
-      <div className="acilis-orta">
-        <svg className="acilis-logo" viewBox="0 0 40 40">
-          <rect className="acilis-kare" width="40" height="40" rx="11" />
-          <path className="acilis-yay" d="M28.4 15A10 10 0 1 0 30 20" pathLength="1" />
-          <path className="acilis-yaprak" d="M27.6 15.6c-.6-4.6 2.2-7.6 6.6-8.2.3 4.5-2.4 7.6-6.6 8.2z" />
-          <circle className="acilis-nokta" cx="20" cy="20" r="3" />
-        </svg>
-        <p className="acilis-ad">
-          {'Onar'.split('').map((h, i) => (
-            <span key={i} style={{ '--i': i }}>{h}</span>
-          ))}
-        </p>
-        <p className="acilis-slogan">Atma, onar.</p>
-        <span className="acilis-cizgi" />
+      <div className="acilis-logo">
+        <OnarLogo className="acilis-logo-svg" />
       </div>
+      <span className="acilis-cubuk" />
     </div>
   )
 }

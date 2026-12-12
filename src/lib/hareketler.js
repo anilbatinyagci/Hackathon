@@ -107,7 +107,11 @@ function fareKur() {
       const r = kart.getBoundingClientRect()
       const x = (e.clientX - r.left) / r.width
       const y = (e.clientY - r.top) / r.height
-      kart.style.transform = `perspective(900px) rotateX(${(0.5 - y) * EGIM_DERECE}deg) rotateY(${(x - 0.5) * EGIM_DERECE}deg) translateY(-6px)`
+      // Bazı kartlar üzerine gelince büyür (CSS'te --egil-buyut, örnek: kategori kutucukları)
+      if (kart.dataset.buyut === undefined) {
+        kart.dataset.buyut = parseFloat(getComputedStyle(kart).getPropertyValue('--egil-buyut')) || 1
+      }
+      kart.style.transform = `perspective(900px) rotateX(${(0.5 - y) * EGIM_DERECE}deg) rotateY(${(x - 0.5) * EGIM_DERECE}deg) translateY(-6px) scale(${kart.dataset.buyut})`
       kart.style.setProperty('--isik-x', `${e.clientX - r.left}px`)
       kart.style.setProperty('--isik-y', `${e.clientY - r.top}px`)
       // Işık ::after ile çizilir; kart ::after'ı başka iş için kullanıyorsa ışık eklenmez

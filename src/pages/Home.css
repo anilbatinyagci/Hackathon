@@ -131,6 +131,7 @@
 .ornek {
   position: relative;
   justify-self: center;
+  color: var(--c-text); /* koyu giriş bölümünün beyaz yazı rengi beyaz kartlara geçmesin */
   width: min(330px, 86%);
   margin-block: var(--s-4);
 }

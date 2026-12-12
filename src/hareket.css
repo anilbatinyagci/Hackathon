@@ -298,3 +298,16 @@ details[open]::details-content { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .belir-bekle { opacity: 1; transform: none; }
 }
+
+/* Kategori kutucukları: üzerine gelince büyür (fareyle eğilirken de, src/lib/hareketler.js) */
+.ana-kategori {
+  --egil-buyut: 1.08;
+  position: relative;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.3s, transform 0.3s var(--yaylan);
+}
+
+.ana-kategori:hover,
+.ana-kategori:focus-visible {
+  z-index: 2;
+  transform: translateY(-6px) scale(1.08);
+}
