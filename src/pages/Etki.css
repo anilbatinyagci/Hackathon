@@ -634,3 +634,39 @@
   color: var(--c-text-muted);
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================
+   Gösterişli katman (Yiğit, ortak tasarım geçişi)
+   ========================================================== */
+
+.etki-kpi-kart { position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.etki-kpi-kart:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -22px rgb(11 122 85 / 45%); }
+
+.etki-kpi-kart::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--r-full);
+  background: radial-gradient(closest-side, rgb(11 122 85 / 14%), transparent);
+  pointer-events: none;
+}
+
+.etki-kpi-deger {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--g-vurgu);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.etki-kpi-vurgu {
+  background:
+    linear-gradient(140deg, color-mix(in srgb, var(--c-primary-soft) 70%, var(--c-surface)), var(--c-surface)) padding-box,
+    var(--g-vurgu) border-box;
+  border: 2px solid transparent;
+}

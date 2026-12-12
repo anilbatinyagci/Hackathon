@@ -524,3 +524,128 @@
 
 .urun-3d figcaption strong { font-family: var(--font-display); font-size: 1.05rem; }
 .urun-3d figcaption span { color: var(--c-text-muted); font-size: 0.85rem; }
+
+/* ==========================================================
+   Gösterişli katman (teşhis)
+   ========================================================== */
+
+/* Fotoğraf seçme kutusu: ışıklı zemin, kesikli yeşil kenar, nabız atan ikon */
+.card.foto-sec {
+  border: 2px dashed rgb(11 122 85 / 35%);
+  background:
+    radial-gradient(70% 80% at 50% 0%, var(--c-primary-soft), transparent 70%),
+    var(--c-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card.foto-sec:hover { border-color: var(--c-primary); box-shadow: 0 20px 40px -24px rgb(11 122 85 / 50%); }
+
+.foto-sec-ikon {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  background: var(--g-ana);
+  color: #fff;
+  box-shadow: var(--parilti);
+}
+
+.foto-sec-ikon svg { width: 32px; height: 32px; }
+
+.foto-sec-ikon::before,
+.foto-sec-ikon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--c-primary);
+  animation: nabiz 2.4s ease-out infinite;
+}
+
+.foto-sec-ikon::after { animation-delay: 1.2s; }
+
+@keyframes nabiz {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+.foto-sec-baslik { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+
+/* İpucu kartlarındaki ikonlar */
+.teshis-ipuclari li svg { color: #fff; background: var(--g-ana); box-shadow: var(--parilti); }
+
+/* Sonuç kartı: üstte degrade şerit */
+.card.sonuc { position: relative; overflow: hidden; }
+.card.sonuc::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--g-vurgu);
+}
+
+.sonuc-kategori {
+  justify-self: start;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  background: var(--c-primary-soft);
+}
+
+/* Eminlik çubuğu: degrade ve üzerinden geçen parıltı */
+.eminlik-cubuk span,
+.soru-tahmin .eminlik-cubuk span {
+  position: relative;
+  overflow: hidden;
+  background: var(--g-vurgu);
+}
+
+.eminlik-cubuk span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent);
+  animation: cubuk-parilti 2.2s ease-in-out infinite;
+}
+
+@keyframes cubuk-parilti {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* Zorluk kutuları */
+.zorluk { border-left-width: 5px; box-shadow: 0 10px 24px -18px rgb(16 36 28 / 40%); }
+.zorluk-kolay { background: linear-gradient(120deg, var(--c-primary-soft), var(--c-surface)); }
+.zorluk-orta { background: linear-gradient(120deg, var(--c-accent-soft), var(--c-surface)); }
+.zorluk-zor { background: linear-gradient(120deg, var(--c-danger-soft), var(--c-surface)); }
+
+/* Fiyat kutuları */
+.fiyatlar div { border: 1px solid var(--c-border); transition: transform 0.2s; }
+.fiyatlar div:hover { transform: translateY(-2px); }
+.fiyat-tasarruf { background: var(--g-ana) !important; border-color: transparent !important; box-shadow: var(--parilti); }
+.fiyat-tasarruf dt { color: rgb(255 255 255 / 80%); }
+.fiyat-tasarruf dd { color: #fff; }
+
+/* Soru seçenekleri */
+.btn.secenek { transition: border-color 0.15s, background-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+.btn.secenek:hover:not(:disabled) { transform: translateX(4px); box-shadow: -4px 0 0 var(--c-primary); }
+
+/* 3D model alanı: daha derin sahne */
+.urun-3d-alan {
+  background:
+    radial-gradient(60% 50% at 50% 38%, rgb(11 122 85 / 16%), transparent 75%),
+    radial-gradient(40% 30% at 80% 90%, rgb(242 165 22 / 14%), transparent 75%),
+    linear-gradient(180deg, var(--c-surface), var(--c-bg));
+}
+
+.urun-3d figcaption strong {
+  background: var(--g-baslik);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-sec-ikon::before,
+  .foto-sec-ikon::after,
+  .eminlik-cubuk span::after { animation: none; display: none; }
+}
