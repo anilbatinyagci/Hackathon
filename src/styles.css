@@ -11,6 +11,8 @@
   --c-primary-soft: #ccfbf1;   /* açık zemin, rozet */
   --c-accent: #f59e0b;         /* vurgu: uyarı, dikkat */
   --c-danger: #dc2626;         /* hata, tehlike uyarısı */
+  --c-danger-soft: #fef2f2;    /* hata kutusu zemini */
+  --c-accent-soft: #fef3c7;    /* dikkat kutusu zemini */
   --c-text: #0f172a;
   --c-text-muted: #475569;
   --c-bg: #f8fafc;
@@ -205,6 +207,11 @@ svg { display: block; }
 }
 .btn-secondary:hover { background: var(--c-bg); }
 
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn-lg { min-height: 56px; font-size: 1.05rem; width: 100%; }
 
 @media (min-width: 768px) {
@@ -239,6 +246,18 @@ svg { display: block; }
 
 .page.center { text-align: center; padding-top: var(--s-7); }
 .page.center .lead { margin-inline: auto; }
+
+/* Uyarı kutuları: hata, bilgi, dikkat */
+.uyari {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  font-weight: 600;
+}
+
+.uyari-hata { background: var(--c-danger-soft); color: var(--c-danger); }
+.uyari-bilgi { background: var(--c-primary-soft); color: var(--c-primary-dark); }
+.uyari-dikkat { background: var(--c-accent-soft); color: var(--c-text); }
 
 /* Yapım aşamasındaki ekranlar */
 .placeholder {
