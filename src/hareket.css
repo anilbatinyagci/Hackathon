@@ -1,0 +1,157 @@
+/* Hareket katmanı: sayfa geçişleri ve ölçülü mikro animasyonlar.
+   Hepsi kısa (0,2-0,6 sn) ve "hareketi azalt" tercihinde kapanır. */
+
+:root {
+  --yumusak: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --yaylan: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* ---------- Sayfa geçişi ---------- */
+/* Fill "backwards": animasyon bitince transform kalmaz (sabit konumlu pencereler bozulmasın) */
+.sayfa-gecis { animation: sayfa-gir 0.5s var(--yumusak) backwards; }
+
+@keyframes sayfa-gir {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Sayfanın ilk bölümleri sırayla yükselir */
+.sayfa-gecis > * > :not(.gorun):nth-child(-n + 8) { animation: oge-gir 0.55s var(--yumusak) backwards; }
+.sayfa-gecis > * > :nth-child(2) { animation-delay: 0.06s; }
+.sayfa-gecis > * > :nth-child(3) { animation-delay: 0.12s; }
+.sayfa-gecis > * > :nth-child(4) { animation-delay: 0.18s; }
+.sayfa-gecis > * > :nth-child(5) { animation-delay: 0.24s; }
+.sayfa-gecis > * > :nth-child(6) { animation-delay: 0.3s; }
+.sayfa-gecis > * > :nth-child(7) { animation-delay: 0.34s; }
+.sayfa-gecis > * > :nth-child(8) { animation-delay: 0.38s; }
+
+@keyframes oge-gir {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/* Sayfa değişince üstte kayan ince çizgi */
+.gecis-cizgi {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--g-vurgu);
+  transform-origin: left;
+  pointer-events: none;
+  animation: gecis-cizgi 0.7s var(--yumusak) forwards;
+}
+
+@keyframes gecis-cizgi {
+  0% { transform: scaleX(0); opacity: 1; }
+  70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ---------- Menü ---------- */
+.topnav a { transition: color 0.2s, background-color 0.2s, transform 0.2s; }
+.topnav a.active { animation: menu-sec 0.35s var(--yaylan); }
+
+@keyframes menu-sec {
+  from { transform: scale(0.88); }
+}
+
+.bottomnav a.active svg { animation: ikon-zipla 0.45s var(--yaylan); }
+
+@keyframes ikon-zipla {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-5px) scale(1.12); }
+}
+
+.topbar { transition: box-shadow 0.3s, background-color 0.3s; }
+
+/* ---------- Düğmeler ve kartlar ---------- */
+/* Kartların kendi geçişleri sayfa CSS'lerinde; burada sadece giriş animasyonları var */
+.btn { transition: transform 0.18s var(--yumusak), box-shadow 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s, filter 0.2s; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+
+/* Teşhis: soru, sonuç ve kronik arıza kartları değişince yumuşak gelir */
+.soru-kart,
+.soru-durum,
+.sonuc,
+.foto-onizleme,
+.uyari,
+[role='tabpanel'] { animation: kart-gir 0.45s var(--yumusak) backwards; }
+
+@keyframes kart-gir {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+}
+
+.soru-kart button:nth-of-type(1) { animation: oge-gir 0.4s 0.08s var(--yumusak) backwards; }
+.soru-kart button:nth-of-type(2) { animation: oge-gir 0.4s 0.14s var(--yumusak) backwards; }
+.soru-kart button:nth-of-type(3) { animation: oge-gir 0.4s 0.2s var(--yumusak) backwards; }
+.soru-kart button:nth-of-type(4) { animation: oge-gir 0.4s 0.26s var(--yumusak) backwards; }
+
+/* Sonuç kartının bölümleri sırayla */
+.sonuc > :nth-child(-n + 8) { animation: oge-gir 0.45s var(--yumusak) backwards; }
+.sonuc > :nth-child(2) { animation-delay: 0.08s; }
+.sonuc > :nth-child(3) { animation-delay: 0.14s; }
+.sonuc > :nth-child(4) { animation-delay: 0.2s; }
+.sonuc > :nth-child(5) { animation-delay: 0.26s; }
+.sonuc > :nth-child(6) { animation-delay: 0.32s; }
+.sonuc > :nth-child(7) { animation-delay: 0.38s; }
+.sonuc > :nth-child(8) { animation-delay: 0.44s; }
+
+/* Eminlik ve ilerleme çubukları dolarak gelir */
+.eminlik-cubuk span { transform-origin: left; animation: cubuk-dol 0.9s 0.2s var(--yumusak) backwards; transition: width 0.6s var(--yumusak); }
+.rehber-ilerleme span { transition: width 0.5s var(--yumusak); }
+
+@keyframes cubuk-dol {
+  from { transform: scaleX(0); }
+}
+
+/* Rehber adımı değişince yandan kayarak gelir */
+.rehber-adim { animation: adim-gir 0.4s var(--yumusak) backwards; }
+
+@keyframes adim-gir {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+.rehber-adim img { animation: gorsel-gir 0.6s 0.1s var(--yumusak) backwards; }
+
+@keyframes gorsel-gir {
+  from { opacity: 0; transform: scale(1.03); }
+}
+
+/* Liste öğeleri (etiketler, rozetler) sırayla */
+.etiketler li { animation: oge-gir 0.35s var(--yumusak) backwards; }
+.etiketler li:nth-child(2) { animation-delay: 0.05s; }
+.etiketler li:nth-child(3) { animation-delay: 0.1s; }
+.etiketler li:nth-child(4) { animation-delay: 0.15s; }
+.etiketler li:nth-child(n + 5) { animation-delay: 0.2s; }
+
+/* Hata ve uyarı kutusu dikkat çekmek için hafifçe sallanır */
+.uyari-hata { animation: salla 0.4s ease-in-out; }
+
+@keyframes salla {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* Altbilgi sütunları görünür olunca belirir */
+@supports (animation-timeline: view()) {
+  .altbilgi-ic > * {
+    animation: oge-gir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* ---------- Hareketi azalt ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

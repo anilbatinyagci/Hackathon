@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { IconHome, IconCamera, IconPeople, IconLeaf, IconShield, OnarLogo } from './Icons.jsx'
 import AramaKutusu from './AramaKutusu.jsx'
+import Acilis from './Acilis.jsx'
 
 const NAV = [
   { to: '/', label: 'Ana sayfa', icon: IconHome, end: true },
@@ -10,11 +12,23 @@ const NAV = [
 ]
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const anaSayfa = pathname === '/'
+
+  // Sayfa değişince en üstten başla (bağlantı bir bölümü gösteriyorsa oraya git)
+  useEffect(() => {
+    if (hash) {
+      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }))
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash])
 
   return (
     <div className="app">
+      <Acilis />
+      {/* İlk yüklemede (key "default") değil, sayfalar arası geçişte görünür */}
+      {key !== 'default' && <span key={pathname} className="gecis-cizgi" aria-hidden="true" />}
       <header className="topbar">
         <div className="topbar-inner">
           <Link to="/" className="brand" aria-label="Onar ana sayfa">
@@ -43,7 +57,9 @@ export default function Layout() {
       </header>
 
       <main className={`content${anaSayfa ? ' genis' : ''}`}>
-        <Outlet />
+        <div key={pathname} className="sayfa-gecis">
+          <Outlet />
+        </div>
       </main>
 
       <footer className="altbilgi">

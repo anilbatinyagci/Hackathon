@@ -175,7 +175,7 @@ export default function Rehber() {
       <div className="rehber-ilerleme" aria-hidden="true">
         <span style={{ width: `${((adim + 1) / toplam) * 100}%` }} />
       </div>
-      <article className="card rehber-adim" aria-live="polite">
+      <article key={adim} className="card rehber-adim" aria-live="polite">
         <p className="rehber-adim-no">Adım {adim + 1} <span>/ {toplam}</span></p>
         {a.gorsel && <img src={a.gorsel} alt={`Adım ${adim + 1} fotoğrafı`} loading="lazy" />}
         <p className="rehber-adim-metin">{a.metin}</p>
