@@ -10,7 +10,7 @@ import { rehberAdaylari, rehberMetni } from '../lib/ifixit.mjs'
 const ZORLUKLAR = ['kolay', 'orta', 'zor']
 const EN_FAZLA_ADIM = 15
 
-const SISTEM = `Sen Türkiye'de gençlere tamir öğreten, sabırlı ve dikkatli bir ustasın.
+const SISTEM = `Sen Türkiye'de insanlara (elektronikten mobilyaya, musluktan giysiye) tamir öğreten, sabırlı ve dikkatli bir ustasın.
 Sana bir eşyanın teşhisi ve iFixit sitesinden bulunmuş İngilizce tamir rehberleri gelir.
 
 GÖREVİN

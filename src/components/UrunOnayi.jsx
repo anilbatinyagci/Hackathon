@@ -6,12 +6,34 @@ import { IconCheck } from './Icons.jsx'
 // Elle giriş alanlarındaki örnekler (kategoriye göre)
 const ORNEKLER = {
   telefon: ['Samsung', 'Galaxy A54'],
+  bilgisayar: ['Lenovo', 'IdeaPad 3'],
   kulaklik: ['JBL', 'Tune 520BT'],
   'sarj-kablosu': ['Anker', 'USB-C kablo'],
   'sarj-adaptoru': ['Xiaomi', '33W adaptör'],
   bisiklet: ['Bianchi', 'Spillo Rubino'],
+  'beyaz-esya': ['Arçelik', '9 kg çamaşır makinesi'],
+  'ev-aleti': ['Philips', 'Su ısıtıcı'],
+  tesisat: ['Artema', 'Mutfak bataryası'],
+  elektrik: ['Viko', 'Topraklı priz'],
+  mobilya: ['IKEA', 'PAX dolap'],
+  giyim: ['Nike', 'Air Force 1'],
   scooter: ['Xiaomi', 'Mi Scooter 3'],
   diger: ['Apple', 'Watch Series 9'],
+}
+
+// Geniş kategorilerde eşyanın adı da sorulur (Mobilya: dolap mı masa mı?)
+const ADI_GEREKLI = new Set(['bilgisayar', 'beyaz-esya', 'ev-aleti', 'tesisat', 'elektrik', 'mobilya', 'giyim', 'diger'])
+
+// Eşya adı alanındaki örnek
+const ESYA_ORNEKLERI = {
+  bilgisayar: 'Klavye',
+  'beyaz-esya': 'Çamaşır makinesi',
+  'ev-aleti': 'Elektrikli süpürge',
+  tesisat: 'Lavabo musluğu',
+  elektrik: 'Tavan lambası',
+  mobilya: 'Gardırop kapağı',
+  giyim: 'Mont fermuarı',
+  diger: 'Akıllı saat',
 }
 
 /**
@@ -20,13 +42,13 @@ const ORNEKLER = {
  */
 export default function UrunOnayi({ tahmin, elleMi, setElleMi, bekleniyor, hata, onayla, elleGir }) {
   const [kategori, setKategori] = useState(tahmin.kategori)
-  const [esya, setEsya] = useState(tahmin.kategori === 'diger' ? tahmin.esya : '')
+  const [esya, setEsya] = useState(ADI_GEREKLI.has(tahmin.kategori) ? tahmin.esya : '')
   const [marka, setMarka] = useState(tahmin.marka !== 'Bilinmiyor' ? tahmin.marka : '')
   const [model, setModel] = useState(tahmin.model ?? '')
   const ad = esyaAdi(tahmin)
   const genelAd = ad !== tahmin.esya && tahmin.esya
   const [markaOrnek, modelOrnek] = ORNEKLER[kategori] ?? ORNEKLER.diger
-  const esyaGerekli = kategori === 'diger'
+  const esyaGerekli = ADI_GEREKLI.has(kategori)
 
   function gonder(olay) {
     olay.preventDefault()
@@ -86,7 +108,7 @@ export default function UrunOnayi({ tahmin, elleMi, setElleMi, bekleniyor, hata,
           <input
             value={esya}
             onChange={(e) => setEsya(e.target.value.slice(0, 40))}
-            placeholder="Örnek: Akıllı saat"
+            placeholder={`Örnek: ${ESYA_ORNEKLERI[kategori] ?? ESYA_ORNEKLERI.diger}`}
             required
             disabled={bekleniyor}
           />
