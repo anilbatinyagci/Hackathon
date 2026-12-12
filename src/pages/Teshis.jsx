@@ -6,6 +6,7 @@ import { ApiHatasi } from '../lib/api.js'
 import { IconCamera, IconSpark, IconCheck, IconShield } from '../components/Icons.jsx'
 import TeshisSonucu from '../components/TeshisSonucu.jsx'
 import TeshisSorusu from '../components/TeshisSorusu.jsx'
+import UrunOnayi from '../components/UrunOnayi.jsx'
 import { useKamera } from '../components/Kamera.jsx'
 import Urun3D from '../components/Urun3D.jsx'
 import KronikArizalar from '../components/KronikArizalar.jsx'
@@ -43,6 +44,12 @@ export default function Teshis() {
   const [gecmis, setGecmis] = useState([])
   const [cevapBekleniyor, setCevapBekleniyor] = useState(false)
   const [soruHatasi, setSoruHatasi] = useState('')
+  // Eşya onayı: ilk teşhisten sonra "Eşyan bu mu?" sorulur. null (henüz yok) | 'soruluyor' | 'elle' | 'tamam'
+  const [onay, setOnay] = useState(null)
+  // Genç eşyayı elle girdiyse { kategori, marka, model, esya }: sonraki bütün isteklerde gönderilir
+  const [urun, setUrun] = useState(null)
+  const [elleBekleniyor, setElleBekleniyor] = useState(false)
+  const [elleHata, setElleHata] = useState('')
   const guncel = yanitlar.at(-1)
   const kamera = useKamera((dosya) => dosyaIsle(dosya), kameraGirdisi, galeriGirdisi)
 
@@ -103,13 +110,48 @@ export default function Teshis() {
       const ilk = await teshisIste(fotograf, aciklama)
       setGecmis([])
       setYanitlar([ilk])
-      kronikBaslat(ilk)
-      if (!ilk.soru) bitir(ilk, [])
+      setUrun(null)
+      setElleHata('')
+      if (ilk.fotografUygun) {
+        setOnay('soruluyor') // önce eşyayı gence onaylat
+      } else {
+        setOnay('tamam')
+        bitir(ilk, [])
+      }
       yukariKaydir()
     } catch (e) {
       setHata(hataMesaji(e))
     } finally {
       setTeshisEdiliyor(false)
+    }
+  }
+
+  // Genç yapay zekanın tanıdığı eşyayı onayladı: teşhise olduğu gibi devam
+  function urunuOnayla() {
+    setOnay('tamam')
+    kronikBaslat(guncel)
+    if (!guncel.soru) bitir(guncel, [])
+    yukariKaydir()
+  }
+
+  // Genç eşyayı elle girdi: teşhis bu eşyaya göre baştan istenir
+  async function urunuElleGir(yeniUrun) {
+    if (elleBekleniyor) return
+    setElleHata('')
+    setElleBekleniyor(true)
+    try {
+      const yeni = { ...(await teshisIste(fotograf, aciklama, [], [], yeniUrun)), elleGirildi: true }
+      setUrun(yeniUrun)
+      setGecmis([])
+      setYanitlar([yeni])
+      setOnay('tamam')
+      kronikBaslat(yeni)
+      if (!yeni.soru) bitir(yeni, [])
+      yukariKaydir()
+    } catch (e) {
+      setElleHata(hataMesaji(e))
+    } finally {
+      setElleBekleniyor(false)
     }
   }
 
@@ -119,7 +161,8 @@ export default function Teshis() {
     setSoruHatasi('')
     setCevapBekleniyor(true)
     try {
-      const yeni = await teshisIste(fotograf, aciklama, yeniGecmis, kronik?.veri?.arizalar ?? [])
+      const yanit = await teshisIste(fotograf, aciklama, yeniGecmis, kronik?.veri?.arizalar ?? [], urun)
+      const yeni = urun ? { ...yanit, elleGirildi: true } : yanit
       setGecmis(yeniGecmis)
       setYanitlar((y) => [...y, yeni])
       kronikBaslat(yeni)
@@ -158,6 +201,9 @@ export default function Teshis() {
     setAciklama('')
     setHata('')
     setSoruHatasi('')
+    setOnay(null)
+    setUrun(null)
+    setElleHata('')
     setKronik(null)
     kronikIstendi.current = false
     sonTeshisiKaydet(null)
@@ -165,8 +211,8 @@ export default function Teshis() {
   }
 
   // Soru ve sonuç ekranları: solda içerik, sağda eşyanın döndürülebilir 3D modeli
-  const ikiliDuzen = (teshis, baslik, icerik) => (
-    <section className="page teshis teshis-ikili">
+  const ikiliDuzen = (teshis, baslik, icerik, ekSinif = '') => (
+    <section className={`page teshis teshis-ikili ${ekSinif}`.trim()}>
       <div className="teshis-ikili-baslik">{baslik}</div>
       <aside className="teshis-ikili-model">
         <Urun3D kategori={teshis.kategori} bicim={teshis.bicim} foto={fotograf?.dataUrl} ad={esyaAdi(teshis)} />
@@ -186,6 +232,32 @@ export default function Teshis() {
         <h1><KelimeKelime>Teşhis sonucu</KelimeKelime></h1>
       </div>,
       <TeshisSonucu sonuc={sonuc} yenidenBasla={yenidenBasla} />,
+    )
+  }
+
+  if (guncel && (onay === 'soruluyor' || onay === 'elle')) {
+    return ikiliDuzen(
+      guncel,
+      <div className="soru-baslik">
+        {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
+        <div>
+          <h1><KelimeKelime>{onay === 'elle' ? 'Eşyanı yaz' : 'Eşyanı tanıdım'}</KelimeKelime></h1>
+          <p className="lead">Teşhise geçmeden önce doğru eşyaya baktığımdan emin olalım.</p>
+        </div>
+      </div>,
+      <UrunOnayi
+        tahmin={guncel}
+        elleMi={onay === 'elle'}
+        setElleMi={(evet) => {
+          setElleHata('')
+          setOnay(evet ? 'elle' : 'soruluyor')
+        }}
+        bekleniyor={elleBekleniyor}
+        hata={elleHata}
+        onayla={urunuOnayla}
+        elleGir={urunuElleGir}
+      />,
+      'teshis-ikili-onay',
     )
   }
 

@@ -156,6 +156,7 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 | `eminlik` | 0–100 arası teşhis eminliği |
 | `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |
 | `sorular` | Teşhis sorularına gencin verdiği cevaplar (G-08). Soru sorulmadıysa boş liste |
+| `elleGirildi` | `true` ise eşyanın kategori, marka ve modelini genç kendisi girdi (yapay zekanın tanıdığı eşya yanlıştı). Alan yoksa yapay zekanın tahmini genç tarafından onaylanmıştır |
 | `kronik` | İsteğe bağlı. Marka biliniyorsa `/api/kronik` ile internetten taranan kronik arızalar: `{ cihaz, arizalar: [{ baslik, belirti, soruSayisi, kaynaklar: [{ baslik, url }] }], uyusan, kaynakSayisi }`. `uyusan` gencin arızasına benzeyen maddenin sırası, yoksa -1. Tarama bitmediyse ya da marka bilinmiyorsa alan yoktur |
 
 `zorluk` değeri `yardim` ya da `usta` ise kullanıcı Yardım ekranına yönlendirilir.
@@ -182,6 +183,8 @@ import { esyaAdi } from '../lib/teshis.js'
 ```
 
 `tip` `fotograf` ise gençten yakın fotoğraf istenir (`secenekler` boş). Cevaplar bir sonraki istekte `gecmis: [{ soru, cevap, gorsel? }]` olarak gönderilir. En fazla 5 soru sorulur; eminlik %90'a ulaşınca sorular biter.
+
+**Eşya onayı:** İlk teşhisten sonra gence "Eşyan bu mu?" diye sorulur. "Hayır" derse eşyayı elle girer ve sonraki bütün isteklerde `urun: { kategori, marka?, model?, esya? }` gönderilir. Sunucu bu bilgiyi kesin doğru kabul eder: cevaptaki `kategori`, `marka` ve `model` bu değerlerdir; arıza, fiyat ve sorular bu eşyaya göre verilir.
 
 ---
 
