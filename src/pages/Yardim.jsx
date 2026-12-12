@@ -1,12 +1,12 @@
 import './Yardim.css'
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import tamircilerVerisi from '../data/tamirciler.json'
 import bulusmalarVerisi from '../data/bulusmalar.json'
 import { tamirKaydet } from '../lib/tamirKayitlari.js'
-import { sonTeshisiGetir } from '../lib/teshis.js'
+import { sonTeshisiGetir, sonTeshisiKaydet, esyaAdi } from '../lib/teshis.js'
 import { kategoriAdi } from '../lib/kategoriler.js'
-import { IconArrow, IconPeople, IconWrench } from '../components/Icons.jsx'
+import { IconArrow, IconCamera, IconLeaf, IconPeople, IconWrench } from '../components/Icons.jsx'
 
 const VARSAYILAN_KONUM = { lat: 40.9903, lng: 29.029 }
 const TALEP_DEPOLAMA_ANAHTARI = 'onar.yardimTalepleri'
@@ -294,11 +294,21 @@ const IconExternal = () => (
 export default function Yardim() {
   const location = useLocation()
   const [searchParams] = useSearchParams()
+  const [oturumTeshisi, setOturumTeshisi] = useState(sonTeshisiGetir)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
+  useEffect(() => {
+    setOturumTeshisi(sonTeshisiGetir())
+  }, [location.key])
 
   const teshis = useMemo(
-    () => teshisBilgisiCoz(location.state, searchParams, sonTeshisiGetir()),
-    [location.state, searchParams],
+    () => teshisBilgisiCoz(location.state, searchParams, oturumTeshisi),
+    [location.state, searchParams, oturumTeshisi],
   )
+  const teshisEsyaAdi = teshis ? esyaAdi(teshis) || teshis.esya : ''
 
   const tamirciler = useMemo(
     () => (Array.isArray(tamircilerVerisi) && tamircilerVerisi.length > 0 ? tamircilerVerisi : FALLBACK_TAMIRCILER),
@@ -446,13 +456,19 @@ export default function Yardim() {
       return
     }
     const varsayilanNot = teshis
-      ? `${teshis.esya}${teshis.ariza ? ` — ${teshis.ariza}` : ''}`
+      ? `${teshisEsyaAdi}${teshis.ariza ? ` — ${teshis.ariza}` : ''}`
       : ''
     setFormNot(varsayilanNot)
     setFormZaman(UYGUN_ZAMAN_SECENEKLERI[0])
     setFormTercih(BULUSMA_TERCIHI_SECENEKLERI[0])
     setFormHatasi('')
     setAcikFormId(tamirci.id)
+  }
+
+  function teshisiTemizle() {
+    sonTeshisiKaydet(null)
+    setOturumTeshisi(null)
+    setSeciliBeceri('tumu')
   }
 
   function talepGonder(e, tamirci) {
@@ -468,7 +484,7 @@ export default function Yardim() {
       (seciliBeceri !== 'tumu' ? seciliBeceri : null) ||
       tamirci.beceriler?.[0] ||
       'diger'
-    const kayitEsya = teshis?.esya || kategoriAdi(kayitKategori)
+    const kayitEsya = teshisEsyaAdi || kategoriAdi(kayitKategori)
 
     try {
       tamirKaydet({
@@ -536,7 +552,7 @@ export default function Yardim() {
         </div>
       </header>
 
-      {teshis && (
+      {teshis ? (
         <aside className="card yardim-teshis-bandi" aria-label="Teşhis özeti">
           <div className="yardim-teshis-ust">
             <div className="yardim-teshis-etiketler">
@@ -547,21 +563,28 @@ export default function Yardim() {
                 </span>
               )}
             </div>
-            {seciliBeceri !== 'tumu' && (
-              <button
-                type="button"
-                className="yardim-temizle-btn"
-                onClick={() => setSeciliBeceri('tumu')}
-              >
-                Filtreyi temizle
-              </button>
-            )}
+            <div className="yardim-teshis-ust-aksiyonlar">
+              {seciliBeceri !== 'tumu' && (
+                <button
+                  type="button"
+                  className="yardim-temizle-btn"
+                  onClick={() => setSeciliBeceri('tumu')}
+                >
+                  Filtreyi temizle
+                </button>
+              )}
+              {oturumTeshisi && (
+                <button
+                  type="button"
+                  className="yardim-temizle-btn"
+                  onClick={teshisiTemizle}
+                >
+                  Teşhisi kapat
+                </button>
+              )}
+            </div>
           </div>
-          <h2 className="yardim-teshis-baslik">
-            {teshis.esya}
-            {teshis.marka && teshis.marka !== 'Bilinmiyor' ? ` · ${teshis.marka}` : ''}
-            {teshis.model ? ` ${teshis.model}` : ''}
-          </h2>
+          <h2 className="yardim-teshis-baslik">{teshisEsyaAdi}</h2>
           {teshis.ariza && <p className="yardim-teshis-ariza">{teshis.ariza}</p>}
           {teshis.zorluk === 'usta' && (
             <p className="yardim-usta-uyari">
@@ -571,23 +594,59 @@ export default function Yardim() {
           <p className="yardim-teshis-bilgi">
             <strong>{kategoriAdi(teshis.kategori)}</strong> becerisine sahip tamirciler öncelikli olarak listelendi.
           </p>
+          <div className="yardim-teshis-linkler">
+            <Link to="/teshis" className="yardim-akis-link">
+              Teşhise dön
+            </Link>
+            {teshis.zorluk !== 'usta' && (
+              <Link to="/rehber" className="yardim-akis-link">
+                Tamir rehberine bak
+              </Link>
+            )}
+          </div>
+        </aside>
+      ) : (
+        <aside className="card yardim-teshis-cagri" aria-label="Teşhis başlat">
+          <div>
+            <strong>Hangi arıza için yardım aradığını biliyor musun?</strong>
+            <p>Önce eşyanın fotoğrafını çek; yapay zeka arızayı netleştirip sana en uygun tamircileri öne çıkarsın.</p>
+          </div>
+          <Link to="/teshis" className="btn btn-secondary yardim-teshis-cagri-btn">
+            <IconCamera />
+            <span>Fotoğrafla teşhis et</span>
+          </Link>
         </aside>
       )}
 
       {bildirim && (
         <div className="yardim-bildirim" role="status" aria-live="polite">
-          <span className="yardim-bildirim-ikon">
-            <IconCheck />
-          </span>
-          <span>{bildirim}</span>
-          <button
-            type="button"
-            className="yardim-bildirim-kapat"
-            onClick={() => setBildirim('')}
-            aria-label="Bildirimi kapat"
-          >
-            Kapat
-          </button>
+          <div className="yardim-bildirim-ana">
+            <span className="yardim-bildirim-ikon">
+              <IconCheck />
+            </span>
+            <span>{bildirim}</span>
+          </div>
+          <div className="yardim-bildirim-eylemler">
+            <Link to="/etki" className="yardim-bildirim-link">
+              <IconLeaf />
+              <span>Etkimi gör</span>
+            </Link>
+            <Link
+              to="/teshis"
+              className="yardim-bildirim-link"
+              onClick={() => sonTeshisiKaydet(null)}
+            >
+              Başka eşya teşhis et
+            </Link>
+            <button
+              type="button"
+              className="yardim-bildirim-kapat"
+              onClick={() => setBildirim('')}
+              aria-label="Bildirimi kapat"
+            >
+              Kapat
+            </button>
+          </div>
         </div>
       )}
 
@@ -756,6 +815,11 @@ export default function Yardim() {
                         <p className="yardim-talep-meta">
                           {gonderilen.zaman} · {gonderilen.tercih}
                         </p>
+                        <div className="yardim-talep-linkler">
+                          <Link to="/etki" className="yardim-akis-link">
+                            Etkim sayfasında takip et
+                          </Link>
+                        </div>
                       </div>
                     )}
 

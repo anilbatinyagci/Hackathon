@@ -127,11 +127,63 @@
   color: var(--c-text-muted);
 }
 
+.yardim-teshis-ust-aksiyonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.yardim-teshis-linkler,
+.yardim-talep-linkler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-1);
+}
+
+.yardim-akis-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--c-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: var(--s-1);
+}
+
+.yardim-teshis-cagri {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  background: var(--c-surface);
+}
+
+.yardim-teshis-cagri p {
+  margin: var(--s-1) 0 0;
+  font-size: 0.92rem;
+  color: var(--c-text-muted);
+}
+
+.yardim-teshis-cagri-btn {
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .yardim-teshis-cagri {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
 /* ---------- Bildirim ---------- */
 
 .yardim-bildirim {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--s-3);
   padding: var(--s-3) var(--s-4);
   border-radius: var(--r-md);
@@ -141,15 +193,46 @@
   font-weight: 600;
 }
 
+.yardim-bildirim-ana {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
 .yardim-bildirim-ikon {
   display: inline-flex;
   flex-shrink: 0;
 }
 
-.yardim-bildirim-kapat {
-  margin-left: auto;
-  border: 1px solid var(--c-primary);
+.yardim-bildirim-eylemler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.yardim-bildirim-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-sm);
   background: var(--c-surface);
+  border: 1px solid var(--c-primary);
+  color: var(--c-primary-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.yardim-bildirim-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.yardim-bildirim-kapat {
+  border: 1px solid var(--c-primary);
+  background: transparent;
   color: var(--c-primary-dark);
   border-radius: var(--r-sm);
   padding: var(--s-1) var(--s-2);
