@@ -29,6 +29,26 @@ export const IconWrench = () => (
 export const IconQuestion = () => (
   <svg {...base}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" /><path d="M12 17h.01" /></svg>
 )
+export const IconShield = () => (
+  <svg {...base}><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
+)
+export const IconSpark = () => (
+  <svg {...base}><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5" /></svg>
+)
+export const IconCheck = () => (
+  <svg {...base}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+)
+
+/** Onar logosu: onarım döngüsü (O harfi) ve ucunda yaprak. */
+export const OnarLogo = ({ className = 'brand-logo' }) => (
+  <svg className={className} viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="var(--c-primary)" />
+    <path d="M28.4 15A10 10 0 1 0 30 20" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" />
+    <path d="M27.6 15.6c-.6-4.6 2.2-7.6 6.6-8.2.3 4.5-2.4 7.6-6.6 8.2z" fill="var(--c-accent)" />
+    <circle cx="20" cy="20" r="3" fill="#fff" />
+  </svg>
+)
+
 export const IconArrow = () => (
   <svg {...base}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
 )

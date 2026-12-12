@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { fotografiHazirla, GorselHatasi } from '../lib/gorsel.js'
 import { teshisIste, sonTeshisiKaydet, sonTeshisiGetir } from '../lib/teshis.js'
 import { ApiHatasi } from '../lib/api.js'
-import { IconCamera } from '../components/Icons.jsx'
+import { IconCamera, IconSpark, IconCheck, IconShield } from '../components/Icons.jsx'
 import TeshisSonucu from '../components/TeshisSonucu.jsx'
 import TeshisSorusu from '../components/TeshisSorusu.jsx'
 import { useKamera } from '../components/Kamera.jsx'
@@ -176,6 +176,7 @@ export default function Teshis() {
       <input ref={galeriGirdisi} type="file" accept="image/*" onChange={dosyaSecildi} hidden />
       {kamera.pencere}
 
+      <div className="teshis-duzen">
       <form onSubmit={teshisEt} className="teshis-form">
         {fotograf ? (
           <figure className={`card foto-onizleme${teshisEdiliyor ? ' inceleniyor' : ''}`}>
@@ -250,6 +251,22 @@ export default function Teshis() {
           )}
         </button>
       </form>
+
+      <aside className="teshis-ipuclari" aria-label="İpuçları">
+        <section className="card">
+          <h2>İyi bir fotoğraf için</h2>
+          <ul>
+            <li><IconSpark />Işık bol olsun, flaş yansıtmasın.</li>
+            <li><IconCamera />Bozuk yeri yakından ve net çek.</li>
+            <li><IconCheck />Karede tek eşya olsun.</li>
+          </ul>
+        </section>
+        <section className="card teshis-ipucu-guvenlik">
+          <h2><IconShield />Önce güvenlik</h2>
+          <p>Şişmiş batarya, yanık kokusu ya da kıvılcım varsa eşyayı kullanma ve prizden çek.</p>
+        </section>
+      </aside>
+      </div>
     </section>
   )
 }
