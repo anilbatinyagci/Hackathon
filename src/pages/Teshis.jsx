@@ -4,9 +4,14 @@ import { teshisIste, sonTeshisiKaydet, sonTeshisiGetir } from '../lib/teshis.js'
 import { ApiHatasi } from '../lib/api.js'
 import { IconCamera } from '../components/Icons.jsx'
 import TeshisSonucu from '../components/TeshisSonucu.jsx'
+import TeshisSorusu from '../components/TeshisSorusu.jsx'
 import './Teshis.css'
 
 const ACIKLAMA_SINIRI = 300
+const EN_FAZLA_SORU = 5 // sunucudaki sınırla aynı (netlify/functions/teshis.mjs)
+
+const hataMesaji = (e) => (e instanceof ApiHatasi ? e.message : 'Beklenmeyen bir sorun oldu. Tekrar dene.')
+const yukariKaydir = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 const BEKLEME_MESAJLARI = ['Fotoğraf inceleniyor…', 'Eşya tanınıyor…', 'Arıza aranıyor…', 'Neredeyse hazır…']
 
 export default function Teshis() {
@@ -19,6 +24,12 @@ export default function Teshis() {
   const [beklemeSirasi, setBeklemeSirasi] = useState(0)
   const [hata, setHata] = useState('')
   const [sonuc, setSonuc] = useState(() => sonTeshisiGetir())
+  // Soru aşaması: yanitlar[i], i soru cevaplandıktan sonraki teşhistir. gecmis = verilen cevaplar.
+  const [yanitlar, setYanitlar] = useState([])
+  const [gecmis, setGecmis] = useState([])
+  const [cevapBekleniyor, setCevapBekleniyor] = useState(false)
+  const [soruHatasi, setSoruHatasi] = useState('')
+  const guncel = yanitlar.at(-1)
 
   // Teşhis sürerken bekleme mesajını değiştir
   useEffect(() => {
@@ -52,24 +63,59 @@ export default function Teshis() {
     setHata('')
     setTeshisEdiliyor(true)
     try {
-      const yeniSonuc = await teshisIste(fotograf, aciklama)
-      sonTeshisiKaydet(yeniSonuc)
-      setSonuc(yeniSonuc)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      const ilk = await teshisIste(fotograf, aciklama)
+      setGecmis([])
+      setYanitlar([ilk])
+      if (!ilk.soru) bitir(ilk, [])
+      yukariKaydir()
     } catch (e) {
-      setHata(e instanceof ApiHatasi ? e.message : 'Beklenmeyen bir sorun oldu. Tekrar dene.')
+      setHata(hataMesaji(e))
     } finally {
       setTeshisEdiliyor(false)
     }
   }
 
+  async function cevapla(cevap, gorsel) {
+    if (cevapBekleniyor) return
+    const yeniGecmis = [...gecmis, { soru: guncel.soru.metin, cevap, ...(gorsel && { gorsel }) }]
+    setSoruHatasi('')
+    setCevapBekleniyor(true)
+    try {
+      const yeni = await teshisIste(fotograf, aciklama, yeniGecmis)
+      setGecmis(yeniGecmis)
+      setYanitlar((y) => [...y, yeni])
+      if (!yeni.soru) bitir(yeni, yeniGecmis)
+      yukariKaydir()
+    } catch (e) {
+      setSoruHatasi(hataMesaji(e))
+    } finally {
+      setCevapBekleniyor(false)
+    }
+  }
+
+  function oncekiSoru() {
+    setSoruHatasi('')
+    setGecmis((g) => g.slice(0, -1))
+    setYanitlar((y) => y.slice(0, -1))
+  }
+
+  function bitir(son = guncel, cevaplar = gecmis) {
+    const sonTeshis = { ...son, soru: null, sorular: cevaplar.map(({ soru, cevap }) => ({ soru, cevap })) }
+    sonTeshisiKaydet(sonTeshis)
+    setSonuc(sonTeshis)
+    yukariKaydir()
+  }
+
   function yenidenBasla() {
     setSonuc(null)
+    setYanitlar([])
+    setGecmis([])
     setFotograf(null)
     setAciklama('')
     setHata('')
+    setSoruHatasi('')
     sonTeshisiKaydet(null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    yukariKaydir()
   }
 
   if (sonuc) {
@@ -78,6 +124,31 @@ export default function Teshis() {
         <h1>Teşhis sonucu</h1>
         {fotograf && <img className="sonuc-foto" src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
         <TeshisSonucu sonuc={sonuc} yenidenBasla={yenidenBasla} />
+      </section>
+    )
+  }
+
+  if (guncel?.soru) {
+    return (
+      <section className="page teshis">
+        <div className="soru-baslik">
+          {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
+          <div>
+            <h1>Birkaç kısa soru</h1>
+            <p className="lead">{guncel.esya} · Cevabına göre teşhisi netleştiriyorum.</p>
+          </div>
+        </div>
+        <TeshisSorusu
+          key={gecmis.length}
+          yanit={guncel}
+          soruNo={gecmis.length + 1}
+          enFazla={EN_FAZLA_SORU}
+          bekleniyor={cevapBekleniyor}
+          hata={soruHatasi}
+          cevapla={cevapla}
+          geri={oncekiSoru}
+          bitir={() => bitir()}
+        />
       </section>
     )
   }

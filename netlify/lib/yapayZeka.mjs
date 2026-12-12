@@ -2,13 +2,24 @@
 // Başka bir servise geçmek gerekirse sadece bu dosya değişir.
 //
 // - Anahtar sadece sunucuda, ortam değişkeninden okunur.
-// - Netlify fonksiyonları yaklaşık 10 saniyede kesildiği için toplam süre sınırlı.
-// - Ana model yoğun ya da yavaşsa sıradaki modele geçilir.
+// - Ücretsiz planda her modelin AYRI ve küçük bir günlük hakkı var (örnek: gemini-3.5-flash günde 20 istek).
+//   Bu yüzden sırayla birkaç model denenir: biri dolmuş, yoğun ya da yavaşsa sıradakine geçilir.
+// - Günlük hakkı dolan model, hak yenilenene kadar hiç denenmez (zaman kaybı olmasın).
+// - Netlify fonksiyon sınırı 60 sn; genç uzun beklemesin diye toplam süre 20 sn ile sınırlı.
 
-const VARSAYILAN_MODELLER = ['gemini-3.5-flash', 'gemini-3.5-flash-lite']
-const TOPLAM_SURE_MS = 9000
-const MODEL_BASINA_SURE_MS = 6000
+const VARSAYILAN_MODELLER = [
+  'gemini-3.5-flash',
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-flash-lite-latest',
+]
+const TOPLAM_SURE_MS = 20000
+const MODEL_BASINA_SURE_MS = 10000
 const GECICI_HATALAR = new Set([429, 500, 502, 503, 504])
+
+// Günlük hakkı dolan modeller: model adı -> tekrar denenebileceği zaman (ms)
+const dolanModeller = new Map()
 
 export class YapayZekaHatasi extends Error {
   constructor(kod, mesaj) {
@@ -19,7 +30,16 @@ export class YapayZekaHatasi extends Error {
 
 function modelListesi() {
   const secilen = process.env.GEMINI_MODEL?.trim()
-  return secilen ? [secilen, ...VARSAYILAN_MODELLER.filter((m) => m !== secilen)] : VARSAYILAN_MODELLER
+  const liste = secilen ? [secilen, ...VARSAYILAN_MODELLER.filter((m) => m !== secilen)] : VARSAYILAN_MODELLER
+  const simdi = Date.now()
+  const uygun = liste.filter((m) => !(dolanModeller.get(m) > simdi))
+  return uygun.length ? uygun : liste
+}
+
+// 429 cevabında "şu kadar sonra tekrar dene" süresi 1 dakikadan uzunsa model günlük hakkını bitirmiştir.
+function hakDolduysaKaydet(model, govde) {
+  const saniye = Number(govde.match(/"retryDelay":\s*"(\d+)/)?.[1])
+  if (saniye > 60) dolanModeller.set(model, Date.now() + saniye * 1000)
 }
 
 /**
@@ -54,20 +74,19 @@ export async function yapayZekayaSor({ sistem, parcalar, sema }) {
               responseMimeType: 'application/json',
               responseSchema: sema,
               temperature: 0.2,
-              ...(model.includes('lite') ? {} : { thinkingConfig: { thinkingLevel: 'minimal' } }),
+              thinkingConfig: { thinkingLevel: 'minimal' },
             },
           }),
         },
       )
 
-      if (yanit.status === 400 || yanit.status === 401 || yanit.status === 403) {
+      if (!yanit.ok) {
         const govde = await yanit.text()
-        if (/API key|PERMISSION|UNAUTHENTICATED/i.test(govde)) {
+        if ((yanit.status === 400 || yanit.status === 403) && /API[_ ]key|API_KEY_INVALID|PERMISSION_DENIED/i.test(govde)) {
           throw new YapayZekaHatasi('anahtar', 'Yapay zeka anahtarı geçersiz.')
         }
-        throw new YapayZekaHatasi('genel', `Yapay zeka isteği reddetti (${yanit.status}).`)
-      }
-      if (!yanit.ok) {
+        if (yanit.status === 429) hakDolduysaKaydet(model, govde)
+        console.warn(`[yapayZeka] ${model}: ${yanit.status}`)
         sonHata = new YapayZekaHatasi(GECICI_HATALAR.has(yanit.status) ? 'yogun' : 'genel', `${model}: ${yanit.status}`)
         continue
       }
@@ -89,8 +108,8 @@ export async function yapayZekayaSor({ sistem, parcalar, sema }) {
       }
     } catch (e) {
       if (e instanceof YapayZekaHatasi && e.kod === 'anahtar') throw e
-      if (e instanceof YapayZekaHatasi && e.kod === 'genel') throw e
       // Süre aşımı ya da bağlantı hatası: sıradaki modeli dene
+      console.warn(`[yapayZeka] ${model}: ${e.name === 'TimeoutError' ? 'süre aşıldı' : e.message}`)
       sonHata = new YapayZekaHatasi('yogun', `${model}: ${e.name === 'TimeoutError' ? 'süre aşıldı' : e.message}`)
     }
   }

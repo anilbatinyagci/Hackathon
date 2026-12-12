@@ -4,9 +4,10 @@ import { apiPost } from './api.js'
 
 const SON_TESHIS = 'onar.sonTeshis'
 const ONBELLEK = 'onar.teshisOnbellek'
+const ONBELLEK_SINIRI = 12
 
-// Aynı fotoğraf ve açıklama tekrar gönderilirse yapay zekaya yeniden sorulmaz
-// (ücretsiz planın kullanım hakkını korur).
+// Aynı fotoğraf, açıklama ve cevaplar tekrar gönderilirse yapay zekaya yeniden sorulmaz
+// (ücretsiz planın kullanım hakkını korur, "geri" dönünce bekletmez).
 function ozet(metin) {
   let h = 2166136261
   for (let i = 0; i < metin.length; i++) {
@@ -24,19 +25,29 @@ function onbellekOku() {
   }
 }
 
-export async function teshisIste(fotograf, aciklama) {
-  const anahtar = ozet(fotograf.base64 + '|' + aciklama.trim())
+/**
+ * @param {{base64: string, mimeType: string}} fotograf
+ * @param {string} aciklama
+ * @param {Array<{soru: string, cevap: string, gorsel?: {base64: string, mimeType: string}}>} gecmis
+ *        Önceki soruların cevapları (yakın fotoğraf istenmişse gorsel ile)
+ * @returns Teşhis sonucu + soru (sorulacak soru yoksa null). docs/SOZLESMELER.md 6. bölüm.
+ */
+export async function teshisIste(fotograf, aciklama, gecmis = []) {
+  const istek = {
+    gorsel: { base64: fotograf.base64, mimeType: fotograf.mimeType },
+    aciklama: aciklama.trim(),
+    gecmis: gecmis.map(({ soru, cevap, gorsel }) =>
+      gorsel ? { soru, cevap, gorsel: { base64: gorsel.base64, mimeType: gorsel.mimeType } } : { soru, cevap },
+    ),
+  }
+  const anahtar = ozet(JSON.stringify(istek))
   const onbellek = onbellekOku()
   if (onbellek[anahtar]) return onbellek[anahtar]
 
-  const sonuc = await apiPost('teshis', {
-    gorsel: { base64: fotograf.base64, mimeType: fotograf.mimeType },
-    aciklama: aciklama.trim(),
-  })
+  const sonuc = await apiPost('teshis', istek)
 
   try {
-    // Önbellekte en fazla son 5 teşhis tutulur
-    const yeni = Object.fromEntries([...Object.entries(onbellek).slice(-4), [anahtar, sonuc]])
+    const yeni = Object.fromEntries([...Object.entries(onbellek).slice(-(ONBELLEK_SINIRI - 1)), [anahtar, sonuc]])
     sessionStorage.setItem(ONBELLEK, JSON.stringify(yeni))
   } catch {
     // Tarayıcı depolaması doluysa önbellek atlanır
@@ -44,8 +55,15 @@ export async function teshisIste(fotograf, aciklama) {
   return sonuc
 }
 
+/** Son teşhisi kaydeder. sonuc'tan "soru" çıkarılır; null verilirse silinir. */
 export function sonTeshisiKaydet(sonuc) {
-  sessionStorage.setItem(SON_TESHIS, JSON.stringify(sonuc))
+  if (!sonuc) {
+    sessionStorage.removeItem(SON_TESHIS)
+    return
+  }
+  const teshis = { ...sonuc }
+  delete teshis.soru
+  sessionStorage.setItem(SON_TESHIS, JSON.stringify(teshis))
 }
 
 export function sonTeshisiGetir() {
