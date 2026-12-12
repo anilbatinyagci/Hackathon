@@ -150,27 +150,8 @@
   to { transform: translateY(260%); }
 }
 
-.donen {
-  width: 18px;
-  height: 18px;
-  border: 3px solid rgb(255 255 255 / 40%);
-  border-top-color: var(--c-surface);
-  border-radius: var(--r-full);
-  animation: don 0.8s linear infinite;
-}
-
-@keyframes don {
-  to { transform: rotate(360deg); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .tarama,
-  .donen { animation: none; }
-}
-
-.donen-koyu {
-  border-color: var(--c-border);
-  border-top-color: var(--c-primary);
+  .tarama { animation: none; }
 }
 
 /* ---------- Teşhis soruları ---------- */
@@ -393,23 +374,6 @@
 .fiyatlar dd { margin: 0; font-size: 1.2rem; font-weight: 800; }
 .fiyat-tasarruf { background: var(--c-primary-soft) !important; }
 .fiyat-tasarruf dd { color: var(--c-primary-dark); }
-
-.etiketler {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.etiketler li {
-  padding: var(--s-1) var(--s-3);
-  border-radius: var(--r-full);
-  background: var(--c-bg);
-  border: 1px solid var(--c-border);
-  font-size: 0.9rem;
-}
 
 .sonuc-eylemler {
   display: grid;
