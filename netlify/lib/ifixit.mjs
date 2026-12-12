@@ -90,6 +90,27 @@ function rehberiSadelestir(g) {
   }
 }
 
+const IFIXIT_GORSEL = 'https://guide-images.cdn.ifixit.com/'
+const EN_BUYUK_GORSEL_BAYT = 1_500_000
+
+/**
+ * iFixit adım fotoğrafını yapay zekaya gönderilecek şekilde indirir.
+ * Sadece iFixit'in görsel sunucusundan indirilir (başka adreslere istek atılmaz). Olmazsa null.
+ */
+export async function adimGorseliGetir(url) {
+  if (typeof url !== 'string' || !url.startsWith(IFIXIT_GORSEL)) return null
+  try {
+    const yanit = await fetch(url, { signal: AbortSignal.timeout(3000) })
+    const tur = yanit.headers.get('content-type') ?? ''
+    if (!yanit.ok || !/^image\/(jpeg|png|webp)/.test(tur)) return null
+    const veri = Buffer.from(await yanit.arrayBuffer())
+    if (veri.length > EN_BUYUK_GORSEL_BAYT) return null
+    return { mimeType: tur.split(';')[0], data: veri.toString('base64') }
+  } catch {
+    return null
+  }
+}
+
 /** Rehberi yapay zekaya gönderilecek düz metne çevirir. */
 export function rehberMetni(r, sira) {
   let metin = `### Rehber ${sira}: ${r.baslik}\nSüre: ${r.sure} · Zorluk: ${r.zorluk} · Aletler: ${r.aletler.join(', ')}\n`

@@ -81,15 +81,9 @@
   font-size: 0.9rem;
 }
 
-.link-btn {
+.foto-onizleme .link-btn {
   margin-left: auto;
-  padding: var(--s-2);
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
   color: var(--c-danger);
-  cursor: pointer;
 }
 
 /* Açıklama alanı */

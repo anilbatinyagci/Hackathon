@@ -231,3 +231,26 @@ Rehberin son adımında genç **"Onardım!"** düğmesine basınca `sonuc: "onar
 | `zorluk` | `kolay`, `orta`, `zor` |
 | `adimlar[].gorsel` | iFixit adım fotoğrafı; yoksa `null` |
 | `kaynak` | iFixit rehberi. **Ekranda mutlaka gösterilir** (lisans şartı). Uygun iFixit rehberi bulunamazsa `null`: adımları yapay zeka yazmıştır, fotoğraf yoktur |
+
+---
+
+## 9. Takıldım (rehberde soru)
+
+**Üreten ve kullanan:** Yiğit (G-10)
+
+`POST /api/takildim`: rehberin bir adımında takılan gencin sorusu. Yapay zeka adımın metnine ve fotoğrafına bakarak cevaplar.
+
+Girdi: `{ teshis: { esya, ariza }, rehberBaslik, adim: { no, toplam, metin, uyari, gorsel }, soru, gecmis: [{ soru, cevap }], foto? }`. `foto` gencin çektiği fotoğraftır (`{ base64, mimeType }`), isteğe bağlı.
+
+Çıktı:
+
+```json
+{ "cevap": "Plastik kürdan yoksa ince bir plastik kart kenarı da olur.", "uyari": "Metal iğne kullanma.", "yardimOner": false }
+```
+
+| Alan | Açıklama |
+|---|---|
+| `uyari` | Cevapla ilgili güvenlik uyarısı, yoksa boş |
+| `yardimOner` | `true` ise genç durmalı; ekranda "Yardım al" düğmesi gösterilir (bir şey kırıldı, ısınma, yanık kokusu vb.) |
+
+Bir adımda en fazla 5 soru sorulur; sonrasında `429` ve yardım önerisi döner.

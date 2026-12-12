@@ -5,6 +5,7 @@ import { rehberIste, kayitliRehber, kayitliAdim, adimKaydet } from '../lib/rehbe
 import { tamirKaydet } from '../lib/tamirKayitlari.js'
 import { ApiHatasi } from '../lib/api.js'
 import { IconCamera, IconPeople, IconWrench, IconLeaf } from '../components/Icons.jsx'
+import TakildimPaneli from '../components/TakildimPaneli.jsx'
 import './Rehber.css'
 
 const BEKLEME_MESAJLARI = ['iFixit\'te rehber aranıyor…', 'En uygun rehber seçiliyor…', 'Sade Türkçeye çevriliyor…', 'Neredeyse hazır…']
@@ -197,6 +198,7 @@ export default function Rehber() {
         {son && (
           <Link to="/yardim" className="rehber-yardim">Olmadı mı? Yardım al</Link>
         )}
+        <TakildimPaneli key={adim} teshis={teshis} rehber={rehber} adimSirasi={adim} />
       </article>
       <Kaynak kaynak={rehber.kaynak} />
     </Sayfa>
