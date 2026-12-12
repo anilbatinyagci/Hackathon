@@ -1,0 +1,24 @@
+[
+  {
+    "id": "b1",
+    "ad": "Kadıköy Repair Café",
+    "tur": "tamir-kafe",
+    "sehir": "İstanbul",
+    "adres": "Kadıköy Kent Konseyi",
+    "konum": { "lat": 40.9905, "lng": 29.027 },
+    "zaman": "Her ayın ilk pazar günü 12.00–15.00",
+    "kaynak": "https://www.birgun.net/makale/bozulan-esyalarin-gonullu-tamircileri-252844",
+    "dogrulandi": false
+  },
+  {
+    "id": "b2",
+    "ad": "Örnek: Kampüs tamir buluşması",
+    "tur": "kampus",
+    "sehir": "İstanbul",
+    "adres": "Örnek kampüs, öğrenci merkezi",
+    "konum": { "lat": 41.0851, "lng": 29.0446 },
+    "zaman": "Örnek: Her çarşamba 17.00",
+    "kaynak": "",
+    "dogrulandi": false
+  }
+]

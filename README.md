@@ -65,6 +65,9 @@ Hatasız bitmeli. Ayrıntılar [KURALLAR.md](KURALLAR.md) dosyasında.
 | `src/pages/` | Ekranlar: ana sayfa, teşhis, rehber, yardım, etki |
 | `src/components/` | Ortak parçalar: menü, ikonlar |
 | `src/lib/api.js` | Tarayıcıdan sunucuya istek atma |
+| `src/lib/tamirKayitlari.js` | Tamir kayıtlarını saklama ve okuma |
+| `src/data/` | Tamirciler, tamir buluşmaları, etki katsayıları, okul sıralaması |
+| `docs/SOZLESMELER.md` | Ekip arasında teslim edilen verilerin şekli |
 | `src/styles.css` | Ortak tasarım kuralları ve renkler |
 | `netlify/functions/` | Sunucu tarafı: yapay zeka istekleri burada yapılır |
 | `public/` | Logo ve yayın ayarları |

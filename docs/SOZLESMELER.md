@@ -1,0 +1,178 @@
+# Veri Sözleşmeleri
+
+Bu dosya, ekip üyelerinin birbirine teslim ettiği verinin **şeklini** tanımlar. Herkes bu şekle uyarsa kimse kimseyi beklemeden çalışabilir.
+
+Bir alanı değiştirmek, eklemek ya da silmek gerekiyorsa önce o veriyi kullanan kişiyle konuşun, sonra bu dosyayı güncelleyin.
+
+---
+
+## 1. Eşya kategorileri
+
+Bütün dosyalarda eşya türü için **sadece** bu kimlikler kullanılır:
+
+| Kimlik | Eşya |
+|---|---|
+| `telefon` | Cep telefonu |
+| `kulaklik` | Kablolu ya da kablosuz kulaklık |
+| `sarj-kablosu` | Şarj ve veri kablosu |
+| `sarj-adaptoru` | Şarj adaptörü (priz başlığı) |
+| `bisiklet` | Bisiklet |
+| `scooter` | Elektrikli scooter |
+| `diger` | Listede olmayan her şey |
+
+Yeni kategori eklenirse bu tabloya ve `src/data/etki-katsayilari.json` dosyasına aynı anda eklenir.
+
+---
+
+## 2. Tamirci gençler · `src/data/tamirciler.json`
+
+**Hazırlayan:** Arda (G-16) · **Kullanan:** Anıl (G-11)
+
+```json
+{
+  "id": "t1",
+  "ad": "Deniz K.",
+  "sehir": "İstanbul",
+  "semt": "Kadıköy",
+  "konum": { "lat": 40.9903, "lng": 29.0290 },
+  "beceriler": ["telefon", "kulaklik"],
+  "puan": 4.8,
+  "tamirSayisi": 23,
+  "hakkinda": "Elektronik öğrencisiyim, kulaklık ve şarj sorunlarında yardımcı olurum."
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `id` | Benzersiz kısa kimlik |
+| `ad` | Ad ve soyadın baş harfi. **Gerçek kişi bilgisi kullanılmaz.** |
+| `konum` | Semt merkezinin yaklaşık koordinatı. Uzaklık hesabı için. |
+| `beceriler` | 1. bölümdeki kategori kimlikleri |
+| `puan` | 1.0 ile 5.0 arası |
+
+---
+
+## 3. Tamir buluşmaları · `src/data/bulusmalar.json`
+
+**Hazırlayan:** Arda (G-17) · **Kullanan:** Anıl (G-12)
+
+```json
+{
+  "id": "b1",
+  "ad": "Kadıköy Repair Café",
+  "tur": "tamir-kafe",
+  "sehir": "İstanbul",
+  "adres": "Kadıköy Kent Konseyi",
+  "konum": { "lat": 40.9905, "lng": 29.0270 },
+  "zaman": "Her ayın ilk pazar günü 12.00–15.00",
+  "kaynak": "https://www.birgun.net/makale/bozulan-esyalarin-gonullu-tamircileri-252844",
+  "dogrulandi": false
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `tur` | `tamir-kafe` (gerçek tamir kafe) ya da `kampus` (kampüs buluşması) |
+| `zaman` | Ekranda olduğu gibi gösterilecek metin |
+| `kaynak` | Bilginin alındığı sayfa |
+| `dogrulandi` | Bilginin güncel olduğu kontrol edildiyse `true` |
+
+---
+
+## 4. Etki katsayıları · `src/data/etki-katsayilari.json`
+
+**Hazırlayan:** Arda (G-15) · **Kullanan:** Anıl (G-13)
+
+Her kategori için bir kayıt:
+
+```json
+{
+  "kategori": "kulaklik",
+  "ortalamaAgirlikKg": 0.05,
+  "yeniFiyatiTL": 1500,
+  "uretimKarbonuKg": 5,
+  "kaynak": "https://...",
+  "ornek": false
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `ortalamaAgirlikKg` | Tamir edilince çöpe gitmeyen elektronik atık miktarı |
+| `yeniFiyatiTL` | Yenisini almak yerine tamir edince cepte kalan yaklaşık para |
+| `uretimKarbonuKg` | Yenisinin üretiminden kaynaklanan karbon salımı (kg CO₂e) |
+| `ornek` | `true` ise değer **uydurma bir örnektir** ve sunumda kullanılamaz. Arda gerçek kaynakla doldurunca `false` yapar. |
+
+---
+
+## 5. Okul sıralaması · `src/data/okul-siralamasi.json`
+
+**Hazırlayan ve kullanan:** Anıl (G-13) · Demo için örnek veri.
+
+```json
+{ "okul": "Örnek Üniversitesi", "sehir": "İstanbul", "tamirSayisi": 128 }
+```
+
+---
+
+## 6. Teşhis sonucu
+
+**Üreten:** Yiğit (G-07, G-08) · **Kullanan:** Yiğit (rehber), Anıl (G-14 akış)
+
+Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
+
+```json
+{
+  "esya": "Kablosuz kulaklık",
+  "kategori": "kulaklik",
+  "marka": "Bilinmiyor",
+  "model": null,
+  "ariza": "Sol kulaklığın şarj temas noktaları kirlenmiş",
+  "zorluk": "kendin",
+  "eminlik": 85,
+  "malzemeler": ["Kuru kulak çubuğu", "İzopropil alkol"],
+  "tahminiTamirMaliyetiTL": 0,
+  "yeniFiyatiTL": 1500,
+  "guvenlikUyarilari": ["Kulaklığı sıvıya batırma."],
+  "rehberAramaTerimi": "earbud charging contacts cleaning"
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `kategori` | 1. bölümdeki kimliklerden biri |
+| `zorluk` | `kendin` (kendin onarabilirsin), `yardim` (yardım al), `usta` (usta gerekir) |
+| `eminlik` | 0–100 arası teşhis eminliği |
+| `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |
+
+`zorluk` değeri `yardim` ya da `usta` ise kullanıcı Yardım ekranına yönlendirilir.
+
+---
+
+## 7. Tamir kaydı
+
+**Yazan:** Yiğit (teşhis ve rehber sonunda) · **Okuyan:** Anıl (etki paneli)
+
+Kayıtlar tarayıcıda saklanır. Yazmak ve okumak için **sadece** `src/lib/tamirKayitlari.js` içindeki fonksiyonlar kullanılır:
+
+```js
+import { tamirKaydet, tamirKayitlariniGetir } from '../lib/tamirKayitlari.js'
+```
+
+Bir kaydın şekli:
+
+```json
+{
+  "id": "k-1734000000000",
+  "tarih": "2026-12-12T18:30:00.000Z",
+  "kategori": "kulaklik",
+  "esya": "Kablosuz kulaklık",
+  "sonuc": "onarildi"
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `sonuc` | `onarildi` (kendi onardı), `yardim-istendi` (yardım talebi gönderdi) |
+
+Etki paneli; kurtarılan eşya sayısını, tasarrufu, önlenen atığı ve karbonu, `sonuc` değeri `onarildi` olan kayıtları **etki katsayılarıyla** çarparak hesaplar.
