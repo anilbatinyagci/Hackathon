@@ -9,6 +9,7 @@ import TeshisSorusu from '../components/TeshisSorusu.jsx'
 import { useKamera } from '../components/Kamera.jsx'
 import Urun3D from '../components/Urun3D.jsx'
 import KronikArizalar from '../components/KronikArizalar.jsx'
+import KelimeKelime from '../components/KelimeKelime.jsx'
 import { kronikTara } from '../lib/kronik.js'
 import { KATEGORI_ORNEKLERI, kategoriAdi } from '../lib/kategoriler.js'
 import './Teshis.css'
@@ -182,7 +183,7 @@ export default function Teshis() {
       sonuc,
       <div className="soru-baslik">
         {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
-        <h1>Teşhis sonucu</h1>
+        <h1><KelimeKelime>Teşhis sonucu</KelimeKelime></h1>
       </div>,
       <TeshisSonucu sonuc={sonuc} yenidenBasla={yenidenBasla} />,
     )
@@ -194,7 +195,7 @@ export default function Teshis() {
       <div className="soru-baslik">
         {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
         <div>
-          <h1>Birkaç kısa soru</h1>
+          <h1><KelimeKelime>Birkaç kısa soru</KelimeKelime></h1>
           <p className="lead">{esyaAdi(guncel)} · Cevabına göre teşhisi netleştiriyorum.</p>
         </div>
       </div>,
@@ -216,7 +217,9 @@ export default function Teshis() {
 
   return (
     <section className="page teshis">
-      <h1>{kategoriIpucu ? `${kategoriAdi(kategoriIpucu)} teşhisi` : 'Fotoğrafla teşhis'}</h1>
+      <h1>
+        <KelimeKelime>{kategoriIpucu ? `${kategoriAdi(kategoriIpucu)} teşhisi` : 'Fotoğrafla teşhis'}</KelimeKelime>
+      </h1>
       <p className="lead">
         {aciklama && !fotograf
           ? 'Sorunu yazdın. Şimdi eşyanın fotoğrafını ekle, yapay zeka arızayı bulsun.'
