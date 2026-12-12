@@ -258,6 +258,49 @@ svg { display: block; }
 .uyari-hata { background: var(--c-danger-soft); color: var(--c-danger); }
 .uyari-bilgi { background: var(--c-primary-soft); color: var(--c-primary-dark); }
 .uyari-dikkat { background: var(--c-accent-soft); color: var(--c-text); }
+.uyari ul { margin: var(--s-2) 0 0; padding-left: var(--s-5); font-weight: 400; }
+
+/* Dönen bekleme işareti (koyu: açık zeminde) */
+.donen {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgb(255 255 255 / 40%);
+  border-top-color: var(--c-surface);
+  border-radius: var(--r-full);
+  animation: don 0.8s linear infinite;
+}
+
+.donen-koyu {
+  border-color: var(--c-border);
+  border-top-color: var(--c-primary);
+}
+
+@keyframes don {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donen { animation: none; }
+}
+
+/* Küçük etiket listesi (malzemeler, aletler) */
+.etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiketler li {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-full);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  font-size: 0.9rem;
+}
 
 /* Yapım aşamasındaki ekranlar */
 .placeholder {

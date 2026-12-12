@@ -33,7 +33,7 @@ GENEL KURALLAR
 - "guvenlikUyarilari": Bu iş için önemli güvenlik uyarılarını yaz. Şarj girişi temizliğinde metal iğne/ataş kullanılmaması gerektiğini yaz. Batarya şişmişse, adaptör ısınıyor ya da kıvılcım yapıyorsa kullanılmaması gerektiğini mutlaka yaz. Uyarı yoksa boş liste.
 - "tahminiTamirMaliyetiTL" ve "yeniFiyatiTL": Türkiye'deki güncel yaklaşık fiyatlar, Türk lirası, tam sayı. Kendin yapılacak işte malzeme gerekmiyorsa 0.
 - "malzemeler": Tamir için gereken malzeme ve aletler, kısa adlarla.
-- "rehberAramaTerimi": Bu tamir için iFixit sitesinde arama yapılacak kısa İngilizce terim. Örnek: "iPhone Lightning port cleaning", "bike tire puncture repair".
+- "rehberAramaTerimi": Bu tamir için iFixit sitesinde arama yapılacak 2-4 kelimelik İngilizce terim; önce cihaz/parça, sonra iş. Örnek: "iPhone Lightning port clean", "bicycle tube patch", "bike chain rust", "headphone cable frayed".
 
 EMİNLİK
 - "eminlik" 0 ile 100 arasında bir tam sayıdır: arızayı ne kadar kesin bildiğin.

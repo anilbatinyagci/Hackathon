@@ -119,7 +119,9 @@ export default function TeshisSonucu({ sonuc, yenidenBasla }) {
               <IconPeople />
               Yardım al
             </Link>
-            <Link to="/rehber" className="btn btn-secondary">Tamir rehberine bak</Link>
+            {sonuc.zorluk === 'yardim' && (
+              <Link to="/rehber" className="btn btn-secondary">Tamir rehberine bak</Link>
+            )}
           </>
         )}
         <button type="button" className="link-btn" onClick={yenidenBasla}>

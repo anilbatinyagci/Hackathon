@@ -71,6 +71,7 @@ Hatasız bitmeli. Ayrıntılar [KURALLAR.md](KURALLAR.md) dosyasında.
 | `src/styles.css` | Ortak tasarım kuralları ve renkler |
 | `netlify/functions/` | Sunucu tarafı: her dosya bir `/api/...` adresi |
 | `netlify/lib/yapayZeka.mjs` | Yapay zekaya bağlanan tek yer (model, süre sınırı, yedek model) |
+| `netlify/lib/ifixit.mjs` | iFixit'te rehber arama ve okuma |
 | `public/` | Logo ve yayın ayarları |
 
 ## Kullanılan kaynaklar

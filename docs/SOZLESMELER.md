@@ -200,3 +200,34 @@ Bir kaydın şekli:
 | `sonuc` | `onarildi` (kendi onardı), `yardim-istendi` (yardım talebi gönderdi) |
 
 Etki paneli; kurtarılan eşya sayısını, tasarrufu, önlenen atığı ve karbonu, `sonuc` değeri `onarildi` olan kayıtları **etki katsayılarıyla** çarparak hesaplar.
+
+Rehberin son adımında genç **"Onardım!"** düğmesine basınca `sonuc: "onarildi"` kaydı yazılır (G-09). `yardim-istendi` kaydını Yardım ekranı yazar (G-11/G-14).
+
+---
+
+## 8. Tamir rehberi
+
+**Üreten:** Yiğit (G-09) · **Kullanan:** Yiğit (rehber ekranı, G-10 "takıldım")
+
+`POST /api/rehber` teşhis sonucunu (6. bölüm) alır, şunu döndürür. `zorluk` değeri `usta` olan teşhis için rehber verilmez (400, `kod: "usta"`).
+
+```json
+{
+  "baslik": "iPhone Şarj Girişi Temizliği",
+  "ozet": "Kablonun tam oturmasını engelleyen tozu güvenle temizleyeceğiz.",
+  "sure": "10 dakika",
+  "zorluk": "kolay",
+  "aletler": ["Plastik kürdan", "Fener"],
+  "guvenlik": ["Telefonu kapat.", "Metal iğne ya da ataş kullanma."],
+  "adimlar": [
+    { "metin": "Fenerle şarj girişinin içine bak.", "uyari": "", "gorsel": "https://guide-images.cdn.ifixit.com/..." }
+  ],
+  "kaynak": { "baslik": "How to Clean your iPhone's Lightning Port", "url": "https://www.ifixit.com/Guide/...", "yazar": "Alex Diaz-Kokaisl", "lisans": "CC BY-NC-SA 3.0" }
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `zorluk` | `kolay`, `orta`, `zor` |
+| `adimlar[].gorsel` | iFixit adım fotoğrafı; yoksa `null` |
+| `kaynak` | iFixit rehberi. **Ekranda mutlaka gösterilir** (lisans şartı). Uygun iFixit rehberi bulunamazsa `null`: adımları yapay zeka yazmıştır, fotoğraf yoktur |
