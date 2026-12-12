@@ -1,0 +1,130 @@
+/* Teşhis ekranı · sahibi: Yiğit */
+
+.teshis-form {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  max-width: 560px;
+}
+
+/* Fotoğraf seçme kutusu */
+.foto-sec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--s-6) var(--s-4);
+  border-style: dashed;
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.foto-sec-ikon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-full);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  margin-bottom: var(--s-3);
+}
+
+.foto-sec-baslik {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: var(--s-1);
+}
+
+.foto-sec-ipucu {
+  color: var(--c-text-muted);
+  margin-bottom: var(--s-4);
+}
+
+.foto-sec-dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+/* Fotoğraf önizleme */
+.foto-onizleme {
+  margin: 0;
+  padding: var(--s-2);
+}
+
+.foto-onizleme img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+}
+
+.foto-onizleme figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-1) var(--s-1);
+}
+
+.foto-onizleme .btn {
+  min-height: 40px;
+  padding: var(--s-2) var(--s-3);
+  font-size: 0.9rem;
+}
+
+.link-btn {
+  margin-left: auto;
+  padding: var(--s-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--c-danger);
+  cursor: pointer;
+}
+
+/* Açıklama alanı */
+.alan {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.alan-baslik {
+  font-weight: 700;
+}
+
+.istege-bagli {
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+
+.alan textarea {
+  width: 100%;
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  font: inherit;
+  resize: vertical;
+  background: var(--c-surface);
+}
+
+.alan textarea:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px var(--c-primary-soft);
+}
+
+.alan-sayac {
+  justify-self: end;
+  font-size: 0.8rem;
+  color: var(--c-text-muted);
+}
+
+.durum {
+  margin: var(--s-3) 0 0;
+  color: var(--c-text-muted);
+}
