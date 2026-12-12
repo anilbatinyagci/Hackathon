@@ -343,9 +343,17 @@
   color: var(--c-primary);
 }
 
+.sonuc-baslik h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
 .sonuc-marka {
   margin: var(--s-1) 0 0;
   color: var(--c-text-muted);
+  font-weight: 600;
 }
 
 .eminlik { margin-top: var(--s-4); }

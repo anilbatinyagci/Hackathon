@@ -28,7 +28,8 @@ GÖREVİN
    - Batarya, 220 V ya da şişmiş parça içeren işler gence anlatılmaz; böyle bir rehber seçme.
 4. "aletler": Gerekli alet ve malzemeler, Türkçe ve kısa (örnek: "Plastik kürdan", "Lastik sökme levyesi").
 5. "sure": Türkçe tahmini süre (örnek: "10 dakika"). "zorluk": kolay, orta ya da zor.
-6. "baslik": Rehberin Türkçe kısa başlığı. "ozet": Ne yapacağımızı anlatan tek cümle.`
+6. "baslik": Rehberin Türkçe kısa başlığı. Kaynak rehberin başlığını olduğu gibi kopyalama; başlığı kendin, Türkçe harflerle yeniden yaz. "ozet": Ne yapacağımızı anlatan tek cümle.
+7. Bütün metinlerde Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) mutlaka doğru kullan. Örnek: "Paslı Zincir Bakımı" doğru, "Pasli Zincir Bakimi" yanlış.`
 
 const SEMA = {
   type: 'OBJECT',
@@ -54,6 +55,8 @@ const SEMA = {
     },
   },
   required: ['secilen', 'baslik', 'ozet', 'sure', 'zorluk', 'aletler', 'guvenlik', 'adimlar'],
+  // Başlık özetten sonra yazılsın: İngilizce kaynaktan hemen sonra yazılınca Türkçe harfler kayboluyordu
+  propertyOrdering: ['secilen', 'ozet', 'baslik', 'sure', 'zorluk', 'aletler', 'guvenlik', 'adimlar'],
 }
 
 const hataYaniti = (durum, kod, hata) => Response.json({ kod, hata }, { status: durum })

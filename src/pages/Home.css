@@ -56,9 +56,10 @@
 
 .ana-giris h1 {
   margin: var(--s-4) 0;
-  font-size: clamp(3rem, 11vw, 5.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  font-size: clamp(3.2rem, 11vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
 .ana-giris h1 span {
@@ -245,6 +246,46 @@
   .ornek-rozet-2 { right: -10%; bottom: -7%; }
 }
 
+/* ---------- Kayan şerit ---------- */
+
+.ana-serit {
+  display: flex;
+  overflow: hidden;
+  padding-block: var(--s-4);
+  background: var(--c-ink);
+  color: #fff;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ana-serit-liste {
+  display: flex;
+  flex: none;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0 var(--s-6) 0 0;
+  list-style: none;
+  animation: serit-kay 38s linear infinite;
+}
+
+.ana-serit-liste li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.ana-serit-liste svg { width: 18px; height: 18px; color: var(--c-accent); }
+
+.ana-serit:hover .ana-serit-liste { animation-play-state: paused; }
+
+@keyframes serit-kay {
+  to { transform: translateX(-100%); }
+}
+
 /* ---------- Nasıl çalışır ---------- */
 
 .ana-adimlar {
@@ -293,12 +334,30 @@
 
 .ana-adim-no {
   position: absolute;
-  top: var(--s-4);
+  top: var(--s-5);
   right: var(--s-5);
-  color: var(--c-border);
-  font-size: 2.6rem;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-full);
+  background: var(--c-accent-soft);
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 800;
-  line-height: 1;
+}
+
+/* Geniş ekranda adımlar arasında kesikli bağlantı çizgisi */
+@media (min-width: 1100px) {
+  .ana-adim:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    right: calc(-1 * var(--s-4));
+    width: var(--s-4);
+    border-top: 2px dashed var(--c-border);
+  }
 }
 
 /* ---------- İki yol (koyu bölüm) ---------- */
@@ -382,11 +441,40 @@
 
 .ana-veri-sayi {
   margin-bottom: var(--s-2);
-  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
+
+.ana-veri-cubuk {
+  height: 14px;
+  margin: var(--s-4) 0 var(--s-3);
+  overflow: hidden;
+  border-radius: var(--r-full);
+  background: repeating-linear-gradient(-45deg, var(--c-border) 0 6px, var(--c-bg) 6px 12px);
+}
+
+.ana-veri-cubuk span {
+  display: block;
+  width: 22.3%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c-primary);
+}
+
+.ana-veri-dagilim {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin: 0 0 var(--s-4);
+}
+
+.ana-veri-dagilim dt { color: var(--c-text-muted); font-size: 0.82rem; }
+.ana-veri-dagilim dd { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; }
+.ana-veri-dagilim div:first-child dd { color: var(--c-primary); }
+.ana-veri-dagilim div:last-child { text-align: right; }
 
 .ana-veri-kaynak { margin: 0; color: var(--c-text-muted); font-size: 0.8rem; }
 
@@ -435,5 +523,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ornek-tarama,
   .ornek-rozet,
-  .ornek-cubuk span { animation: none; }
+  .ornek-cubuk span,
+  .ana-serit-liste { animation: none; }
 }

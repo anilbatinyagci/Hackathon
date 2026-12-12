@@ -166,6 +166,12 @@ const teshis = sonTeshisiGetir()
 
 Ekranda kategori adı göstermek için: `import { kategoriAdi } from '../lib/kategoriler.js'`
 
+Ekranda eşyanın adını göstermek için `esyaAdi(teshis)` kullanılır: marka ve model biliniyorsa "Xiaomi Redmi Watch 4", sadece marka biliniyorsa "Xiaomi akıllı saat", hiçbiri yoksa "Akıllı saat" döner. `esya` alanı her zaman genel addır (marka içermez).
+
+```js
+import { esyaAdi } from '../lib/teshis.js'
+```
+
 **Teşhis soruları (G-08, sadece teşhis ekranı kullanır):** `/api/teshis` her çağrıda yukarıdaki alanlara ek olarak `soru` döndürür. `soru` `null` ise teşhis bitmiştir. Değilse:
 
 ```json

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { sonTeshisiGetir, sonTeshisiKaydet } from '../lib/teshis.js'
+import { sonTeshisiGetir, sonTeshisiKaydet, esyaAdi } from '../lib/teshis.js'
 import { rehberIste, kayitliRehber, kayitliAdim, adimKaydet } from '../lib/rehber.js'
 import { tamirKaydet } from '../lib/tamirKayitlari.js'
 import { ApiHatasi } from '../lib/api.js'
@@ -53,7 +53,7 @@ export default function Rehber() {
   }
 
   function onardim() {
-    tamirKaydet({ kategori: teshis.kategori, esya: teshis.esya, sonuc: 'onarildi' })
+    tamirKaydet({ kategori: teshis.kategori, esya: esyaAdi(teshis), sonuc: 'onarildi' })
     adimaGit('bitti')
   }
 
@@ -73,7 +73,7 @@ export default function Rehber() {
 
   if (!uygun) {
     return (
-      <Sayfa esya={teshis.esya}>
+      <Sayfa esya={esyaAdi(teshis)}>
         <div className="card rehber-bos">
           <p className="uyari uyari-hata">
             <strong>Bu tamir usta işi.</strong> {teshis.ariza}. Kendin açmaya ya da onarmaya çalışma; yanlış bir adım
@@ -90,7 +90,7 @@ export default function Rehber() {
 
   if (!rehber) {
     return (
-      <Sayfa esya={teshis.esya}>
+      <Sayfa esya={esyaAdi(teshis)}>
         {hata ? (
           <div className="card rehber-bos">
             <p className="uyari uyari-hata" role="alert">{hata}</p>
@@ -109,12 +109,12 @@ export default function Rehber() {
 
   if (adim === 'bitti') {
     return (
-      <Sayfa esya={teshis.esya}>
+      <Sayfa esya={esyaAdi(teshis)}>
         <div className="card rehber-bitti">
           <span className="rehber-bitti-ikon"><IconLeaf /></span>
           <h2>Tebrikler, onardın!</h2>
           <p>
-            {teshis.esya} çöpe gitmedi.
+            {esyaAdi(teshis)} çöpe gitmedi.
             {teshis.yeniFiyatiTL > 0 && (
               <> Yenisini almadığın için cebinde yaklaşık <strong>{(teshis.yeniFiyatiTL - teshis.tahminiTamirMaliyetiTL).toLocaleString('tr-TR')} TL</strong> kaldı.</>
             )}
@@ -133,7 +133,7 @@ export default function Rehber() {
 
   if (adim === -1 || typeof adim !== 'number' || adim >= toplam) {
     return (
-      <Sayfa esya={teshis.esya}>
+      <Sayfa esya={esyaAdi(teshis)}>
         <article className="card rehber-ozet">
           <h2>{rehber.baslik}</h2>
           {rehber.ozet && <p>{rehber.ozet}</p>}
@@ -171,7 +171,7 @@ export default function Rehber() {
   const son = adim === toplam - 1
 
   return (
-    <Sayfa esya={teshis.esya}>
+    <Sayfa esya={esyaAdi(teshis)}>
       <div className="rehber-ilerleme" aria-hidden="true">
         <span style={{ width: `${((adim + 1) / toplam) * 100}%` }} />
       </div>

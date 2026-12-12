@@ -42,11 +42,24 @@ export default function Layout() {
 
       <footer className="altbilgi">
         <div className="altbilgi-ic">
-          <Link to="/" className="brand" aria-label="Onar ana sayfa">
-            <OnarLogo />
-            <span>Onar</span>
-          </Link>
-          <p>Atma, onar. Yapay zeka ile sürdürülebilir bir gelecek için.</p>
+          <div className="altbilgi-marka">
+            <Link to="/" className="brand" aria-label="Onar ana sayfa">
+              <OnarLogo />
+              <span>Onar</span>
+            </Link>
+            <p>Bozulan eşyanı çöpe atma. Fotoğrafını çek, yapay zekayla teşhis et, adım adım onar.</p>
+          </div>
+          <ul className="altbilgi-menu">
+            {NAV.map(({ to, label }) => (
+              <li key={to}>
+                <Link to={to}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+          <div className="altbilgi-alt">
+            <p>Atma, onar. Yapay zeka ile sürdürülebilir bir gelecek için.</p>
+            <p>© 2026 Onar</p>
+          </div>
         </div>
       </footer>
 

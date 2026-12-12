@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import '@fontsource-variable/plus-jakarta-sans/wght.css'
+import '@fontsource-variable/bricolage-grotesque/wght.css'
 import './styles.css'
 
 createRoot(document.getElementById('root')).render(

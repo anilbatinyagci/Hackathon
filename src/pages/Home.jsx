@@ -11,6 +11,18 @@ import {
 } from '../components/Icons.jsx'
 import './Home.css'
 
+// Giriş altındaki kayan şerit: Onar'ın yardım ettiği tipik arızalar
+const ARIZALAR = [
+  'Kopan kulaklık kablosu',
+  'Şarj almayan telefon',
+  'Patlak bisiklet lastiği',
+  'Paslanmış zincir',
+  'Cızırdayan hoparlör',
+  'Gevşek şarj kablosu',
+  'Kayan bisiklet freni',
+  'Tıkanmış kulaklık ızgarası',
+]
+
 const ADIMLAR = [
   { icon: IconCamera, baslik: 'Fotoğrafını çek', metin: 'Bozuk eşyanın fotoğrafını çek, istersen sorunu bir cümleyle anlat.' },
   { icon: IconQuestion, baslik: 'Birkaç soruya cevap ver', metin: 'Yapay zeka bir tamirci gibi kısa sorular sorar, arızayı netleştirir.' },
@@ -56,13 +68,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Kayan şerit */}
+      <div className="ana-serit" aria-label="Onarabileceğin arızalardan örnekler">
+        {[0, 1].map((kopya) => (
+          <ul key={kopya} className="ana-serit-liste" aria-hidden={kopya === 1 || undefined}>
+            {ARIZALAR.map((a) => (
+              <li key={a}>
+                <IconWrench />
+                {a}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+
       {/* Nasıl çalışır */}
       <section id="nasil" className="ana-kap ana-bolum">
         <p className="ana-ust-baslik">Nasıl çalışır?</p>
         <h2 className="ana-baslik">Fotoğraftan tamire dört adım</h2>
         <ol className="ana-adimlar">
           {ADIMLAR.map(({ icon: Icon, baslik, metin }, i) => (
-            <li key={baslik} className="ana-adim">
+            <li key={baslik} className="ana-adim gorun">
               <span className="ana-adim-ikon"><Icon /></span>
               <span className="ana-adim-no">{i + 1}</span>
               <h3>{baslik}</h3>
@@ -78,7 +104,7 @@ export default function Home() {
           <p className="ana-ust-baslik">Her arızaya doğru yol</p>
           <h2 className="ana-baslik">Kolaysa sen onar, zorsa yalnız kalma</h2>
           <div className="ana-yollar">
-            <article className="ana-yol">
+            <article className="ana-yol gorun">
               <span className="ana-yol-ikon"><IconWrench /></span>
               <h3>Kendin onar</h3>
               <p>Fotoğraflı adımlar, gereken aletler ve güvenlik uyarıları. Bir adımda takılırsan “Takıldım” de, yapay zeka o adıma özel cevap versin.</p>
@@ -87,7 +113,7 @@ export default function Home() {
                 <li><IconCheck />Fotoğraf çekip “doğru mu?” diye sor</li>
               </ul>
             </article>
-            <article className="ana-yol">
+            <article className="ana-yol gorun">
               <span className="ana-yol-ikon ana-yol-ikon-sari"><IconPeople /></span>
               <h3>Yardım al</h3>
               <p>Usta işi arızalarda seni yakınındaki tamirden anlayan gençlere ve tamir buluşmalarına yönlendiririz.</p>
@@ -102,7 +128,7 @@ export default function Home() {
 
       {/* Güvenlik ve etki */}
       <section className="ana-kap ana-bolum ana-ikili">
-        <article className="card ana-guvenlik">
+        <article className="card ana-guvenlik gorun">
           <span className="ana-yol-ikon"><IconShield /></span>
           <div>
             <h3>Önce güvenlik</h3>
@@ -112,19 +138,33 @@ export default function Home() {
             </p>
           </div>
         </article>
-        <article className="card ana-veri">
+        <article className="card ana-veri gorun">
           <p className="ana-veri-sayi">62 milyon ton</p>
-          <p>
-            2022’de dünyada oluşan elektronik atık. Yalnızca <strong>%22,3’ü</strong> kayıt altında toplanıp geri
-            dönüştürüldü.
-          </p>
+          <p>2022’de dünyada oluşan elektronik atık. Çoğu kayıt dışı kalıyor.</p>
+          <div
+            className="ana-veri-cubuk"
+            role="img"
+            aria-label="Elektronik atığın yüzde 22,3'ü geri dönüştürüldü, yüzde 77,7'si kayıt dışı kaldı"
+          >
+            <span />
+          </div>
+          <dl className="ana-veri-dagilim">
+            <div>
+              <dt>Geri dönüştürüldü</dt>
+              <dd>%22,3</dd>
+            </div>
+            <div>
+              <dt>Kayıt dışı kaldı</dt>
+              <dd>%77,7</dd>
+            </div>
+          </dl>
           <p className="ana-veri-kaynak">Kaynak: Küresel E-Atık Raporu 2024 (BM / ITU)</p>
         </article>
       </section>
 
       {/* Son çağrı */}
       <section className="ana-kap ana-bolum">
-        <div className="ana-cagri">
+        <div className="ana-cagri gorun">
           <div>
             <h2>Çekmecendeki bozuk eşya ne olacak?</h2>
             <p>Bir fotoğraf yeter. Onarılabiliyorsa birlikte onaralım; her tamir etki panelinde birikir.</p>
