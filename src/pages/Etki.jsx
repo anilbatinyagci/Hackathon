@@ -4,10 +4,13 @@ import { Link } from 'react-router-dom'
 import etkiKatsayilariVerisi from '../data/etki-katsayilari.json'
 import okulSiralamasiVerisi from '../data/okul-siralamasi.json'
 import { tamirKaydet, tamirKayitlariniGetir } from '../lib/tamirKayitlari.js'
+import { sonTeshisiGetir, sonTeshisiKaydet, esyaAdi as teshisEsyaAdi } from '../lib/teshis.js'
 import { KATEGORI_ADLARI, kategoriAdi } from '../lib/kategoriler.js'
-import { IconArrow, IconCamera, IconLeaf, IconWrench } from '../components/Icons.jsx'
+import { IconArrow, IconCamera, IconLeaf, IconPeople, IconWrench } from '../components/Icons.jsx'
 
 const SECILI_OKUL_ANAHTARI = 'onar.seciliOkul'
+const TAMAMLANAN_YARDIM_ANAHTARI = 'onar.tamamlananYardimlar'
+const YENI_ONARIM_SURESI_MS = 3 * 60 * 1000
 
 const KATEGORI_LISTESI = Object.entries(KATEGORI_ADLARI).map(([kimlik, ad]) => ({
   kimlik,
@@ -73,6 +76,20 @@ function seciliOkulOku() {
   }
 }
 
+function tamamlananYardimlariOku() {
+  try {
+    const kayitli = JSON.parse(sessionStorage.getItem(TAMAMLANAN_YARDIM_ANAHTARI) ?? '[]')
+    return Array.isArray(kayitli) ? kayitli : []
+  } catch {
+    return []
+  }
+}
+
+function gecerliAktifTeshisOku() {
+  const t = sonTeshisiGetir()
+  return t && t.fotografUygun !== false ? t : null
+}
+
 export default function Etki() {
   const katsayilar = useMemo(
     () =>
@@ -106,6 +123,8 @@ export default function Etki() {
   )
 
   const [kayitlar, setKayitlar] = useState(tamirKayitlariniGetir)
+  const [aktifTeshis, setAktifTeshis] = useState(gecerliAktifTeshisOku)
+  const [tamamlananYardimIdleri, setTamamlananYardimIdleri] = useState(tamamlananYardimlariOku)
   const [seciliKategori, setSeciliKategori] = useState('kulaklik')
   const [esyaAdi, setEsyaAdi] = useState('')
   const [bildirim, setBildirim] = useState('')
@@ -113,7 +132,14 @@ export default function Etki() {
   const [seciliOkul, setSeciliOkul] = useState(() => seciliOkulOku() || okullar[0]?.okul || '')
 
   useEffect(() => {
-    const yenile = () => setKayitlar(tamirKayitlariniGetir())
+    window.scrollTo(0, 0)
+  }, [])
+
+  useEffect(() => {
+    const yenile = () => {
+      setKayitlar(tamirKayitlariniGetir())
+      setAktifTeshis(gecerliAktifTeshisOku())
+    }
     window.addEventListener('storage', yenile)
     window.addEventListener('focus', yenile)
     return () => {
@@ -122,14 +148,30 @@ export default function Etki() {
     }
   }, [])
 
+  useEffect(() => {
+    const onarilanlar = kayitlar.filter((k) => k?.sonuc === 'onarildi')
+    const son = onarilanlar.at(-1)
+    if (!son?.tarih) return
+    const fark = Date.now() - Date.parse(son.tarih)
+    if (fark >= 0 && fark <= YENI_ONARIM_SURESI_MS) {
+      const katsayi = katsayiHaritasi[son.kategori] ?? katsayiHaritasi.diger
+      const ekTL = tlBicimle(Number(katsayi?.yeniFiyatiTL) || 0)
+      const ekAtik = kgBicimle(Number(katsayi?.ortalamaAgirlikKg) || 0)
+      const ekKarbon = kgBicimle(Number(katsayi?.uretimKarbonuKg) || 0, 1)
+      setBildirim((onceki) =>
+        onceki || `Harika! ${son.esya || kategoriAdi(son.kategori)} etkine eklendi (+${ekTL}, +${ekAtik} e-atık, +${ekKarbon} CO₂).`,
+      )
+    }
+  }, [katsayiHaritasi])
+
   const onarilanKayitlar = useMemo(
     () => kayitlar.filter((k) => k?.sonuc === 'onarildi'),
     [kayitlar],
   )
 
   const yardimKayitlari = useMemo(
-    () => kayitlar.filter((k) => k?.sonuc === 'yardim-istendi'),
-    [kayitlar],
+    () => kayitlar.filter((k) => k?.sonuc === 'yardim-istendi' && !tamamlananYardimIdleri.includes(k.id)),
+    [kayitlar, tamamlananYardimIdleri],
   )
 
   const toplamEtki = useMemo(() => {
@@ -241,6 +283,50 @@ export default function Etki() {
     setBildirim(`${temizEsya} kaydedildi: +${ekTL}, +${ekAtik} e-atık, +${ekKarbon} CO₂ önlendi.`)
   }
 
+  function yardimiOnarildiIsaretle(kayit) {
+    if (!kayit || tamamlananYardimIdleri.includes(kayit.id)) return
+    const kategori = kayit.kategori || 'diger'
+    const ad = kayit.esya || kategoriAdi(kategori)
+    try {
+      tamirKaydet({
+        kategori,
+        esya: ad,
+        sonuc: 'onarildi',
+      })
+    } catch {
+      return
+    }
+    const yeniListe = [...tamamlananYardimIdleri, kayit.id]
+    setTamamlananYardimIdleri(yeniListe)
+    try {
+      sessionStorage.setItem(TAMAMLANAN_YARDIM_ANAHTARI, JSON.stringify(yeniListe))
+    } catch {
+      // SessionStorage kullanılamıyorsa sessizce geç.
+    }
+    setKayitlar(tamirKayitlariniGetir())
+    const katsayi = katsayiHaritasi[kategori] ?? katsayiHaritasi.diger
+    const ekTL = tlBicimle(Number(katsayi?.yeniFiyatiTL) || 0)
+    const ekAtik = kgBicimle(Number(katsayi?.ortalamaAgirlikKg) || 0)
+    const ekKarbon = kgBicimle(Number(katsayi?.uretimKarbonuKg) || 0, 1)
+    setBildirim(`${ad} onarıldı olarak eklendi: +${ekTL}, +${ekAtik} e-atık, +${ekKarbon} CO₂ önlendi.`)
+  }
+
+  function aktifTeshisiKapat() {
+    sonTeshisiKaydet(null)
+    setAktifTeshis(null)
+  }
+
+  const aktifTeshisAdi = aktifTeshis ? teshisEsyaAdi(aktifTeshis) || aktifTeshis.esya : ''
+  const sonOnarilan = onarilanKayitlar.at(-1)
+  const aktifTeshisAzOnceOnarildi = Boolean(
+    aktifTeshis &&
+      sonOnarilan &&
+      sonOnarilan.kategori === aktifTeshis.kategori &&
+      sonOnarilan.esya === aktifTeshisAdi &&
+      sonOnarilan.tarih &&
+      Date.now() - Date.parse(sonOnarilan.tarih) <= YENI_ONARIM_SURESI_MS,
+  )
+
   // Ortalama binek otomobil için ~0.17 kg CO2/km, bir telefon tam şarjı için ~0.008 kg CO2 varsayımı.
   const otomobilKm = Math.round(toplamEtki.karbonKg / 0.17)
   const telefonSarji = Math.round(toplamEtki.karbonKg / 0.008)
@@ -255,23 +341,57 @@ export default function Etki() {
           </p>
         </div>
         {yardimKayitlari.length > 0 && (
-          <div className="etki-yardim-rozet">
+          <Link to="/yardim" className="etki-yardim-rozet">
             <span>{yardimKayitlari.length} yardım talebi bekliyor</span>
-          </div>
+          </Link>
         )}
       </header>
 
       {bildirim && (
         <div className="etki-bildirim" role="status" aria-live="polite">
           <span>{bildirim}</span>
-          <button
-            type="button"
-            className="etki-bildirim-kapat"
-            onClick={() => setBildirim('')}
-          >
-            Kapat
-          </button>
+          <div className="etki-bildirim-eylemler">
+            <Link
+              to="/teshis"
+              className="etki-bildirim-link"
+              onClick={() => sonTeshisiKaydet(null)}
+            >
+              Başka eşya onar
+            </Link>
+            <button
+              type="button"
+              className="etki-bildirim-kapat"
+              onClick={() => setBildirim('')}
+            >
+              Kapat
+            </button>
+          </div>
         </div>
+      )}
+
+      {aktifTeshis && !aktifTeshisAzOnceOnarildi && (
+        <aside className="card etki-devam-bandi" aria-label="Devam eden teşhis">
+          <div className="etki-devam-metin">
+            <span className="eyebrow">Devam eden teşhis</span>
+            <strong>{aktifTeshisAdi}</strong>
+            {aktifTeshis.ariza && <p>{aktifTeshis.ariza}</p>}
+          </div>
+          <div className="etki-devam-eylemler">
+            {aktifTeshis.zorluk !== 'usta' && (
+              <Link to="/rehber" className="btn btn-primary etki-devam-btn">
+                <IconWrench />
+                <span>Rehbere devam et</span>
+              </Link>
+            )}
+            <Link to="/yardim" className="btn btn-secondary etki-devam-btn">
+              <IconPeople />
+              <span>Yardım al</span>
+            </Link>
+            <button type="button" className="link-btn" onClick={aktifTeshisiKapat}>
+              Kapat
+            </button>
+          </div>
+        </aside>
       )}
 
       <div className="etki-kpi-izgara" aria-label="Toplam sürdürülebilirlik etkisi">
@@ -412,6 +532,7 @@ export default function Etki() {
                 <ul className="etki-gecmis-listesi" aria-label="Tamir kayıtları">
                   {tersGecmis.map((kayit) => {
                     const onarildiMi = kayit.sonuc === 'onarildi'
+                    const yardimTamamlandi = tamamlananYardimIdleri.includes(kayit.id)
                     const katsayi = katsayiHaritasi[kayit.kategori] ?? katsayiHaritasi.diger
                     return (
                       <li key={kayit.id} className="etki-gecmis-oge">
@@ -424,18 +545,42 @@ export default function Etki() {
                         </div>
                         <div className="etki-gecmis-sag">
                           <span className={`etki-durum-rozet ${onarildiMi ? 'onarildi' : 'yardim'}`}>
-                            {onarildiMi ? 'Onarıldı' : 'Yardım istendi'}
+                            {onarildiMi ? 'Onarıldı' : yardimTamamlandi ? 'Tamamlandı' : 'Yardım istendi'}
                           </span>
                           {onarildiMi && katsayi && (
                             <span className="etki-gecmis-katki">
                               +{tlBicimle(Number(katsayi.yeniFiyatiTL) || 0)}
                             </span>
                           )}
+                          {!onarildiMi && !yardimTamamlandi && (
+                            <button
+                              type="button"
+                              className="etki-tamamla-btn"
+                              onClick={() => yardimiOnarildiIsaretle(kayit)}
+                            >
+                              Onarıldı olarak kaydet
+                            </button>
+                          )}
                         </div>
                       </li>
                     )
                   })}
                 </ul>
+
+                <div className="etki-akis-eylemler">
+                  <Link
+                    to="/teshis"
+                    className="btn btn-secondary"
+                    onClick={() => sonTeshisiKaydet(null)}
+                  >
+                    <IconCamera />
+                    <span>Yeni eşya teşhis et</span>
+                  </Link>
+                  <Link to="/yardim" className="btn btn-secondary">
+                    <IconPeople />
+                    <span>Yardım ve buluşmalar</span>
+                  </Link>
+                </div>
               </>
             )}
           </section>
