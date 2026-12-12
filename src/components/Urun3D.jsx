@@ -1,15 +1,37 @@
 // Teşhis edilen eşyanın 3D kartı. three.js'i sadece bu kart açılınca yükler (ilk açılış hızlı kalsın).
+// Eşyanın modeli yoksa (örnek: klima, kapı, şemsiye) 3D yerine gencin kendi fotoğrafı gösterilir.
 import { lazy, Suspense } from 'react'
+import { modelVar } from '../lib/modelListesi.js'
+import KategoriIkonu from './KategoriIkonu.jsx'
 
 const Model3D = lazy(() => import('./Model3D.jsx'))
 
 /**
  * @param {string} kategori  docs/SOZLESMELER.md 1. bölümdeki kimlik
- * @param {string} [bicim]   Eşyanın biçimi (SOZLESMELER.md 6. bölüm), örn. kulak-ustu
- * @param {string} [foto]    Fotoğrafın dataUrl'i (telefonun ekranına ve "diğer" kartına yansır)
+ * @param {string} [bicim]   Eşyanın biçimi (SOZLESMELER.md 6. bölüm), örn. kulak-ustu, buzdolabi
+ * @param {string} [foto]    Fotoğrafın dataUrl'i (telefon ve dizüstü ekranına yansır; modeli olmayan eşyada gösterilir)
  * @param {string} ad        Ekranda gösterilecek eşya adı (esyaAdi)
  */
 export default function Urun3D({ kategori, bicim, foto, ad }) {
+  if (!modelVar(kategori, bicim)) {
+    return (
+      <figure className="card urun-3d">
+        <div className="urun-3d-alan urun-foto-alan">
+          {foto ? (
+            <img src={foto} alt={`${ad} fotoğrafı`} />
+          ) : (
+            <span className="urun-foto-ikon" aria-hidden="true">
+              <KategoriIkonu kategori={kategori} />
+            </span>
+          )}
+        </div>
+        <figcaption>
+          <strong>{ad}</strong>
+          <span>{foto ? 'Senin çektiğin fotoğraf' : 'Bu eşyanın 3D modeli yok'}</span>
+        </figcaption>
+      </figure>
+    )
+  }
   return (
     <figure className="card urun-3d">
       <div className="urun-3d-alan" role="img" aria-label={`${ad} için döndürülebilir 3D model`}>
