@@ -263,8 +263,8 @@
    Gösterişli katman (rehber)
    ========================================================== */
 
-.rehber-ilerleme { height: 8px; box-shadow: 0 0 0 1px rgb(16 36 28 / 5%) inset; }
-.rehber-ilerleme span { background: var(--g-vurgu); box-shadow: 0 0 12px rgb(242 165 22 / 60%); }
+.rehber-ilerleme { height: 8px; }
+.rehber-ilerleme span { background: var(--c-primary); }
 
 .rehber-adim-no {
   justify-self: start;
@@ -273,16 +273,12 @@
   gap: 4px;
   padding: 4px 12px;
   border-radius: var(--r-full);
-  background: var(--g-ana);
+  background: var(--c-primary);
   color: #fff;
-  box-shadow: var(--parilti);
 }
 
 .rehber-adim-no span { color: rgb(255 255 255 / 75%); }
 
-.rehber-adim img { box-shadow: 0 18px 40px -20px rgb(16 36 28 / 45%); transition: transform 0.3s; }
-.rehber-adim img:hover { transform: scale(1.015); }
+.rehber-adim img { box-shadow: var(--shadow); }
 
 .rehber-adim-metin { font-size: 1.15rem; }
-
-.balon-usta { box-shadow: 0 10px 24px -16px rgb(11 122 85 / 45%); }

@@ -37,8 +37,7 @@
 
 .kronik-liste > li.uyusan {
   border-color: var(--c-primary);
-  background: linear-gradient(120deg, var(--c-primary-soft), var(--c-surface));
-  box-shadow: 0 10px 24px -16px rgb(11 122 85 / 50%);
+  background: var(--c-primary-soft);
 }
 
 .kronik-madde-ust { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2); }

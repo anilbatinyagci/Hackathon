@@ -170,7 +170,7 @@
   from { opacity: 0; transform: translateY(0.6em); }
 }
 
-/* Ana sayfa: "Atma," beyaz kalsın, "onar." parıltısı sürsün */
+/* Ana sayfa: "Atma," beyaz kalsın */
 .ana-giris h1.kelimeli > span:first-child {
   background: none;
   color: #fff;
@@ -180,19 +180,9 @@
 }
 
 .ana-giris h1.kelimeli > span:last-child {
-  animation: kelime-gir 0.9s 0.18s cubic-bezier(0.22, 1, 0.36, 1) backwards, parilti-kay 5s 1.1s linear infinite;
+  animation: kelime-gir 0.9s 0.18s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* İç sayfa başlıklarında degrade her kelimede devam etsin (başlığın kendi degradesi kapanır, üst üste binmesin) */
-.content:not(.genis) h1:has(.kelimeli) { background: none; color: var(--c-text); }
-.content:not(.genis) h1 .kelimeli > span {
-  background: var(--g-baslik);
-  background-size: 260% 100%;
-  background-position: calc(var(--i, 0) * 45%) 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 /* Ana sayfadaki örnek telefon aşağıdan süzülerek gelir */
 .ornek { animation: kart-yuksel 1.2s 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
@@ -261,16 +251,10 @@
 
 .topnav a:not(.active):hover::after { transform: scaleX(1); }
 
-/* Düğmeler: üzerine gelince yükselir ve parlar */
-.btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 18px 38px -14px rgb(11 122 85 / 60%); }
-.btn-secondary:hover:not(:disabled) { transform: translateY(-3px); }
+/* Düğmeler: üzerine gelince hafifçe yükselir */
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn-secondary:hover:not(:disabled) { transform: translateY(-2px); }
 
-/* Canlılık göstergesi: rozet ikonu nabız gibi atar */
-.eyebrow svg { animation: nabiz 1.6s ease-in-out infinite; }
-
-@keyframes nabiz {
-  50% { transform: scale(1.18); }
-}
 
 /* Açılır kutular (kaynaklar, ayrıntılar) yumuşak açılır */
 :root { interpolate-size: allow-keywords; }
