@@ -115,3 +115,28 @@
   .kronik-radar::after,
   .kronik-iskelet { animation: none; }
 }
+
+/* Genel sık sorunlar (modele özel sonuç yoksa) */
+.kronik-bos {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.kronik-liste .kronik-cozum {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--c-text);
+}
+
+.kronik-kim {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kronik-kim-kendin { background: var(--c-primary-soft); color: var(--c-primary-dark); }
+.kronik-kim-yardim { background: var(--c-accent-soft); color: var(--c-text); }
+.kronik-kim-usta { background: var(--c-danger-soft); color: var(--c-danger); }
