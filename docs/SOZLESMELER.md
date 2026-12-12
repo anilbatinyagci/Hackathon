@@ -102,6 +102,9 @@ Her kategori için bir kayıt:
 | `yeniFiyatiTL` | Yenisini almak yerine tamir edince cepte kalan yaklaşık para |
 | `uretimKarbonuKg` | Yenisinin üretiminden kaynaklanan karbon salımı (kg CO₂e) |
 | `ornek` | `true` ise değer **uydurma bir örnektir** ve sunumda kullanılamaz. Arda gerçek kaynakla doldurunca `false` yapar. |
+| `kaynaklar` | İsteğe bağlı. Her değerin ayrı kaynağı: `{ "agirlik": "...", "fiyat": "...", "karbon": "..." }`. Jüriye "bu rakam nereden?" sorusunun cevabı. |
+
+**Hesap yöntemi (12.12.2026):** Fiyatlar Türkiye'deki resmi mağaza ya da büyük satıcı fiyatıdır (KDV dahil). Karbon, **yenisinin üretiminden** kaynaklanan salımdır; kullanım ve taşıma dahil değildir. Kaynakta yalnızca toplam varsa üretim payı alınır, belirsizse düşük değer seçilir. `diger` için abartmamak adına en küçük eşyanın (şarj adaptörü) değerleri kullanılır.
 
 ---
 
