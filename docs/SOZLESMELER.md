@@ -102,6 +102,9 @@ Her kategori için bir kayıt:
 | `yeniFiyatiTL` | Yenisini almak yerine tamir edince cepte kalan yaklaşık para |
 | `uretimKarbonuKg` | Yenisinin üretiminden kaynaklanan karbon salımı (kg CO₂e) |
 | `ornek` | `true` ise değer **uydurma bir örnektir** ve sunumda kullanılamaz. Arda gerçek kaynakla doldurunca `false` yapar. |
+| `kaynaklar` | İsteğe bağlı. Her değerin ayrı kaynağı: `{ "agirlik": "...", "fiyat": "...", "karbon": "..." }`. Jüriye "bu rakam nereden?" sorusunun cevabı. |
+
+**Hesap yöntemi (12.12.2026):** Fiyatlar Türkiye'deki resmi mağaza ya da büyük satıcı fiyatıdır (KDV dahil). Karbon, **yenisinin üretiminden** kaynaklanan salımdır; kullanım ve taşıma dahil değildir. Kaynakta yalnızca toplam varsa üretim payı alınır, belirsizse düşük değer seçilir. `diger` için abartmamak adına en küçük eşyanın (şarj adaptörü) değerleri kullanılır.
 
 ---
 
@@ -123,6 +126,8 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 
 ```json
 {
+  "fotografUygun": true,
+  "uygunsuzlukMesaji": "",
   "esya": "Kablosuz kulaklık",
   "kategori": "kulaklik",
   "marka": "Bilinmiyor",
@@ -134,18 +139,40 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
   "tahminiTamirMaliyetiTL": 0,
   "yeniFiyatiTL": 1500,
   "guvenlikUyarilari": ["Kulaklığı sıvıya batırma."],
-  "rehberAramaTerimi": "earbud charging contacts cleaning"
+  "rehberAramaTerimi": "earbud charging contacts cleaning",
+  "sorular": [
+    { "soru": "Şarj kutusuna koyunca ışık yanıyor mu?", "cevap": "Yanıyor ama sol kulaklık şarj olmuyor" }
+  ]
 }
 ```
 
 | Alan | Açıklama |
 |---|---|
+| `fotografUygun` | `false` ise fotoğrafta tamir edilecek bir eşya seçilemedi; `uygunsuzlukMesaji` gence ne yapacağını söyler, diğer alanlar kullanılmaz |
 | `kategori` | 1. bölümdeki kimliklerden biri |
 | `zorluk` | `kendin` (kendin onarabilirsin), `yardim` (yardım al), `usta` (usta gerekir) |
 | `eminlik` | 0–100 arası teşhis eminliği |
 | `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |
+| `sorular` | Teşhis sorularına gencin verdiği cevaplar (G-08). Soru sorulmadıysa boş liste |
 
 `zorluk` değeri `yardim` ya da `usta` ise kullanıcı Yardım ekranına yönlendirilir.
+
+**Son teşhisi okumak:** Rehber ve Yardım ekranları, gencin son teşhisini şöyle okur (yoksa `null` döner):
+
+```js
+import { sonTeshisiGetir } from '../lib/teshis.js'
+const teshis = sonTeshisiGetir()
+```
+
+Ekranda kategori adı göstermek için: `import { kategoriAdi } from '../lib/kategoriler.js'`
+
+**Teşhis soruları (G-08, sadece teşhis ekranı kullanır):** `/api/teshis` her çağrıda yukarıdaki alanlara ek olarak `soru` döndürür. `soru` `null` ise teşhis bitmiştir. Değilse:
+
+```json
+{ "metin": "Kabloyu taktığında yuvaya tam oturuyor mu?", "tip": "secim", "secenekler": ["Tam oturuyor", "Dışarıda kalıyor", "Bilmiyorum"], "neden": "Yuvada toz olup olmadığını anlamak için." }
+```
+
+`tip` `fotograf` ise gençten yakın fotoğraf istenir (`secenekler` boş). Cevaplar bir sonraki istekte `gecmis: [{ soru, cevap, gorsel? }]` olarak gönderilir. En fazla 5 soru sorulur; eminlik %90'a ulaşınca sorular biter.
 
 ---
 
@@ -176,3 +203,57 @@ Bir kaydın şekli:
 | `sonuc` | `onarildi` (kendi onardı), `yardim-istendi` (yardım talebi gönderdi) |
 
 Etki paneli; kurtarılan eşya sayısını, tasarrufu, önlenen atığı ve karbonu, `sonuc` değeri `onarildi` olan kayıtları **etki katsayılarıyla** çarparak hesaplar.
+
+Rehberin son adımında genç **"Onardım!"** düğmesine basınca `sonuc: "onarildi"` kaydı yazılır (G-09). `yardim-istendi` kaydını Yardım ekranı yazar (G-11/G-14).
+
+---
+
+## 8. Tamir rehberi
+
+**Üreten:** Yiğit (G-09) · **Kullanan:** Yiğit (rehber ekranı, G-10 "takıldım")
+
+`POST /api/rehber` teşhis sonucunu (6. bölüm) alır, şunu döndürür. `zorluk` değeri `usta` olan teşhis için rehber verilmez (400, `kod: "usta"`).
+
+```json
+{
+  "baslik": "iPhone Şarj Girişi Temizliği",
+  "ozet": "Kablonun tam oturmasını engelleyen tozu güvenle temizleyeceğiz.",
+  "sure": "10 dakika",
+  "zorluk": "kolay",
+  "aletler": ["Plastik kürdan", "Fener"],
+  "guvenlik": ["Telefonu kapat.", "Metal iğne ya da ataş kullanma."],
+  "adimlar": [
+    { "metin": "Fenerle şarj girişinin içine bak.", "uyari": "", "gorsel": "https://guide-images.cdn.ifixit.com/..." }
+  ],
+  "kaynak": { "baslik": "How to Clean your iPhone's Lightning Port", "url": "https://www.ifixit.com/Guide/...", "yazar": "Alex Diaz-Kokaisl", "lisans": "CC BY-NC-SA 3.0" }
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `zorluk` | `kolay`, `orta`, `zor` |
+| `adimlar[].gorsel` | iFixit adım fotoğrafı; yoksa `null` |
+| `kaynak` | iFixit rehberi. **Ekranda mutlaka gösterilir** (lisans şartı). Uygun iFixit rehberi bulunamazsa `null`: adımları yapay zeka yazmıştır, fotoğraf yoktur |
+
+---
+
+## 9. Takıldım (rehberde soru)
+
+**Üreten ve kullanan:** Yiğit (G-10)
+
+`POST /api/takildim`: rehberin bir adımında takılan gencin sorusu. Yapay zeka adımın metnine ve fotoğrafına bakarak cevaplar.
+
+Girdi: `{ teshis: { esya, ariza }, rehberBaslik, adim: { no, toplam, metin, uyari, gorsel }, soru, gecmis: [{ soru, cevap }], foto? }`. `foto` gencin çektiği fotoğraftır (`{ base64, mimeType }`), isteğe bağlı.
+
+Çıktı:
+
+```json
+{ "cevap": "Plastik kürdan yoksa ince bir plastik kart kenarı da olur.", "uyari": "Metal iğne kullanma.", "yardimOner": false }
+```
+
+| Alan | Açıklama |
+|---|---|
+| `uyari` | Cevapla ilgili güvenlik uyarısı, yoksa boş |
+| `yardimOner` | `true` ise genç durmalı; ekranda "Yardım al" düğmesi gösterilir (bir şey kırıldı, ısınma, yanık kokusu vb.) |
+
+Bir adımda en fazla 5 soru sorulur; sonrasında `429` ve yardım önerisi döner.

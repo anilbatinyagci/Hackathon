@@ -1,0 +1,260 @@
+/* Tamir rehberi ekranı · sahibi: Yiğit */
+
+.rehber-icerik {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  max-width: 560px;
+  margin-top: var(--s-5);
+}
+
+.rehber-bos,
+.rehber-ozet,
+.rehber-adim,
+.rehber-bitti {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.rehber-bos p { margin: 0; }
+
+/* Yükleniyor */
+.rehber-yukleniyor {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  text-align: center;
+}
+
+/* Özet */
+.rehber-ozet h2,
+.rehber-bitti h2 { margin: 0; font-size: 1.4rem; }
+.rehber-ozet > p { margin: 0; }
+
+.rehber-ozet h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-text-muted);
+  margin-bottom: var(--s-2);
+}
+
+.rehber-bilgi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rehber-bilgi li {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-full);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Adım */
+.rehber-ilerleme {
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--c-border);
+  overflow: hidden;
+}
+
+.rehber-ilerleme span {
+  display: block;
+  height: 100%;
+  background: var(--c-primary);
+  transition: width 0.3s ease-out;
+}
+
+.rehber-adim-no {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+
+.rehber-adim-no span { color: var(--c-text-muted); font-weight: 400; }
+
+.rehber-adim img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+}
+
+.rehber-adim-metin {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.rehber-dugmeler {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s-2);
+}
+
+.rehber-yardim {
+  justify-self: center;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.rehber-kaynak {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--c-text-muted);
+}
+
+.rehber-kaynak a { color: inherit; }
+
+/* Takıldım (G-10) */
+.takildim-ac { width: 100%; }
+
+.takildim {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+}
+
+.takildim-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.takildim-kapat { padding: var(--s-1) var(--s-2); }
+
+.takildim-sohbet {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.takildim-sohbet li { display: grid; gap: var(--s-2); }
+
+.balon {
+  max-width: 90%;
+  margin: 0;
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+}
+
+.balon-genc {
+  justify-self: end;
+  background: var(--c-primary);
+  color: #fff;
+  border-bottom-right-radius: var(--r-sm);
+}
+
+.balon-genc img {
+  display: block;
+  width: 120px;
+  margin-bottom: var(--s-2);
+  border-radius: var(--r-sm);
+}
+
+.balon-usta {
+  display: grid;
+  gap: var(--s-2);
+  justify-self: start;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-bottom-left-radius: var(--r-sm);
+}
+
+.balon-usta p { margin: 0; }
+.balon-usta .uyari { padding: var(--s-2) var(--s-3); font-size: 0.9rem; }
+
+.takildim-bekle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.takildim-hazir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.takildim-hazir .btn {
+  min-height: 40px;
+  padding: var(--s-2) var(--s-3);
+  font-size: 0.9rem;
+}
+
+.takildim-form { display: grid; gap: var(--s-2); }
+
+.takildim-form textarea {
+  width: 100%;
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  font: inherit;
+  resize: vertical;
+  background: var(--c-surface);
+}
+
+.takildim-foto {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.takildim-foto img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+}
+
+.takildim-foto .link-btn { color: var(--c-danger); }
+
+.takildim-dugmeler {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2);
+}
+
+/* Bitti */
+.rehber-bitti {
+  justify-items: center;
+  text-align: center;
+}
+
+.rehber-bitti p { margin: 0; }
+.rehber-bitti .btn { width: 100%; }
+
+.rehber-bitti-ikon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-full);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+/* Rehber tek, ortalanmış sütun */
+.page.rehber {
+  max-width: 560px;
+  margin-inline: auto;
+}
