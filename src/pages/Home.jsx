@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   IconCamera,
@@ -20,6 +21,47 @@ const KATEGORILER = Object.entries(KATEGORI_ADLARI).map(([kimlik, ad]) => ({
   kimlik,
   ad: kimlik === 'diger' ? 'Diğer eşyalar' : ad,
 }))
+
+const RAKAMLAR = [
+  { sayi: Object.keys(KATEGORI_ADLARI).length, ek: '', metin: 'eşya türü tanınıyor' },
+  { sayi: tamirciler.length, ek: '', metin: 'tamirci genç seni bekliyor' },
+  { sayi: bulusmalar.length, ek: '', metin: 'tamir buluşması' },
+  { sayi: 0, ek: ' TL', metin: 'ücret, üyelik yok' },
+]
+
+/** Ekrana gelince 0'dan hedefe sayan rakam. Hareket azaltma tercihinde direkt hedefi gösterir. */
+function SayanRakam({ hedef, ek }) {
+  const ref = useRef(null)
+  const [deger, setDeger] = useState(hedef)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || hedef === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setDeger(0)
+    let kare
+    const gozlem = new IntersectionObserver(([g]) => {
+      if (!g.isIntersecting) return
+      gozlem.disconnect()
+      const bas = performance.now()
+      const adim = (t) => {
+        const ilerleme = Math.min(1, (t - bas) / 1200)
+        setDeger(Math.round(hedef * (1 - (1 - ilerleme) ** 3)))
+        if (ilerleme < 1) kare = requestAnimationFrame(adim)
+      }
+      kare = requestAnimationFrame(adim)
+    })
+    gozlem.observe(el)
+    return () => {
+      gozlem.disconnect()
+      cancelAnimationFrame(kare)
+    }
+  }, [hedef])
+  return (
+    <strong ref={ref}>
+      {deger}
+      {ek}
+    </strong>
+  )
+}
 
 const ONERILER = ['Telefonum şarj olmuyor', 'Kulaklığın bir tarafı çalışmıyor', 'Bisiklet lastiğim patladı']
 
@@ -77,6 +119,9 @@ export default function Home() {
     <div className="ana">
       {/* Giriş */}
       <section className="ana-giris">
+        <span className="ana-isik ana-isik-1" aria-hidden="true" />
+        <span className="ana-isik ana-isik-2" aria-hidden="true" />
+        <span className="ana-isik ana-isik-3" aria-hidden="true" />
         <div className="ana-kap ana-giris-ic">
           <div className="ana-giris-metin">
             <p className="eyebrow">
@@ -111,6 +156,18 @@ export default function Home() {
           <OrnekEkran />
         </div>
       </section>
+
+      {/* Rakamlar */}
+      <div className="ana-kap">
+        <ul className="ana-rakamlar" aria-label="Onar rakamları">
+          {RAKAMLAR.map((r) => (
+            <li key={r.metin}>
+              <SayanRakam hedef={r.sayi} ek={r.ek} />
+              <span>{r.metin}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* Kayan şerit */}
       <div className="ana-serit" aria-label="Onarabileceğin arızalardan örnekler">
