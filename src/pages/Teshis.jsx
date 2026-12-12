@@ -6,6 +6,7 @@ import { IconCamera, IconSpark, IconCheck, IconShield } from '../components/Icon
 import TeshisSonucu from '../components/TeshisSonucu.jsx'
 import TeshisSorusu from '../components/TeshisSorusu.jsx'
 import { useKamera } from '../components/Kamera.jsx'
+import Urun3D from '../components/Urun3D.jsx'
 import './Teshis.css'
 
 const ACIKLAMA_SINIRI = 300
@@ -123,38 +124,49 @@ export default function Teshis() {
     yukariKaydir()
   }
 
+  // Soru ve sonuç ekranları: solda içerik, sağda eşyanın döndürülebilir 3D modeli
+  const ikiliDuzen = (teshis, baslik, icerik) => (
+    <section className="page teshis teshis-ikili">
+      <div className="teshis-ikili-baslik">{baslik}</div>
+      <aside className="teshis-ikili-model">
+        <Urun3D kategori={teshis.kategori} foto={fotograf?.dataUrl} ad={esyaAdi(teshis)} />
+      </aside>
+      <div className="teshis-ikili-icerik">{icerik}</div>
+    </section>
+  )
+
   if (sonuc) {
-    return (
-      <section className="page teshis">
+    return ikiliDuzen(
+      sonuc,
+      <div className="soru-baslik">
+        {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
         <h1>Teşhis sonucu</h1>
-        {fotograf && <img className="sonuc-foto" src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
-        <TeshisSonucu sonuc={sonuc} yenidenBasla={yenidenBasla} />
-      </section>
+      </div>,
+      <TeshisSonucu sonuc={sonuc} yenidenBasla={yenidenBasla} />,
     )
   }
 
   if (guncel?.soru) {
-    return (
-      <section className="page teshis">
-        <div className="soru-baslik">
-          {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
-          <div>
-            <h1>Birkaç kısa soru</h1>
-            <p className="lead">{esyaAdi(guncel)} · Cevabına göre teşhisi netleştiriyorum.</p>
-          </div>
+    return ikiliDuzen(
+      guncel,
+      <div className="soru-baslik">
+        {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
+        <div>
+          <h1>Birkaç kısa soru</h1>
+          <p className="lead">{esyaAdi(guncel)} · Cevabına göre teşhisi netleştiriyorum.</p>
         </div>
-        <TeshisSorusu
-          key={gecmis.length}
-          yanit={guncel}
-          soruNo={gecmis.length + 1}
-          enFazla={EN_FAZLA_SORU}
-          bekleniyor={cevapBekleniyor}
-          hata={soruHatasi}
-          cevapla={cevapla}
-          geri={oncekiSoru}
-          bitir={() => bitir()}
-        />
-      </section>
+      </div>,
+      <TeshisSorusu
+        key={gecmis.length}
+        yanit={guncel}
+        soruNo={gecmis.length + 1}
+        enFazla={EN_FAZLA_SORU}
+        bekleniyor={cevapBekleniyor}
+        hata={soruHatasi}
+        cevapla={cevapla}
+        geri={oncekiSoru}
+        bitir={() => bitir()}
+      />,
     )
   }
 

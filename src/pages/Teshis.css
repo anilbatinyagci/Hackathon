@@ -442,3 +442,85 @@
   max-width: 560px;
   margin-inline: auto;
 }
+
+/* ---------- Soru ve sonuç: solda içerik, sağda 3D model ---------- */
+
+.teshis-ikili {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'baslik' 'model' 'icerik';
+  gap: var(--s-4);
+}
+
+.teshis-ikili-baslik { grid-area: baslik; }
+.teshis-ikili-model { grid-area: model; }
+.teshis-ikili-icerik { grid-area: icerik; min-width: 0; }
+.teshis-ikili-baslik h1 { margin: 0; }
+
+@media (min-width: 900px) {
+  .content:has(.teshis-ikili) { max-width: 1080px; }
+
+  .page.teshis.teshis-ikili {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'baslik model' 'icerik model';
+    column-gap: var(--s-7);
+    align-items: start;
+  }
+
+  .teshis-ikili-model { position: sticky; top: 96px; }
+}
+
+.urun-3d {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.urun-3d-alan {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 240px;
+  background:
+    radial-gradient(70% 60% at 50% 40%, var(--c-primary-soft), transparent 75%),
+    var(--c-surface);
+}
+
+@media (min-width: 900px) {
+  .urun-3d-alan { height: 420px; }
+}
+
+.urun-3d-sahne {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.urun-3d-sahne:active { cursor: grabbing; }
+
+.urun-3d-sahne canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.urun-3d-bekle { width: 28px; height: 28px; }
+
+.urun-3d-yok {
+  margin: 0;
+  padding: var(--s-4);
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.urun-3d figcaption {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+.urun-3d figcaption strong { font-family: var(--font-display); font-size: 1.05rem; }
+.urun-3d figcaption span { color: var(--c-text-muted); font-size: 0.85rem; }
