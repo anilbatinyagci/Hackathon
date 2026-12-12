@@ -136,7 +136,10 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
   "tahminiTamirMaliyetiTL": 0,
   "yeniFiyatiTL": 1500,
   "guvenlikUyarilari": ["Kulaklığı sıvıya batırma."],
-  "rehberAramaTerimi": "earbud charging contacts cleaning"
+  "rehberAramaTerimi": "earbud charging contacts cleaning",
+  "sorular": [
+    { "soru": "Şarj kutusuna koyunca ışık yanıyor mu?", "cevap": "Yanıyor ama sol kulaklık şarj olmuyor" }
+  ]
 }
 ```
 
@@ -147,6 +150,7 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 | `zorluk` | `kendin` (kendin onarabilirsin), `yardim` (yardım al), `usta` (usta gerekir) |
 | `eminlik` | 0–100 arası teşhis eminliği |
 | `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |
+| `sorular` | Teşhis sorularına gencin verdiği cevaplar (G-08). Soru sorulmadıysa boş liste |
 
 `zorluk` değeri `yardim` ya da `usta` ise kullanıcı Yardım ekranına yönlendirilir.
 
@@ -158,6 +162,14 @@ const teshis = sonTeshisiGetir()
 ```
 
 Ekranda kategori adı göstermek için: `import { kategoriAdi } from '../lib/kategoriler.js'`
+
+**Teşhis soruları (G-08, sadece teşhis ekranı kullanır):** `/api/teshis` her çağrıda yukarıdaki alanlara ek olarak `soru` döndürür. `soru` `null` ise teşhis bitmiştir. Değilse:
+
+```json
+{ "metin": "Kabloyu taktığında yuvaya tam oturuyor mu?", "tip": "secim", "secenekler": ["Tam oturuyor", "Dışarıda kalıyor", "Bilmiyorum"], "neden": "Yuvada toz olup olmadığını anlamak için." }
+```
+
+`tip` `fotograf` ise gençten yakın fotoğraf istenir (`secenekler` boş). Cevaplar bir sonraki istekte `gecmis: [{ soru, cevap, gorsel? }]` olarak gönderilir. En fazla 5 soru sorulur; eminlik %90'a ulaşınca sorular biter.
 
 ---
 

@@ -168,6 +168,136 @@
   .donen { animation: none; }
 }
 
+.donen-koyu {
+  border-color: var(--c-border);
+  border-top-color: var(--c-primary);
+}
+
+/* ---------- Teşhis soruları ---------- */
+
+.soru-baslik {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  max-width: 560px;
+}
+
+.soru-baslik img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+}
+
+.soru-baslik h1 { margin-bottom: var(--s-1); }
+.soru-baslik .lead { margin: 0; }
+
+.soru-akisi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  max-width: 560px;
+  margin-top: var(--s-5);
+}
+
+.soru-durum { padding: var(--s-4); }
+
+.soru-tahmin {
+  margin: 0;
+  font-weight: 600;
+}
+
+.soru-tahmin span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-text-muted);
+  margin-bottom: var(--s-1);
+}
+
+.soru-kart {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+}
+
+.soru-kart h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.soru-sayac {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+
+.soru-sayac span { color: var(--c-text-muted); font-weight: 400; }
+
+.soru-neden {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--c-text-muted);
+}
+
+.soru-secenekler {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.btn.secenek {
+  justify-content: flex-start;
+  min-height: 52px;
+  text-align: left;
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);
+  color: var(--c-text);
+}
+
+.btn.secenek:hover:not(:disabled) {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+
+.btn.secenek.secili {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+
+.soru-alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.soru-alt .link-btn { margin-left: 0; color: var(--c-text-muted); }
+.soru-alt .link-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.soru-alt .link-btn:last-child { margin-left: auto; }
+
+/* Sonuçta verilen cevaplar */
+.sonuc-cevaplar summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+.sonuc-cevaplar ol {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 0;
+  padding-left: var(--s-5);
+}
+
+.sonuc-cevaplar li span { display: block; color: var(--c-text-muted); font-size: 0.9rem; }
+
 /* ---------- Teşhis sonucu ---------- */
 
 .sonuc-foto {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { kategoriAdi } from '../lib/kategoriler.js'
 import { IconWrench, IconPeople } from './Icons.jsx'
+import EminlikCubugu from './EminlikCubugu.jsx'
 
 const ZORLUK = {
   kendin: { etiket: 'Kendin onarabilirsin', aciklama: 'Güvenli ve kolay bir iş. Adım adım birlikte yapalım.', sinif: 'kolay' },
@@ -9,12 +10,6 @@ const ZORLUK = {
 }
 
 const tl = (sayi) => `${sayi.toLocaleString('tr-TR')} TL`
-
-function eminlikEtiketi(eminlik) {
-  if (eminlik >= 80) return 'Yüksek'
-  if (eminlik >= 50) return 'Orta'
-  return 'Düşük'
-}
 
 export default function TeshisSonucu({ sonuc, yenidenBasla }) {
   if (!sonuc.fotografUygun) {
@@ -43,24 +38,7 @@ export default function TeshisSonucu({ sonuc, yenidenBasla }) {
       <section className="sonuc-bolum">
         <h3>Muhtemel arıza</h3>
         <p>{sonuc.ariza}</p>
-        <div className="eminlik">
-          <div className="eminlik-ust">
-            <span>Teşhis eminliği</span>
-            <strong>
-              %{sonuc.eminlik} · {eminlikEtiketi(sonuc.eminlik)}
-            </strong>
-          </div>
-          <div
-            className="eminlik-cubuk"
-            role="meter"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={sonuc.eminlik}
-            aria-label="Teşhis eminliği"
-          >
-            <span style={{ width: `${sonuc.eminlik}%` }} />
-          </div>
-        </div>
+        <EminlikCubugu eminlik={sonuc.eminlik} />
       </section>
 
       <section className={`zorluk zorluk-${zorluk.sinif}`}>
@@ -110,6 +88,20 @@ export default function TeshisSonucu({ sonuc, yenidenBasla }) {
             ))}
           </ul>
         </section>
+      )}
+
+      {sonuc.sorular?.length > 0 && (
+        <details className="sonuc-cevaplar">
+          <summary>Verdiğin cevaplar ({sonuc.sorular.length})</summary>
+          <ol>
+            {sonuc.sorular.map((s) => (
+              <li key={s.soru}>
+                <span>{s.soru}</span>
+                <strong>{s.cevap}</strong>
+              </li>
+            ))}
+          </ol>
+        </details>
       )}
 
       <div className="sonuc-eylemler">
