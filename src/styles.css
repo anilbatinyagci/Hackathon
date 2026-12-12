@@ -748,123 +748,42 @@ svg { display: block; }
 }
 
 /* ==========================================================
-   Gösterişli katman: bütün sayfalara ortak zenginlik
-   (zemin ışıkları, degrade başlıklar, parlayan düğmeler, kart kenarları)
+   Ortak vurgu katmanı (sade): düz renkler, renkli parıltı yok
    ========================================================== */
 
 :root {
-  --g-ana: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-dark) 100%);
-  --g-vurgu: linear-gradient(135deg, var(--c-accent) 0%, var(--c-primary) 100%);
-  --g-baslik: linear-gradient(100deg, var(--c-ink) 20%, var(--c-primary) 70%, var(--c-accent) 115%);
-  --parilti: 0 10px 30px -10px rgb(11 122 85 / 55%);
-}
-
-/* İç sayfaların üstünde ışıklı, noktalı zemin */
-.content:not(.genis) { position: relative; isolation: isolate; }
-
-.content:not(.genis)::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 50%;
-  width: 100vw;
-  height: 420px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  background:
-    radial-gradient(36rem 18rem at 12% 0%, rgb(11 122 85 / 16%), transparent 70%),
-    radial-gradient(30rem 16rem at 92% 10%, rgb(242 165 22 / 16%), transparent 70%),
-    radial-gradient(rgb(16 36 28 / 10%) 1px, transparent 1.5px) 0 0 / 22px 22px;
-  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
-  mask-image: linear-gradient(180deg, #000 40%, transparent);
+  /* Eski degrade değişkenleri artık düz renk: her yerde sakin görünüm */
+  --g-ana: var(--c-primary);
+  --g-vurgu: var(--c-primary);
+  --g-baslik: var(--c-text);
+  --parilti: var(--shadow);
 }
 
 body { overflow-x: clip; }
 
-/* Sayfa başlıkları degrade yazı */
-.content:not(.genis) h1 {
-  background: var(--g-baslik);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 0.06em;
-}
-
-/* Üst çubuk: logo parıltısı ve seçili menü */
+/* Üst çubuk ve seçili menü */
 .topbar { box-shadow: 0 1px 0 rgb(255 255 255 / 60%) inset; }
-.brand-logo { filter: drop-shadow(0 4px 10px rgb(11 122 85 / 35%)); transition: transform 0.3s; }
-.brand:hover .brand-logo { transform: rotate(-12deg) scale(1.05); }
-.topnav a.active { background: var(--g-ana); color: #fff; box-shadow: var(--parilti); }
+.brand-logo { transition: transform 0.3s; }
+.brand:hover .brand-logo { transform: rotate(-8deg); }
+.topnav a.active { background: var(--c-primary); color: #fff; }
 
-/* Düğmeler: degrade, parıltı ve üzerinden geçen ışık */
-.btn-primary {
-  position: relative;
-  overflow: hidden;
-  background: var(--g-ana);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 22%) inset, var(--parilti);
-}
-
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 35%) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s;
-}
-
-.btn-primary:hover:not(:disabled)::after { transform: translateX(120%); }
-.btn-primary:hover:not(:disabled) { background: var(--g-ana); filter: brightness(1.06); transform: translateY(-1px); }
+/* Düğmeler */
+.btn-primary:hover:not(:disabled) { background: var(--c-primary-dark); transform: translateY(-1px); }
 .btn-secondary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow); }
 
-/* Kartlar: ince degrade kenar ve katmanlı gölge */
-.card {
-  border-color: transparent;
-  background:
-    linear-gradient(var(--c-surface), var(--c-surface)) padding-box,
-    linear-gradient(140deg, rgb(11 122 85 / 28%), var(--c-border) 35%, var(--c-border) 65%, rgb(242 165 22 / 30%)) border-box;
-  box-shadow: 0 1px 2px rgb(16 36 28 / 5%), 0 12px 32px -14px rgb(16 36 28 / 16%);
-}
+/* Kartlar: düz kenar, yumuşak gölge */
+.card { box-shadow: var(--shadow); }
 
-.eyebrow { box-shadow: 0 0 0 1px rgb(11 122 85 / 12%) inset; }
-
-/* Alt bilgi: koyu zemin ve büyük filigran */
+/* Alt bilgi: koyu zemin */
 .altbilgi {
-  position: relative;
-  overflow: hidden;
   border-top: 0;
-  background:
-    radial-gradient(40rem 20rem at 100% 0%, rgb(11 122 85 / 45%), transparent 60%),
-    radial-gradient(30rem 16rem at 0% 100%, rgb(242 165 22 / 14%), transparent 60%),
-    var(--c-ink);
+  background: var(--c-ink);
   color: rgb(255 255 255 / 70%);
 }
 
-.altbilgi::before {
-  content: 'Atma, onar.';
-  position: absolute;
-  right: -0.04em;
-  bottom: -0.22em;
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 14vw, 11rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 255 255 / 14%);
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.altbilgi-ic { position: relative; }
 .altbilgi .brand,
 .altbilgi-sutun h2 { color: #fff; }
 .altbilgi-sutun h2 svg { color: var(--c-accent); }
 .altbilgi-sutun a { color: rgb(255 255 255 / 70%); }
 .altbilgi-sutun a:hover { color: var(--c-accent); }
 .altbilgi-alt { border-top-color: rgb(255 255 255 / 12%); }
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-primary::after { display: none; }
-}

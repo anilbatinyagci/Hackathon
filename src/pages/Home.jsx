@@ -119,9 +119,6 @@ export default function Home() {
     <div className="ana">
       {/* Giriş */}
       <section className="ana-giris">
-        <span className="ana-isik ana-isik-1" aria-hidden="true" />
-        <span className="ana-isik ana-isik-2" aria-hidden="true" />
-        <span className="ana-isik ana-isik-3" aria-hidden="true" />
         <div className="ana-kap ana-giris-ic">
           <div className="ana-giris-metin">
             <p className="eyebrow">

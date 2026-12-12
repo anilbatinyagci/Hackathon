@@ -844,26 +844,20 @@
    Gösterişli katman (Yiğit, ortak tasarım geçişi)
    ========================================================== */
 
-.yardim-sekmeler { box-shadow: var(--shadow); }
-.yardim-sekme.aktif { background: var(--g-ana); box-shadow: var(--parilti); }
+.yardim-sekme.aktif { background: var(--c-primary); }
 
-.yardim-filtre-btn:hover { transform: translateY(-1px); }
-.yardim-filtre-btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s; }
+.yardim-filtre-btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
 
 .yardim-tamirci-kart { transition: transform 0.25s, box-shadow 0.25s; }
-.yardim-tamirci-kart:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -22px rgb(11 122 85 / 45%); }
+.yardim-tamirci-kart:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
-.yardim-avatar {
-  background: var(--g-vurgu);
-  color: #fff;
-  box-shadow: var(--parilti);
-}
+.yardim-avatar { background: var(--c-primary); color: #fff; }
 
 .yardim-teshis-bandi { position: relative; overflow: hidden; }
 .yardim-teshis-bandi::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
-  width: 5px;
-  background: var(--g-vurgu);
+  width: 4px;
+  background: var(--c-primary);
 }
