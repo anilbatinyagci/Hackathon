@@ -4,23 +4,15 @@ import { Link } from 'react-router-dom'
 import etkiKatsayilariVerisi from '../data/etki-katsayilari.json'
 import okulSiralamasiVerisi from '../data/okul-siralamasi.json'
 import { tamirKaydet, tamirKayitlariniGetir } from '../lib/tamirKayitlari.js'
+import { KATEGORI_ADLARI, kategoriAdi } from '../lib/kategoriler.js'
 import { IconArrow, IconCamera, IconLeaf, IconWrench } from '../components/Icons.jsx'
 
 const SECILI_OKUL_ANAHTARI = 'onar.seciliOkul'
 
-const KATEGORI_LISTESI = [
-  { kimlik: 'telefon', ad: 'Cep telefonu' },
-  { kimlik: 'kulaklik', ad: 'Kulaklık' },
-  { kimlik: 'sarj-kablosu', ad: 'Şarj kablosu' },
-  { kimlik: 'sarj-adaptoru', ad: 'Şarj adaptörü' },
-  { kimlik: 'bisiklet', ad: 'Bisiklet' },
-  { kimlik: 'scooter', ad: 'Elektrikli scooter' },
-  { kimlik: 'diger', ad: 'Diğer' },
-]
-
-const KATEGORI_ETIKETLERI = Object.fromEntries(
-  KATEGORI_LISTESI.map((item) => [item.kimlik, item.ad]),
-)
+const KATEGORI_LISTESI = Object.entries(KATEGORI_ADLARI).map(([kimlik, ad]) => ({
+  kimlik,
+  ad,
+}))
 
 const FALLBACK_KATSAYILAR = [
   { kategori: 'telefon', ortalamaAgirlikKg: 0.2, yeniFiyatiTL: 15000, uretimKarbonuKg: 60, kaynak: '', ornek: true },
@@ -37,10 +29,6 @@ const FALLBACK_OKULLAR = [
   { okul: 'İstanbul Teknik Üniversitesi', sehir: 'İstanbul', tamirSayisi: 128 },
   { okul: 'Orta Doğu Teknik Üniversitesi', sehir: 'Ankara', tamirSayisi: 115 },
 ]
-
-function kategoriAdi(kimlik) {
-  return KATEGORI_ETIKETLERI[kimlik] ?? kimlik ?? 'Diğer'
-}
 
 function tlBicimle(tutar) {
   return `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(tutar)} TL`
@@ -541,7 +529,7 @@ export default function Etki() {
           <p className="etki-demo-notu">Örnek topluluk verisiyle gösterilmektedir.</p>
 
           <details className="etki-katsayi-detay">
-            <summary>Hesaplamada kullanılan kategori katsayıları</summary>
+            <summary>Hesaplamada kullanılan kategori katsayıları ve kaynaklar</summary>
             <div className="etki-tablo-sarici">
               <table className="etki-tablo">
                 <thead>
@@ -577,6 +565,18 @@ export default function Etki() {
                 </tbody>
               </table>
             </div>
+            {katsayilar.some((k) => k.kaynaklar) && (
+              <ul className="etki-kaynak-listesi">
+                {katsayilar
+                  .filter((k) => k.kaynaklar)
+                  .map((k) => (
+                    <li key={`kaynak-${k.kategori}`}>
+                      <strong>{kategoriAdi(k.kategori)}:</strong>{' '}
+                      {[k.kaynaklar.agirlik, k.kaynaklar.fiyat, k.kaynaklar.karbon].filter(Boolean).join(' · ')}
+                    </li>
+                  ))}
+              </ul>
+            )}
           </details>
         </section>
       </div>
