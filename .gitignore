@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.netlify/
+
+# Gizli anahtarlar: asla GitHub'a gitmez
+.env
+.env.*
+!.env.example
+
+# Kişisel araç ayarları
+.claude/
+
+# İşletim sistemi dosyaları
+desktop.ini
+Thumbs.db
+.DS_Store

@@ -1,0 +1,9 @@
+[
+  { "kategori": "telefon", "ortalamaAgirlikKg": 0.2, "yeniFiyatiTL": 15000, "uretimKarbonuKg": 60, "kaynak": "", "ornek": true },
+  { "kategori": "kulaklik", "ortalamaAgirlikKg": 0.05, "yeniFiyatiTL": 1500, "uretimKarbonuKg": 5, "kaynak": "", "ornek": true },
+  { "kategori": "sarj-kablosu", "ortalamaAgirlikKg": 0.03, "yeniFiyatiTL": 250, "uretimKarbonuKg": 1, "kaynak": "", "ornek": true },
+  { "kategori": "sarj-adaptoru", "ortalamaAgirlikKg": 0.06, "yeniFiyatiTL": 600, "uretimKarbonuKg": 2, "kaynak": "", "ornek": true },
+  { "kategori": "bisiklet", "ortalamaAgirlikKg": 13, "yeniFiyatiTL": 8000, "uretimKarbonuKg": 100, "kaynak": "", "ornek": true },
+  { "kategori": "scooter", "ortalamaAgirlikKg": 12, "yeniFiyatiTL": 12000, "uretimKarbonuKg": 150, "kaynak": "", "ornek": true },
+  { "kategori": "diger", "ortalamaAgirlikKg": 0.5, "yeniFiyatiTL": 1000, "uretimKarbonuKg": 10, "kaynak": "", "ornek": true }
+]

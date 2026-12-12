@@ -1,0 +1,5 @@
+[
+  { "okul": "Örnek Üniversitesi A", "sehir": "İstanbul", "tamirSayisi": 128 },
+  { "okul": "Örnek Üniversitesi B", "sehir": "Ankara", "tamirSayisi": 96 },
+  { "okul": "Örnek Üniversitesi C", "sehir": "İzmir", "tamirSayisi": 74 }
+]

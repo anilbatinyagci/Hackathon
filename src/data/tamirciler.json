@@ -1,0 +1,24 @@
+[
+  {
+    "id": "t1",
+    "ad": "Örnek: Deniz K.",
+    "sehir": "İstanbul",
+    "semt": "Kadıköy",
+    "konum": { "lat": 40.9903, "lng": 29.029 },
+    "beceriler": ["telefon", "kulaklik", "sarj-kablosu"],
+    "puan": 4.8,
+    "tamirSayisi": 23,
+    "hakkinda": "Örnek kayıt. Arda gerçek örnek verilerle değiştirecek."
+  },
+  {
+    "id": "t2",
+    "ad": "Örnek: Ece T.",
+    "sehir": "İstanbul",
+    "semt": "Beşiktaş",
+    "konum": { "lat": 41.0422, "lng": 29.0083 },
+    "beceriler": ["bisiklet", "scooter"],
+    "puan": 4.6,
+    "tamirSayisi": 11,
+    "hakkinda": "Örnek kayıt. Arda gerçek örnek verilerle değiştirecek."
+  }
+]
