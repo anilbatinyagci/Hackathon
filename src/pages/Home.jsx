@@ -9,7 +9,49 @@ import {
   IconLeaf,
   IconCheck,
 } from '../components/Icons.jsx'
+import AramaKutusu from '../components/AramaKutusu.jsx'
+import KategoriIkonu from '../components/KategoriIkonu.jsx'
+import { KATEGORI_ADLARI } from '../lib/kategoriler.js'
+import tamirciler from '../data/tamirciler.json'
+import bulusmalar from '../data/bulusmalar.json'
 import './Home.css'
+
+const KATEGORILER = Object.entries(KATEGORI_ADLARI).map(([kimlik, ad]) => ({
+  kimlik,
+  ad: kimlik === 'diger' ? 'Diğer eşyalar' : ad,
+}))
+
+const ONERILER = ['Telefonum şarj olmuyor', 'Kulaklığın bir tarafı çalışmıyor', 'Bisiklet lastiğim patladı']
+
+const OZELLIKLER = [
+  {
+    to: '/teshis',
+    rozet: `${KATEGORILER.length} eşya türü`,
+    baslik: 'Fotoğrafla teşhis',
+    metin: 'Fotoğrafını çek, yapay zeka eşyayı ve arızayı bulsun, gerekirse kısa sorular sorsun.',
+    dugme: 'Teşhise başla',
+    ikonlar: ['telefon', 'kulaklik', 'sarj-adaptoru'],
+    tema: 'yesil',
+  },
+  {
+    to: '/yardim',
+    rozet: `${tamirciler.length} tamirci genç · ${bulusmalar.length} buluşma`,
+    baslik: 'Yalnız onarma',
+    metin: 'Zor arızalarda yakınındaki tamirden anlayan gençlerle ve tamir buluşmalarıyla tanış.',
+    dugme: 'Yardım bul',
+    ikonlar: ['bisiklet', 'scooter'],
+    tema: 'sari',
+  },
+  {
+    to: '/etki',
+    rozet: 'TL · kg · CO₂',
+    baslik: 'Etkini gör',
+    metin: 'Her tamir cebinde kalan parayı, çöpe gitmeyen eşyayı ve önlenen karbonu biriktirir.',
+    dugme: 'Etki panelim',
+    ikonlar: ['sarj-kablosu', 'diger'],
+    tema: 'koyu',
+  },
+]
 
 // Giriş altındaki kayan şerit: Onar'ın yardım ettiği tipik arızalar
 const ARIZALAR = [
@@ -48,13 +90,15 @@ export default function Home() {
               Bozulan kulaklığın, şarj olmayan telefonun ya da patlak bisiklet lastiğin çöpe gitmesin. Fotoğrafını
               çek; arızayı birlikte bulalım, adım adım onaralım.
             </p>
+            <AramaKutusu oneriler={ONERILER} />
             <div className="ana-eylemler">
-              <Link to="/teshis" className="btn btn-primary btn-lg">
+              <span className="ana-veya">veya</span>
+              <Link to="/teshis" className="ana-giris-link">
                 <IconCamera />
-                Fotoğrafını çek
+                Doğrudan fotoğrafla başla
               </Link>
-              <a href="#nasil" className="btn btn-secondary btn-lg">
-                Nasıl çalışır?
+              <a href="#nasil" className="ana-giris-link">
+                Nasıl çalışır? <IconArrow />
               </a>
             </div>
             <ul className="ana-guven">
@@ -81,6 +125,50 @@ export default function Home() {
           </ul>
         ))}
       </div>
+
+      {/* Öne çıkanlar */}
+      <section className="ana-kap ana-bolum ana-ozellikler" aria-label="Onar ile neler yapabilirsin">
+        {OZELLIKLER.map((o) => (
+          <Link key={o.baslik} to={o.to} className={`ana-ozellik ana-ozellik-${o.tema} gorun`}>
+            <div className="ana-ozellik-gorsel" aria-hidden="true">
+              {o.ikonlar.map((k) => (
+                <KategoriIkonu key={k} kategori={k} />
+              ))}
+            </div>
+            <div className="ana-ozellik-govde">
+              <span className="ana-ozellik-rozet">{o.rozet}</span>
+              <h2>{o.baslik}</h2>
+              <p>{o.metin}</p>
+              <span className="ana-ozellik-dugme">
+                {o.dugme} <IconArrow />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      {/* Kategoriler */}
+      <section id="kategoriler" className="ana-kategoriler">
+        <div className="ana-kap ana-bolum">
+          <p className="ana-ust-baslik">Ne bozuldu?</p>
+          <h2 className="ana-baslik">Eşyanı seç, teşhise başla</h2>
+          <ul className="ana-kategori-izgara">
+            {KATEGORILER.map(({ kimlik, ad }) => (
+              <li key={kimlik}>
+                <Link to="/teshis" state={{ kategori: kimlik }} className="ana-kategori">
+                  <span className="ana-kategori-ikon">
+                    <KategoriIkonu kategori={kimlik} />
+                  </span>
+                  <span className="ana-kategori-ad">{ad}</span>
+                  <span className="ana-kategori-git">
+                    Teşhis et <IconArrow />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Nasıl çalışır */}
       <section id="nasil" className="ana-kap ana-bolum">

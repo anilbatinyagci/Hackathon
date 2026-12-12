@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { fotografiHazirla, GorselHatasi } from '../lib/gorsel.js'
 import { teshisIste, sonTeshisiKaydet, sonTeshisiGetir, esyaAdi } from '../lib/teshis.js'
 import { ApiHatasi } from '../lib/api.js'
@@ -7,6 +8,7 @@ import TeshisSonucu from '../components/TeshisSonucu.jsx'
 import TeshisSorusu from '../components/TeshisSorusu.jsx'
 import { useKamera } from '../components/Kamera.jsx'
 import Urun3D from '../components/Urun3D.jsx'
+import { KATEGORI_ORNEKLERI, kategoriAdi } from '../lib/kategoriler.js'
 import './Teshis.css'
 
 const ACIKLAMA_SINIRI = 300
@@ -17,15 +19,19 @@ const yukariKaydir = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 const BEKLEME_MESAJLARI = ['Fotoğraf inceleniyor…', 'Eşya tanınıyor…', 'Arıza aranıyor…', 'Neredeyse hazır…']
 
 export default function Teshis() {
+  // Ana sayfadaki arama kutusu ya da kategori kutusundan gelindiyse: yeni teşhis, açıklama hazır
+  const { state: gelen } = useLocation()
+  const yeniBaslangic = Boolean(gelen?.aciklama || gelen?.kategori)
+  const kategoriIpucu = KATEGORI_ORNEKLERI[gelen?.kategori] ? gelen.kategori : null
   const kameraGirdisi = useRef(null)
   const galeriGirdisi = useRef(null)
   const [fotograf, setFotograf] = useState(null)
-  const [aciklama, setAciklama] = useState('')
+  const [aciklama, setAciklama] = useState(() => (gelen?.aciklama ?? '').slice(0, ACIKLAMA_SINIRI))
   const [hazirlaniyor, setHazirlaniyor] = useState(false)
   const [teshisEdiliyor, setTeshisEdiliyor] = useState(false)
   const [beklemeSirasi, setBeklemeSirasi] = useState(0)
   const [hata, setHata] = useState('')
-  const [sonuc, setSonuc] = useState(() => sonTeshisiGetir())
+  const [sonuc, setSonuc] = useState(() => (yeniBaslangic ? null : sonTeshisiGetir()))
   // Soru aşaması: yanitlar[i], i soru cevaplandıktan sonraki teşhistir. gecmis = verilen cevaplar.
   const [yanitlar, setYanitlar] = useState([])
   const [gecmis, setGecmis] = useState([])
@@ -174,8 +180,12 @@ export default function Teshis() {
 
   return (
     <section className="page teshis">
-      <h1>Fotoğrafla teşhis</h1>
-      <p className="lead">Bozuk eşyanın fotoğrafını çek, yapay zeka arızayı bulsun.</p>
+      <h1>{kategoriIpucu ? `${kategoriAdi(kategoriIpucu)} teşhisi` : 'Fotoğrafla teşhis'}</h1>
+      <p className="lead">
+        {aciklama && !fotograf
+          ? 'Sorunu yazdın. Şimdi eşyanın fotoğrafını ekle, yapay zeka arızayı bulsun.'
+          : 'Bozuk eşyanın fotoğrafını çek, yapay zeka arızayı bulsun.'}
+      </p>
 
       <input
         ref={kameraGirdisi}
@@ -247,7 +257,7 @@ export default function Teshis() {
             onChange={(e) => setAciklama(e.target.value.slice(0, ACIKLAMA_SINIRI))}
             rows={3}
             disabled={teshisEdiliyor}
-            placeholder="Örnek: Sol kulaklık ses vermiyor, şarj kutusunda ışık yanmıyor."
+            placeholder={KATEGORI_ORNEKLERI[kategoriIpucu] ?? 'Örnek: Sol kulaklık ses vermiyor, şarj kutusunda ışık yanmıyor.'}
           />
           <span className="alan-sayac">{aciklama.length}/{ACIKLAMA_SINIRI}</span>
         </label>

@@ -1,5 +1,6 @@
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
-import { IconHome, IconCamera, IconPeople, IconLeaf, OnarLogo } from './Icons.jsx'
+import { IconHome, IconCamera, IconPeople, IconLeaf, IconShield, OnarLogo } from './Icons.jsx'
+import AramaKutusu from './AramaKutusu.jsx'
 
 const NAV = [
   { to: '/', label: 'Ana sayfa', icon: IconHome, end: true },
@@ -27,6 +28,11 @@ export default function Layout() {
               </NavLink>
             ))}
           </nav>
+          {pathname !== '/teshis' && !anaSayfa && (
+            <div className="topbar-arama">
+              <AramaKutusu kucuk />
+            </div>
+          )}
           {pathname !== '/teshis' && (
             <Link to="/teshis" className="btn btn-primary topbar-cta">
               <IconCamera />
@@ -49,16 +55,30 @@ export default function Layout() {
             </Link>
             <p>Bozulan eşyanı çöpe atma. Fotoğrafını çek, yapay zekayla teşhis et, adım adım onar.</p>
           </div>
-          <ul className="altbilgi-menu">
-            {NAV.map(({ to, label }) => (
-              <li key={to}>
-                <Link to={to}>{label}</Link>
-              </li>
-            ))}
-          </ul>
+          <nav className="altbilgi-sutun" aria-label="Uygulama">
+            <h2>Uygulama</h2>
+            <ul>
+              <li><Link to="/teshis">Fotoğrafla teşhis</Link></li>
+              <li><Link to="/yardim">Tamirci gençler</Link></li>
+              <li><Link to="/yardim">Tamir buluşmaları</Link></li>
+              <li><Link to="/etki">Etki panelim</Link></li>
+            </ul>
+          </nav>
+          <nav className="altbilgi-sutun" aria-label="Onar hakkında">
+            <h2>Onar</h2>
+            <ul>
+              <li><Link to="/">Ana sayfa</Link></li>
+              <li><a href="/#nasil">Nasıl çalışır?</a></li>
+              <li><a href="/#kategoriler">Hangi eşyalar?</a></li>
+            </ul>
+          </nav>
+          <div className="altbilgi-sutun altbilgi-guvenlik">
+            <h2><IconShield />Önce güvenlik</h2>
+            <p>Şişmiş batarya, yanık kokusu ya da kıvılcım varsa eşyayı kullanma, prizden çek ve uzmana danış.</p>
+          </div>
           <div className="altbilgi-alt">
-            <p>Atma, onar. Yapay zeka ile sürdürülebilir bir gelecek için.</p>
-            <p>© 2026 Onar</p>
+            <p>© 2026 Onar · Atma, onar. Yapay zeka ile sürdürülebilir bir gelecek için.</p>
+            <p>Tamir rehberleri CC BY-NC-SA lisanslı açık kaynaklardan Türkçeye uyarlanır.</p>
           </div>
         </div>
       </footer>
