@@ -11,6 +11,8 @@
   --c-primary-soft: #ccfbf1;   /* açık zemin, rozet */
   --c-accent: #f59e0b;         /* vurgu: uyarı, dikkat */
   --c-danger: #dc2626;         /* hata, tehlike uyarısı */
+  --c-danger-soft: #fef2f2;    /* hata kutusu zemini */
+  --c-accent-soft: #fef3c7;    /* dikkat kutusu zemini */
   --c-text: #0f172a;
   --c-text-muted: #475569;
   --c-bg: #f8fafc;
@@ -205,6 +207,11 @@ svg { display: block; }
 }
 .btn-secondary:hover { background: var(--c-bg); }
 
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn-lg { min-height: 56px; font-size: 1.05rem; width: 100%; }
 
 @media (min-width: 768px) {
@@ -239,6 +246,134 @@ svg { display: block; }
 
 .page.center { text-align: center; padding-top: var(--s-7); }
 .page.center .lead { margin-inline: auto; }
+
+/* Uyarı kutuları: hata, bilgi, dikkat */
+.uyari {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  font-weight: 600;
+}
+
+.uyari-hata { background: var(--c-danger-soft); color: var(--c-danger); }
+.uyari-bilgi { background: var(--c-primary-soft); color: var(--c-primary-dark); }
+.uyari-dikkat { background: var(--c-accent-soft); color: var(--c-text); }
+.uyari ul { margin: var(--s-2) 0 0; padding-left: var(--s-5); font-weight: 400; }
+
+/* Yazı gibi görünen düğme (Kaldır, Kapat, Başka bir eşya…) */
+.link-btn {
+  padding: var(--s-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+
+.link-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Bilgisayar kamerası penceresi (src/components/Kamera.jsx) */
+.kamera-arka {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  background: rgb(15 23 42 / 70%);
+}
+
+.kamera-pencere {
+  display: grid;
+  gap: var(--s-3);
+  width: min(720px, 100%);
+  max-height: 100%;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+}
+
+.kamera-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kamera-goruntu {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - 180px);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: #000;
+}
+
+.kamera-goruntu video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kamera-yukleniyor {
+  position: absolute;
+  color: #fff;
+  font-weight: 600;
+}
+
+.kamera-dugmeler {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2);
+}
+
+.kamera-dugmeler .btn-lg { width: 100%; }
+
+.kamera-hata { display: grid; gap: var(--s-3); }
+
+/* Dönen bekleme işareti (koyu: açık zeminde) */
+.donen {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgb(255 255 255 / 40%);
+  border-top-color: var(--c-surface);
+  border-radius: var(--r-full);
+  animation: don 0.8s linear infinite;
+}
+
+.donen-koyu {
+  border-color: var(--c-border);
+  border-top-color: var(--c-primary);
+}
+
+@keyframes don {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donen { animation: none; }
+}
+
+/* Küçük etiket listesi (malzemeler, aletler) */
+.etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiketler li {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-full);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  font-size: 0.9rem;
+}
 
 /* Yapım aşamasındaki ekranlar */
 .placeholder {

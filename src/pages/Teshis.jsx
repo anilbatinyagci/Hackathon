@@ -1,13 +1,255 @@
-import Placeholder from '../components/Placeholder.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { fotografiHazirla, GorselHatasi } from '../lib/gorsel.js'
+import { teshisIste, sonTeshisiKaydet, sonTeshisiGetir } from '../lib/teshis.js'
+import { ApiHatasi } from '../lib/api.js'
+import { IconCamera } from '../components/Icons.jsx'
+import TeshisSonucu from '../components/TeshisSonucu.jsx'
+import TeshisSorusu from '../components/TeshisSorusu.jsx'
+import { useKamera } from '../components/Kamera.jsx'
+import './Teshis.css'
+
+const ACIKLAMA_SINIRI = 300
+const EN_FAZLA_SORU = 5 // sunucudaki sınırla aynı (netlify/functions/teshis.mjs)
+
+const hataMesaji = (e) => (e instanceof ApiHatasi ? e.message : 'Beklenmeyen bir sorun oldu. Tekrar dene.')
+const yukariKaydir = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+const BEKLEME_MESAJLARI = ['Fotoğraf inceleniyor…', 'Eşya tanınıyor…', 'Arıza aranıyor…', 'Neredeyse hazır…']
 
 export default function Teshis() {
+  const kameraGirdisi = useRef(null)
+  const galeriGirdisi = useRef(null)
+  const [fotograf, setFotograf] = useState(null)
+  const [aciklama, setAciklama] = useState('')
+  const [hazirlaniyor, setHazirlaniyor] = useState(false)
+  const [teshisEdiliyor, setTeshisEdiliyor] = useState(false)
+  const [beklemeSirasi, setBeklemeSirasi] = useState(0)
+  const [hata, setHata] = useState('')
+  const [sonuc, setSonuc] = useState(() => sonTeshisiGetir())
+  // Soru aşaması: yanitlar[i], i soru cevaplandıktan sonraki teşhistir. gecmis = verilen cevaplar.
+  const [yanitlar, setYanitlar] = useState([])
+  const [gecmis, setGecmis] = useState([])
+  const [cevapBekleniyor, setCevapBekleniyor] = useState(false)
+  const [soruHatasi, setSoruHatasi] = useState('')
+  const guncel = yanitlar.at(-1)
+  const kamera = useKamera((dosya) => dosyaIsle(dosya), kameraGirdisi, galeriGirdisi)
+
+  // Teşhis sürerken bekleme mesajını değiştir
+  useEffect(() => {
+    if (!teshisEdiliyor) return
+    setBeklemeSirasi(0)
+    const zamanlayici = setInterval(
+      () => setBeklemeSirasi((s) => Math.min(s + 1, BEKLEME_MESAJLARI.length - 1)),
+      1800,
+    )
+    return () => clearInterval(zamanlayici)
+  }, [teshisEdiliyor])
+
+  function dosyaSecildi(olay) {
+    const dosya = olay.target.files?.[0]
+    olay.target.value = '' // aynı fotoğraf tekrar seçilebilsin
+    if (dosya) dosyaIsle(dosya)
+  }
+
+  async function dosyaIsle(dosya) {
+    setHata('')
+    setHazirlaniyor(true)
+    try {
+      setFotograf(await fotografiHazirla(dosya))
+    } catch (e) {
+      setHata(e instanceof GorselHatasi ? e.message : 'Fotoğraf hazırlanırken bir sorun oldu. Tekrar dene.')
+    } finally {
+      setHazirlaniyor(false)
+    }
+  }
+
+  async function teshisEt(olay) {
+    olay.preventDefault()
+    if (!fotograf || teshisEdiliyor) return
+    setHata('')
+    setTeshisEdiliyor(true)
+    try {
+      const ilk = await teshisIste(fotograf, aciklama)
+      setGecmis([])
+      setYanitlar([ilk])
+      if (!ilk.soru) bitir(ilk, [])
+      yukariKaydir()
+    } catch (e) {
+      setHata(hataMesaji(e))
+    } finally {
+      setTeshisEdiliyor(false)
+    }
+  }
+
+  async function cevapla(cevap, gorsel) {
+    if (cevapBekleniyor) return
+    const yeniGecmis = [...gecmis, { soru: guncel.soru.metin, cevap, ...(gorsel && { gorsel }) }]
+    setSoruHatasi('')
+    setCevapBekleniyor(true)
+    try {
+      const yeni = await teshisIste(fotograf, aciklama, yeniGecmis)
+      setGecmis(yeniGecmis)
+      setYanitlar((y) => [...y, yeni])
+      if (!yeni.soru) bitir(yeni, yeniGecmis)
+      yukariKaydir()
+    } catch (e) {
+      setSoruHatasi(hataMesaji(e))
+    } finally {
+      setCevapBekleniyor(false)
+    }
+  }
+
+  function oncekiSoru() {
+    setSoruHatasi('')
+    setGecmis((g) => g.slice(0, -1))
+    setYanitlar((y) => y.slice(0, -1))
+  }
+
+  function bitir(son = guncel, cevaplar = gecmis) {
+    const sonTeshis = { ...son, soru: null, sorular: cevaplar.map(({ soru, cevap }) => ({ soru, cevap })) }
+    sonTeshisiKaydet(sonTeshis)
+    setSonuc(sonTeshis)
+    yukariKaydir()
+  }
+
+  function yenidenBasla() {
+    setSonuc(null)
+    setYanitlar([])
+    setGecmis([])
+    setFotograf(null)
+    setAciklama('')
+    setHata('')
+    setSoruHatasi('')
+    sonTeshisiKaydet(null)
+    yukariKaydir()
+  }
+
+  if (sonuc) {
+    return (
+      <section className="page teshis">
+        <h1>Teşhis sonucu</h1>
+        {fotograf && <img className="sonuc-foto" src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
+        <TeshisSonucu sonuc={sonuc} yenidenBasla={yenidenBasla} />
+      </section>
+    )
+  }
+
+  if (guncel?.soru) {
+    return (
+      <section className="page teshis">
+        <div className="soru-baslik">
+          {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
+          <div>
+            <h1>Birkaç kısa soru</h1>
+            <p className="lead">{guncel.esya} · Cevabına göre teşhisi netleştiriyorum.</p>
+          </div>
+        </div>
+        <TeshisSorusu
+          key={gecmis.length}
+          yanit={guncel}
+          soruNo={gecmis.length + 1}
+          enFazla={EN_FAZLA_SORU}
+          bekleniyor={cevapBekleniyor}
+          hata={soruHatasi}
+          cevapla={cevapla}
+          geri={oncekiSoru}
+          bitir={() => bitir()}
+        />
+      </section>
+    )
+  }
+
+  const mesgul = hazirlaniyor || teshisEdiliyor
+
   return (
-    <section className="page">
+    <section className="page teshis">
       <h1>Fotoğrafla teşhis</h1>
       <p className="lead">Bozuk eşyanın fotoğrafını çek, yapay zeka arızayı bulsun.</p>
-      <Placeholder gorev="G-06, G-07, G-08" sahip="Yiğit">
-        Fotoğraf çekme, yapay zeka teşhisi ve teşhis soruları bu ekrana gelecek.
-      </Placeholder>
+
+      <input
+        ref={kameraGirdisi}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={dosyaSecildi}
+        hidden
+      />
+      <input ref={galeriGirdisi} type="file" accept="image/*" onChange={dosyaSecildi} hidden />
+      {kamera.pencere}
+
+      <form onSubmit={teshisEt} className="teshis-form">
+        {fotograf ? (
+          <figure className={`card foto-onizleme${teshisEdiliyor ? ' inceleniyor' : ''}`}>
+            <div className="foto-cerceve">
+              <img src={fotograf.dataUrl} alt="Teşhis için seçilen fotoğraf" />
+              {teshisEdiliyor && <span className="tarama" aria-hidden="true" />}
+            </div>
+            {!teshisEdiliyor && (
+              <figcaption>
+                <button type="button" className="btn btn-secondary" onClick={kamera.ac}>
+                  Yeniden çek
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={() => galeriGirdisi.current.click()}>
+                  Başka fotoğraf seç
+                </button>
+                <button type="button" className="link-btn" onClick={() => setFotograf(null)}>
+                  Kaldır
+                </button>
+              </figcaption>
+            )}
+          </figure>
+        ) : (
+          <div className="card foto-sec">
+            <span className="foto-sec-ikon"><IconCamera /></span>
+            <p className="foto-sec-baslik">Eşyanın fotoğrafını ekle</p>
+            <p className="foto-sec-ipucu">Eşya net görünsün. Bozuk yer varsa yakından çek.</p>
+            <div className="foto-sec-dugmeler">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={kamera.ac}
+                disabled={hazirlaniyor}
+              >
+                <IconCamera />
+                Fotoğraf çek
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => galeriGirdisi.current.click()}
+                disabled={hazirlaniyor}
+              >
+                Galeriden seç
+              </button>
+            </div>
+            {hazirlaniyor && <p className="durum" role="status">Fotoğraf hazırlanıyor…</p>}
+          </div>
+        )}
+
+        {hata && <p className="uyari uyari-hata" role="alert">{hata}</p>}
+
+        <label className="alan">
+          <span className="alan-baslik">Sorunu kısaca anlat <span className="istege-bagli">(isteğe bağlı)</span></span>
+          <textarea
+            value={aciklama}
+            onChange={(e) => setAciklama(e.target.value.slice(0, ACIKLAMA_SINIRI))}
+            rows={3}
+            disabled={teshisEdiliyor}
+            placeholder="Örnek: Sol kulaklık ses vermiyor, şarj kutusunda ışık yanmıyor."
+          />
+          <span className="alan-sayac">{aciklama.length}/{ACIKLAMA_SINIRI}</span>
+        </label>
+
+        <button type="submit" className="btn btn-primary btn-lg" disabled={!fotograf || mesgul}>
+          {teshisEdiliyor ? (
+            <>
+              <span className="donen" aria-hidden="true" />
+              <span role="status">{BEKLEME_MESAJLARI[beklemeSirasi]}</span>
+            </>
+          ) : (
+            'Teşhis et'
+          )}
+        </button>
+      </form>
     </section>
   )
 }

@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "dev": "netlify dev",
     "dev:vite": "vite",
     "build": "vite build",
