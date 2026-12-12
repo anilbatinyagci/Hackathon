@@ -4,20 +4,12 @@ import { useLocation, useSearchParams } from 'react-router-dom'
 import tamircilerVerisi from '../data/tamirciler.json'
 import bulusmalarVerisi from '../data/bulusmalar.json'
 import { tamirKaydet } from '../lib/tamirKayitlari.js'
+import { sonTeshisiGetir } from '../lib/teshis.js'
+import { kategoriAdi } from '../lib/kategoriler.js'
 import { IconArrow, IconPeople, IconWrench } from '../components/Icons.jsx'
 
 const VARSAYILAN_KONUM = { lat: 40.9903, lng: 29.029 }
 const TALEP_DEPOLAMA_ANAHTARI = 'onar.yardimTalepleri'
-
-const KATEGORI_ETIKETLERI = {
-  telefon: 'Cep telefonu',
-  kulaklik: 'Kulaklık',
-  'sarj-kablosu': 'Şarj kablosu',
-  'sarj-adaptoru': 'Şarj adaptörü',
-  bisiklet: 'Bisiklet',
-  scooter: 'Elektrikli scooter',
-  diger: 'Diğer',
-}
 
 const ZORLUK_ETIKETLERI = {
   kendin: 'Kendin onarabilirsin',
@@ -126,10 +118,6 @@ const FALLBACK_BULUSMALAR = [
   },
 ]
 
-function kategoriAdi(kimlik) {
-  return KATEGORI_ETIKETLERI[kimlik] ?? kimlik
-}
-
 function turAdi(tur) {
   return TUR_ETIKETLERI[tur] ?? 'Tamir Buluşması'
 }
@@ -210,14 +198,17 @@ function basHarfler(ad) {
   return `${parcalar[0][0]}${parcalar[parcalar.length - 1][0]}`.toUpperCase()
 }
 
-function teshisBilgisiCoz(locationState, searchParams) {
+function teshisBilgisiCoz(locationState, searchParams, sonTeshis) {
   const stateObj = locationState?.teshis ?? locationState
-  const stateKategori = typeof stateObj?.kategori === 'string' ? stateObj.kategori : ''
-  const stateEsya = typeof stateObj?.esya === 'string' ? stateObj.esya : ''
-  const stateAriza = typeof stateObj?.ariza === 'string' ? stateObj.ariza : ''
-  const stateZorluk = typeof stateObj?.zorluk === 'string' ? stateObj.zorluk : ''
-  const stateMarka = typeof stateObj?.marka === 'string' ? stateObj.marka : ''
-  const stateModel = typeof stateObj?.model === 'string' ? stateObj.model : ''
+  const gecerliSonTeshis = sonTeshis && sonTeshis.fotografUygun !== false ? sonTeshis : null
+  const kaynak = stateObj || gecerliSonTeshis
+
+  const stateKategori = typeof kaynak?.kategori === 'string' ? kaynak.kategori : ''
+  const stateEsya = typeof kaynak?.esya === 'string' ? kaynak.esya : ''
+  const stateAriza = typeof kaynak?.ariza === 'string' ? kaynak.ariza : ''
+  const stateZorluk = typeof kaynak?.zorluk === 'string' ? kaynak.zorluk : ''
+  const stateMarka = typeof kaynak?.marka === 'string' ? kaynak.marka : ''
+  const stateModel = typeof kaynak?.model === 'string' ? kaynak.model : ''
 
   const queryKategori = searchParams.get('kategori') || ''
   const queryEsya = searchParams.get('esya') || ''
@@ -226,12 +217,12 @@ function teshisBilgisiCoz(locationState, searchParams) {
   const queryMarka = searchParams.get('marka') || ''
   const queryModel = searchParams.get('model') || ''
 
-  const kategori = stateKategori || queryKategori
-  const esya = stateEsya || queryEsya
-  const ariza = stateAriza || queryAriza
-  const zorluk = stateZorluk || queryZorluk
-  const marka = stateMarka || queryMarka
-  const model = stateModel || queryModel
+  const kategori = queryKategori || stateKategori
+  const esya = queryEsya || stateEsya
+  const ariza = queryAriza || stateAriza
+  const zorluk = queryZorluk || stateZorluk
+  const marka = queryMarka || stateMarka
+  const model = queryModel || stateModel
 
   if (!kategori && !esya && !ariza) return null
 
@@ -305,7 +296,7 @@ export default function Yardim() {
   const [searchParams] = useSearchParams()
 
   const teshis = useMemo(
-    () => teshisBilgisiCoz(location.state, searchParams),
+    () => teshisBilgisiCoz(location.state, searchParams, sonTeshisiGetir()),
     [location.state, searchParams],
   )
 
@@ -572,6 +563,11 @@ export default function Yardim() {
             {teshis.model ? ` ${teshis.model}` : ''}
           </h2>
           {teshis.ariza && <p className="yardim-teshis-ariza">{teshis.ariza}</p>}
+          {teshis.zorluk === 'usta' && (
+            <p className="yardim-usta-uyari">
+              Bu arıza uzmanlık gerektiriyor; cihazı kendin açmadan önce bir tamirciyle görüş.
+            </p>
+          )}
           <p className="yardim-teshis-bilgi">
             <strong>{kategoriAdi(teshis.kategori)}</strong> becerisine sahip tamirciler öncelikli olarak listelendi.
           </p>

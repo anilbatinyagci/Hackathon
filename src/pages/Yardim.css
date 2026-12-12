@@ -81,13 +81,23 @@
   border-radius: var(--r-full);
   font-size: 0.82rem;
   font-weight: 700;
-  background: color-mix(in srgb, var(--c-accent) 22%, var(--c-surface));
+  background: var(--c-accent-soft);
   color: var(--c-text);
 }
 
 .yardim-zorluk-usta {
-  background: color-mix(in srgb, var(--c-danger) 15%, var(--c-surface));
+  background: var(--c-danger-soft);
   color: var(--c-danger);
+}
+
+.yardim-usta-uyari {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .yardim-temizle-btn {
@@ -220,7 +230,7 @@
   margin: 0;
   padding: var(--s-2) var(--s-3);
   border-radius: var(--r-sm);
-  background: color-mix(in srgb, var(--c-accent) 16%, var(--c-surface));
+  background: var(--c-accent-soft);
   border: 1px solid color-mix(in srgb, var(--c-accent) 45%, var(--c-border));
   font-size: 0.88rem;
   color: var(--c-text);
@@ -430,10 +440,12 @@
   width: 100%;
 }
 
-.yardim-gonderildi-btn {
+.yardim-gonderildi-btn,
+.yardim-gonderildi-btn:disabled {
   background: var(--c-primary-soft);
   color: var(--c-primary-dark);
   border-color: var(--c-primary);
+  opacity: 1;
   cursor: default;
 }
 
@@ -637,7 +649,7 @@
   border-radius: var(--r-full);
   font-size: 0.78rem;
   font-weight: 700;
-  background: color-mix(in srgb, var(--c-accent) 20%, var(--c-surface));
+  background: var(--c-accent-soft);
   color: var(--c-text);
 }
 
