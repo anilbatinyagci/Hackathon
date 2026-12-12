@@ -9,6 +9,7 @@ import { KATEGORI_ADLARI, kategoriAdi } from '../lib/kategoriler.js'
 import { IconArrow, IconCamera, IconLeaf, IconPeople, IconWrench } from '../components/Icons.jsx'
 
 const SECILI_OKUL_ANAHTARI = 'onar.seciliOkul'
+// Onarıldı diye işaretlenen yardım taleplerinin kimlikleri. Kalıcıdır; yoksa tarayıcı kapanınca talep tekrar sayılabilir.
 const TAMAMLANAN_YARDIM_ANAHTARI = 'onar.tamamlananYardimlar'
 const YENI_ONARIM_SURESI_MS = 3 * 60 * 1000
 
@@ -78,7 +79,7 @@ function seciliOkulOku() {
 
 function tamamlananYardimlariOku() {
   try {
-    const kayitli = JSON.parse(sessionStorage.getItem(TAMAMLANAN_YARDIM_ANAHTARI) ?? '[]')
+    const kayitli = JSON.parse(localStorage.getItem(TAMAMLANAN_YARDIM_ANAHTARI) ?? '[]')
     return Array.isArray(kayitli) ? kayitli : []
   } catch {
     return []
@@ -299,9 +300,9 @@ export default function Etki() {
     const yeniListe = [...tamamlananYardimIdleri, kayit.id]
     setTamamlananYardimIdleri(yeniListe)
     try {
-      sessionStorage.setItem(TAMAMLANAN_YARDIM_ANAHTARI, JSON.stringify(yeniListe))
+      localStorage.setItem(TAMAMLANAN_YARDIM_ANAHTARI, JSON.stringify(yeniListe))
     } catch {
-      // SessionStorage kullanılamıyorsa sessizce geç.
+      // localStorage kullanılamıyorsa sessizce geç.
     }
     setKayitlar(tamirKayitlariniGetir())
     const katsayi = katsayiHaritasi[kategori] ?? katsayiHaritasi.diger
