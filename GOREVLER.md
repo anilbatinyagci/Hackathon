@@ -60,7 +60,7 @@
 | G-15 | [ ] Etki katsayıları: eşya türü başına ortalama ağırlık, yenisinin fiyatı ve karbon değeri, her biri kaynaklı | Arda | – | Odak eşyaların hepsi için kaynaklı değer var, Anıl'a veri dosyası olarak teslim |
 | G-16 | [ ] Örnek tamirci genç profilleri (en az 10): ad, beceriler, puan, semt | Arda | – | Anıl'a veri dosyası olarak teslim |
 | G-17 | [ ] Gerçek tamir buluşmaları: Kadıköy Repair Café, Bursa Nilüfer Tamirhane, TEDU RepairTEDU ve bulunabilen diğerleri. Güncel olup olmadıkları kontrol edilir. | Arda | – | Adres, zaman ve kaynak bağlantısıyla liste teslim |
-| G-18 | [ ] Hızlı anket: yarışmadaki gençlerle 5 soru ("Son bir yılda kaç eşyanı attın?", "Tamir etmeyi denedin mi?", "Hangi telefonu kullanıyorsun?" vb.), en az 30 kişi | Arda | – | Sonuçlar ve sunumda kullanılacak 2-3 çarpıcı rakam Muhammed'e teslim |
+| G-18 | ~~Hızlı anket~~ **İPTAL (12.12.2026):** Küçük ve tek etkinlikten toplanan bir anket sunumda savunulamaz; etki rakamları kaynaklı verilerden (G-15, G-19) alınır | Arda | – | – |
 | G-19 | [ ] Türkiye ve dünya elektronik atık verileri, gençlerin tamir alışkanlıklarıyla ilgili kaynaklar | Arda | – | Kaynaklı kısa özet, Muhammed'e teslim |
 
 ### Tasarım, test ve sunum (Saat 0–36)
@@ -70,7 +70,7 @@
 | G-20 | [ ] Demo eşyaları: gerçek bozuk eşyalar toplanır (tozlu şarj girişli telefon, kopuk kablo, bozuk kulaklık, patlak bisiklet lastiği vb.), fotoğrafları çekilir | Muhammed | – | En az 6 eşya ve fotoğrafları Yiğit'e teslim (G-07 testi için) |
 | G-21 | [ ] Test listesi: her ekran için telefonda ve bilgisayarda yapılacak kontroller | Muhammed | – | Liste depoda |
 | G-22 | [ ] Her birleştirilen PR sonrası canlı sürümü test listesine göre deneme, hataları sahibine bildirme | Muhammed | G-21 | Her test turu not edilmiş |
-| G-23 | [ ] Sunum slaytları: sorun, çözüm, yapay zekanın rolü, etki rakamları, FixBot'tan farkımız, gelecek planı | Muhammed | G-18, G-19 | Slaytlar Yiğit onaylı |
+| G-23 | [ ] Sunum slaytları: sorun, çözüm, yapay zekanın rolü, etki rakamları, FixBot'tan farkımız, gelecek planı | Muhammed | G-19 | Slaytlar Yiğit onaylı |
 | G-24 | [ ] Demo senaryosu ve konuşma metni, jürinin sorabileceği sorulara cevaplar | Muhammed | G-23 | Ekip önünde en az 2 prova |
 | G-25 | [ ] Yedek demo videosu (internet kesilirse diye) | Muhammed | G-14 | Video bilgisayarda ve telefonda hazır |
 
