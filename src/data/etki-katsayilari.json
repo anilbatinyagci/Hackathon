@@ -78,6 +78,97 @@
     "ornek": false
   },
   {
+    "kategori": "bilgisayar",
+    "ortalamaAgirlikKg": 1.23,
+    "yeniFiyatiTL": 84999,
+    "uretimKarbonuKg": 77,
+    "kaynak": "https://www.apple.com/environment/pdf/products/notebooks/MacBook_Air_M5_PER_Mar2026.pdf",
+    "kaynaklar": {
+      "agirlik": "Apple Türkiye teknik özellikler, MacBook Air 13 inç (M5): 1,23 kg · https://www.apple.com/tr/macbook-air/specs/",
+      "fiyat": "Apple MacBook Air 13.6\" M5 16GB/512GB, MediaMarkt, 13.12.2026 · https://www.mediamarkt.com.tr/tr/product/_apple-mdhe4tuamacbook-airapple-m5-islemci10-cekirdek-cpu-8-cekirdek-gpu16gb-ram512gb-ssd136gece-yarisi-1252857.html",
+      "karbon": "Apple MacBook Air (M5) Ürün Çevre Raporu (2026): yaşam döngüsü 119 kg CO2e, üretim payı %65 → 77 kg"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "beyaz-esya",
+    "ortalamaAgirlikKg": 71,
+    "yeniFiyatiTL": 36989,
+    "uretimKarbonuKg": 260,
+    "kaynak": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC102632/lbna28042enn.pdf",
+    "kaynaklar": {
+      "agirlik": "Arçelik 9120 DMX 9 kg çamaşır makinesi: 71 kg · https://www.mediamarkt.com.tr/tr/product/_arcelik-9120-dmx-a-enerji-sinifi-9-kg-1200-rpm-camasir-makinesi-beyaz-162162678.html",
+      "fiyat": "Arçelik 9120 DMX 9 kg, MediaMarkt, 13.12.2026 · https://www.mediamarkt.com.tr/tr/product/_arcelik-9120-dmx-a-enerji-sinifi-9-kg-1200-rpm-camasir-makinesi-beyaz-162162678.html",
+      "karbon": "AB JRC (2016) Tablo 1.4: çamaşır makinesi üretim, montaj ve dağıtım 267 kg CO2e → temkinli 260 kg"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "ev-aleti",
+    "ortalamaAgirlikKg": 1.39,
+    "yeniFiyatiTL": 2499,
+    "uretimKarbonuKg": 7,
+    "kaynak": "https://www.energimyndigheten.se/globalassets/energieffektivisering_/lagar-och-krav/ekodesign--energimarkning/ecodesign_kettles_task_5_20201214_v22_final_draft.pdf",
+    "kaynaklar": {
+      "agirlik": "Philips HD9350/90 1,7 L su ısıtıcı: 1,39 kg · https://www.mediamarkt.com.tr/tr/product/_philips-hd935090-2200w-17-l-su-isitici-inox-106942243.html",
+      "fiyat": "Philips HD9350/90 su ısıtıcı, MediaMarkt, 13.12.2026 · https://www.mediamarkt.com.tr/tr/product/_philips-hd935090-2200w-17-l-su-isitici-inox-106942243.html",
+      "karbon": "AB Ekotasarım su ısıtıcı çalışması, Görev 5 (2020): malzeme 5 + imalat 2 → 7 kg CO2e"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "tesisat",
+    "ortalamaAgirlikKg": 2.45,
+    "yeniFiyatiTL": 10000,
+    "uretimKarbonuKg": 5.9,
+    "kaynak": "https://assets.hansgrohe.com/celum/web/epd_kuechenarmaturen.pdf",
+    "kaynaklar": {
+      "agirlik": "Hansgrohe mutfak bataryası EPD'si, 133 modelin ortalaması: 2,45 kg · https://assets.hansgrohe.com/celum/web/epd_kuechenarmaturen.pdf",
+      "fiyat": "Hansgrohe Focus M41 evye bataryası, fiyat karşılaştırma (10.000–16.196 TL, en düşüğü alındı), 13.12.2026 · https://yandex.com.tr/shopping/t/hansgrohe",
+      "karbon": "Hansgrohe mutfak bataryası EPD'si (EN 15804+A2), A1-A3: 5,98 kg CO2e → 5,9 kg"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "elektrik",
+    "ortalamaAgirlikKg": 0.034,
+    "yeniFiyatiTL": 249.9,
+    "uretimKarbonuKg": 0.36,
+    "kaynak": "https://www.assets.signify.com/is/content/Signify/Philips-Bulb-ND-Glass-Ref-929004613093-EPD",
+    "kaynaklar": {
+      "agirlik": "Signify EPD HUB-3644, Philips LED ampul (E27, 806 lm): 0,034 kg · https://www.assets.signify.com/is/content/Signify/Philips-Bulb-ND-Glass-Ref-929004613093-EPD",
+      "fiyat": "Philips LED E27 806 lm ampul, Koçtaş, 13.12.2026 · https://www.koctas.com.tr/philips-led-e27-p48-9w-27k-806lm-fr-nd/p/1000599319",
+      "karbon": "Signify EPD HUB-3644 (EN 15804+A2), A1-A3: 0,36 kg CO2e"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "mobilya",
+    "ortalamaAgirlikKg": 12.6,
+    "yeniFiyatiTL": 0,
+    "uretimKarbonuKg": 75,
+    "kaynak": "https://info.nsf.org/Certified/Sustain/ProdCert/EPD11370.pdf",
+    "kaynaklar": {
+      "agirlik": "Steelcase Series 1 ofis sandalyesi EPD11370: 12,6 kg · https://info.nsf.org/Certified/Sustain/ProdCert/EPD11370.pdf",
+      "fiyat": "Doğrulanmış Türkiye fiyatı bulunamadı; 0 TL sayılır (Arda: kaynaklı bir fiyat eklenmeli)",
+      "karbon": "Steelcase Series 1 EPD11370, A1-A3: 75,8 kg CO2e → 75 kg"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "giyim",
+    "ortalamaAgirlikKg": 0.49,
+    "yeniFiyatiTL": 4499,
+    "uretimKarbonuKg": 9,
+    "kaynak": "https://news.mit.edu/2013/footwear-carbon-footprint-0522",
+    "kaynaklar": {
+      "agirlik": "adidas Duramo SL 2 koşu ayakkabısı: 247 g × 2 = 0,49 kg · https://www.adidas.com.tr/en/duramo-sl-2-running-shoes/IH8215.html",
+      "fiyat": "adidas Duramo SL 2, adidas Türkiye, 13.12.2026 · https://www.adidas.com.tr/en/duramo-sl-2-running-shoes/IH8215.html",
+      "karbon": "MIT, Cheah vd. (2013): bir çift koşu ayakkabısı 13,6 kg CO2e, üçte ikiden fazlası imalat → 9 kg"
+    },
+    "ornek": false
+  },
+  {
     "kategori": "diger",
     "ortalamaAgirlikKg": 0.06,
     "yeniFiyatiTL": 1149,
