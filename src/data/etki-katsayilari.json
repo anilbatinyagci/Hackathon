@@ -1,9 +1,93 @@
 [
-  { "kategori": "telefon", "ortalamaAgirlikKg": 0.2, "yeniFiyatiTL": 15000, "uretimKarbonuKg": 60, "kaynak": "", "ornek": true },
-  { "kategori": "kulaklik", "ortalamaAgirlikKg": 0.05, "yeniFiyatiTL": 1500, "uretimKarbonuKg": 5, "kaynak": "", "ornek": true },
-  { "kategori": "sarj-kablosu", "ortalamaAgirlikKg": 0.03, "yeniFiyatiTL": 250, "uretimKarbonuKg": 1, "kaynak": "", "ornek": true },
-  { "kategori": "sarj-adaptoru", "ortalamaAgirlikKg": 0.06, "yeniFiyatiTL": 600, "uretimKarbonuKg": 2, "kaynak": "", "ornek": true },
-  { "kategori": "bisiklet", "ortalamaAgirlikKg": 13, "yeniFiyatiTL": 8000, "uretimKarbonuKg": 100, "kaynak": "", "ornek": true },
-  { "kategori": "scooter", "ortalamaAgirlikKg": 12, "yeniFiyatiTL": 12000, "uretimKarbonuKg": 150, "kaynak": "", "ornek": true },
-  { "kategori": "diger", "ortalamaAgirlikKg": 0.5, "yeniFiyatiTL": 1000, "uretimKarbonuKg": 10, "kaynak": "", "ornek": true }
+  {
+    "kategori": "telefon",
+    "ortalamaAgirlikKg": 0.17,
+    "yeniFiyatiTL": 36999,
+    "uretimKarbonuKg": 45,
+    "kaynak": "https://www.apple.com/environment/pdf/products/iphone/iPhone_16_and_iPhone_16_Plus_PER_Sept2024.pdf",
+    "kaynaklar": {
+      "agirlik": "Apple iPhone 16 teknik özellikleri: 170 g · https://www.apple.com/iphone-16/specs/",
+      "fiyat": "Samsung Galaxy A57 5G 128 GB, Samsung Türkiye resmi mağaza, 12.12.2026 · https://www.samsung.com/tr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "karbon": "Apple iPhone 16 Ürün Çevre Raporu (2024): yaşam döngüsü 56 kg CO2e, %80'i üretim → 45 kg"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "kulaklik",
+    "ortalamaAgirlikKg": 0.055,
+    "yeniFiyatiTL": 3299,
+    "uretimKarbonuKg": 7,
+    "kaynak": "https://www.apple.com/environment/pdf/products/airpods/Apple_AirPods_Pro_3_PER_Sept2025.pdf",
+    "kaynaklar": {
+      "agirlik": "Apple AirPods Pro teknik özellikleri: 2 × 5,55 g kulaklık + 43,99 g kutu · https://www.apple.com/airpods-pro/specs/",
+      "fiyat": "Xiaomi Redmi Buds 6 Active, MediaMarkt Türkiye, 12.12.2026 · https://www.mediamarkt.com.tr/tr/product/_xiaomi-redmi-buds-6-aktif-kablosuz-tws-kulaklik-mavi-143910238.html",
+      "karbon": "Apple AirPods Pro 3 Ürün Çevre Raporu (2025): toplam 13 kg CO2e, malzeme ve üretim süreci %53 → 7 kg (temkinli)"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "sarj-kablosu",
+    "ortalamaAgirlikKg": 0.045,
+    "yeniFiyatiTL": 1149,
+    "uretimKarbonuKg": 0.5,
+    "kaynak": "https://data.consilium.europa.eu/doc/document/ST-12183-2021-ADD-2/en/pdf",
+    "kaynaklar": {
+      "agirlik": "AB Ortak Şarj Cihazı Etki Değerlendirmesi SWD(2021) 245, Ek 4 Tablo 4.2: USB-C kablo 45 g",
+      "fiyat": "Apple 60 W USB-C Şarj Kablosu (1 m), Apple Türkiye, 12.12.2026 · https://www.apple.com/tr/shop/product/mw493zm/a/60-w-usb-c-%C5%9Farj-kablosu-1-m",
+      "karbon": "SWD(2021) 245, Tablo 4.4: hammadde ve üretim 0,012 kg CO2e/g × 45 g → 0,5 kg"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "sarj-adaptoru",
+    "ortalamaAgirlikKg": 0.06,
+    "yeniFiyatiTL": 1149,
+    "uretimKarbonuKg": 2.1,
+    "kaynak": "https://data.consilium.europa.eu/doc/document/ST-12183-2021-ADD-2/en/pdf",
+    "kaynaklar": {
+      "agirlik": "AB Ortak Şarj Cihazı Etki Değerlendirmesi SWD(2021) 245, Ek 4 Tablo 4.2: 7,5–27 W USB-C adaptör 60 g",
+      "fiyat": "Apple 20 W USB-C Güç Adaptörü, Apple Türkiye, 12.12.2026 · https://www.apple.com/tr/shop/product/MD3J4TU/A/20-w-usb-c-g%C3%BC%C3%A7-adapt%C3%B6r%C3%BC",
+      "karbon": "SWD(2021) 245, Tablo 4.4: üretim 0,035 kg CO2e/g × 60 g → 2,1 kg"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "bisiklet",
+    "ortalamaAgirlikKg": 19.9,
+    "yeniFiyatiTL": 20990,
+    "uretimKarbonuKg": 96,
+    "kaynak": "https://www.bikeradar.com/features/long-reads/cycling-environmental-impact/",
+    "kaynaklar": {
+      "agirlik": "Avrupa Bisikletliler Federasyonu (ECF), Quantifying CO2 savings of cycling (2011): ortalama şehir bisikleti 19,9 kg",
+      "fiyat": "Rockrider Expl 50 27,5\" dağ bisikleti, Decathlon Türkiye, 12.12.2026 · https://www.decathlon.com.tr/p/expl-50-27-5-%C4%B1nc-koyu-gri-dag-bisikleti/342673/c33m8754796",
+      "karbon": "ECF (2011): bir bisikletin üretimi 96 kg CO2e (BikeRadar aktarımı)"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "scooter",
+    "ortalamaAgirlikKg": 16.3,
+    "yeniFiyatiTL": 19999,
+    "uretimKarbonuKg": 140,
+    "kaynak": "https://hst.opus.hbz-nrw.de/files/984/Baumgartner_2024_Life.pdf",
+    "kaynaklar": {
+      "agirlik": "Baumgartner ve Helmers (2024), Environmental Sciences Europe 36:96: alüminyum gövdeli scooter 16,31 kg",
+      "fiyat": "Xiaomi Electric Scooter 4 Lite 2. Nesil, Xiaomi Türkiye, 12.12.2026 · https://www.mi.com/tr/product/xiaomi-electric-scooter-4-lite-2nd-gen/buy/",
+      "karbon": "Baumgartner ve Helmers (2024): 640 g CO2e/km × 225 km ≈ 144 kg, büyük kısmı üretim; paylaşımlı scooter çalışmalarıyla uyumlu (Dubai çalışması: üretim 144 kg) → 140 kg (yaklaşık)"
+    },
+    "ornek": false
+  },
+  {
+    "kategori": "diger",
+    "ortalamaAgirlikKg": 0.06,
+    "yeniFiyatiTL": 1149,
+    "uretimKarbonuKg": 2.1,
+    "kaynak": "https://data.consilium.europa.eu/doc/document/ST-12183-2021-ADD-2/en/pdf",
+    "kaynaklar": {
+      "agirlik": "Bilinmeyen eşya için listedeki en küçük elektronik eşyanın (şarj adaptörü) değeri: abartmamak için alt sınır",
+      "fiyat": "Şarj adaptörüyle aynı (alt sınır)",
+      "karbon": "Şarj adaptörüyle aynı (alt sınır)"
+    },
+    "ornek": false
+  }
 ]
