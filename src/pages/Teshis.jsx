@@ -135,7 +135,7 @@ export default function Teshis() {
     <section className="page teshis teshis-ikili">
       <div className="teshis-ikili-baslik">{baslik}</div>
       <aside className="teshis-ikili-model">
-        <Urun3D kategori={teshis.kategori} foto={fotograf?.dataUrl} ad={esyaAdi(teshis)} />
+        <Urun3D kategori={teshis.kategori} bicim={teshis.bicim} foto={fotograf?.dataUrl} ad={esyaAdi(teshis)} />
       </aside>
       <div className="teshis-ikili-icerik">{icerik}</div>
     </section>

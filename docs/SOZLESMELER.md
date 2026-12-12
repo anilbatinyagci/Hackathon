@@ -130,6 +130,7 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
   "uygunsuzlukMesaji": "",
   "esya": "Kablosuz kulaklık",
   "kategori": "kulaklik",
+  "bicim": "kulak-ici",
   "marka": "Bilinmiyor",
   "model": null,
   "ariza": "Sol kulaklığın şarj temas noktaları kirlenmiş",
@@ -150,6 +151,7 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 |---|---|
 | `fotografUygun` | `false` ise fotoğrafta tamir edilecek bir eşya seçilemedi; `uygunsuzlukMesaji` gence ne yapacağını söyler, diğer alanlar kullanılmaz |
 | `kategori` | 1. bölümdeki kimliklerden biri |
+| `bicim` | Eşyanın biçimi, 3D modeli seçer. `telefon`: `duz`, `katlanir` · `kulaklik`: `kulak-ici`, `kulak-ustu`, `kablolu` · `sarj-kablosu`: `usb-c`, `lightning`, `micro-usb` · `bisiklet`: `sehir`, `dag`. Diğer kategorilerde `null` |
 | `zorluk` | `kendin` (kendin onarabilirsin), `yardim` (yardım al), `usta` (usta gerekir) |
 | `eminlik` | 0–100 arası teşhis eminliği |
 | `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |

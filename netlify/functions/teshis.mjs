@@ -7,6 +7,14 @@
 import { yapayZekayaSor, YapayZekaHatasi } from '../lib/yapayZeka.mjs'
 
 const KATEGORILER = ['telefon', 'kulaklik', 'sarj-kablosu', 'sarj-adaptoru', 'bisiklet', 'scooter', 'diger']
+// Eşyanın biçimi: 3D modeli seçmek için. Listesi olmayan kategoride biçim null olur.
+const BICIMLER = {
+  telefon: ['duz', 'katlanir'],
+  kulaklik: ['kulak-ici', 'kulak-ustu', 'kablolu'],
+  'sarj-kablosu': ['usb-c', 'lightning', 'micro-usb'],
+  bisiklet: ['sehir', 'dag'],
+}
+const TUM_BICIMLER = [...new Set(Object.values(BICIMLER).flat())]
 const ZORLUKLAR = ['kendin', 'yardim', 'usta']
 const SORU_TIPLERI = ['secim', 'fotograf']
 const IZINLI_BICIMLER = ['image/jpeg', 'image/png', 'image/webp']
@@ -34,7 +42,12 @@ GENEL KURALLAR
 - "tahminiTamirMaliyetiTL" ve "yeniFiyatiTL": Türkiye'deki güncel yaklaşık fiyatlar, Türk lirası, tam sayı. Kendin yapılacak işte malzeme gerekmiyorsa 0.
 - "malzemeler": Tamir için gereken malzeme ve aletler, kısa adlarla.
 - "rehberAramaTerimi": Bu tamir için iFixit sitesinde arama yapılacak 2-4 kelimelik İngilizce terim; önce cihaz/parça, sonra iş. Örnek: "iPhone Lightning port clean", "bicycle tube patch", "bike chain rust", "headphone cable frayed".
-- "marka" ve "model" (arıza teşhisinden sonra gelen, ikinci planda bir iş; arıza teşhisini etkilemesin): Logo, yazı ya da çok bilinen bir tasarım sayesinde tanıyorsan doldur; gencin açıklamasında geçiyorsa onu kullan. "marka" sadece marka adıdır (örnek: "Apple", "Samsung", "Xiaomi"). "model" marka adı olmadan modeldir (örnek: "Redmi Watch 4", "Galaxy A54"); tam modeli bilemiyor ama seriden eminsen seriyi yaz ("iPhone 13 serisi"). Emin değilsen model yazma, markayı da göremiyorsan "marka" için "Bilinmiyor" yaz. Yanlış model yazmak, hiç yazmamaktan kötüdür.
+- "bicim": Eşyanın görünüşteki biçimi; sadece şu kategorilerde doldur, diğerlerinde boş bırak.
+  - telefon: "duz" (normal akıllı telefon) ya da "katlanir" (kapaklı ya da katlanabilir telefon).
+  - kulaklik: "kulak-ici" (kutulu kablosuz kulak içi), "kulak-ustu" (kafa bantlı, kulağı kaplayan ya da kulağa oturan), "kablolu" (kablolu kulak içi).
+  - sarj-kablosu: "usb-c", "lightning" ya da "micro-usb" (uç görünmüyorsa "usb-c").
+  - bisiklet: "sehir" (şehir, yol, katlanır bisiklet) ya da "dag" (kalın tırtıllı lastik, amortisörlü çatal).
+- "marka" ve "model" (arıza teşhisinden sonra gelen, ikinci planda bir iş; arıza teşhisini etkilemesin): Logo, yazı ya da çok bilinen bir tasarım sayesinde tanıyorsan doldur; gencin açıklamasında geçiyorsa onu kullan. Eşyanın üstünde okunabilen bir model yazısı varsa (kafa bandında, kulaklık kabında, kutuda, telefonun arkasında; örnek "TUNE 520BT") modeli oradan aynen yaz. "marka" sadece marka adıdır (örnek: "Apple", "Samsung", "Xiaomi"). "model" marka adı olmadan modeldir (örnek: "Redmi Watch 4", "Galaxy A54"); tam modeli bilemiyor ama seriden eminsen seriyi yaz ("iPhone 13 serisi"). Emin değilsen model yazma, markayı da göremiyorsan "marka" için "Bilinmiyor" yaz. Yanlış model yazmak, hiç yazmamaktan kötüdür.
 - "esya" eşyanın genel Türkçe adıdır (örnek: "Akıllı saat", "Kablosuz kulaklık"); içine marka ya da model yazma.
 - Bütün metinlerde Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) doğru kullan.
 
@@ -62,6 +75,7 @@ const SEMA = {
     uygunsuzlukMesaji: { type: 'STRING' },
     esya: { type: 'STRING' },
     kategori: { type: 'STRING', enum: KATEGORILER },
+    bicim: { type: 'STRING', enum: TUM_BICIMLER },
     marka: { type: 'STRING' },
     model: { type: 'STRING' },
     ariza: { type: 'STRING' },
@@ -120,6 +134,7 @@ function soruyuDuzenle(s, fotografSoruldu) {
 // Yapay zekanın cevabını sözleşmeye uygun, güvenli bir şekle getirir.
 function duzenle(c, gecmis) {
   const fotografUygun = c.fotografUygun !== false
+  const kategori = KATEGORILER.includes(c.kategori) ? c.kategori : 'diger'
   const eminlik = fotografUygun ? Math.min(100, sayi(c.eminlik)) : 0
   const soruKalabilir = fotografUygun && c.soruSor === true && gecmis.length < EN_FAZLA_SORU && eminlik < YETER_EMINLIK
   const soru = soruKalabilir ? soruyuDuzenle(c.soru, gecmis.some((g) => g.gorsel)) : null
@@ -128,7 +143,8 @@ function duzenle(c, gecmis) {
     fotografUygun,
     uygunsuzlukMesaji: fotografUygun ? '' : metin(c.uygunsuzlukMesaji, 'Eşyayı net gösteren yeni bir fotoğraf çek.'),
     esya: metin(c.esya, 'Bilinmeyen eşya'),
-    kategori: KATEGORILER.includes(c.kategori) ? c.kategori : 'diger',
+    kategori,
+    bicim: BICIMLER[kategori] ? (BICIMLER[kategori].includes(c.bicim) ? c.bicim : BICIMLER[kategori][0]) : null,
     marka: bilinmiyorMu(c.marka) ? 'Bilinmiyor' : metin(c.marka),
     model: bilinmiyorMu(c.model) ? null : metin(c.model),
     ariza: metin(c.ariza),
