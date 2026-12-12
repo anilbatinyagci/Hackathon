@@ -1,5 +1,6 @@
 // POST /api/teshis
-// Girdi:  { gorsel: { base64, mimeType }, aciklama?, gecmis?: [{ soru, cevap, gorsel? }] }
+// Girdi:  { gorsel: { base64, mimeType }, aciklama?, gecmis?: [{ soru, cevap, gorsel? }], kronik?, urun? }
+//         urun: gencin elle girdiği eşya { kategori, marka?, model?, esya? } (yapay zekanın tahmini yanlışsa)
 // Çıktı:  docs/SOZLESMELER.md 6. bölümdeki "Teşhis sonucu" + "soru" (sorulacak bir şey yoksa null)
 //
 // Her istekte yapay zeka fotoğrafa ve o ana kadarki soru-cevaplara bakar,
@@ -131,8 +132,29 @@ function soruyuDuzenle(s, fotografSoruldu) {
   return secenekler.length >= 2 ? { ...temel, secenekler } : null
 }
 
+// Gencin elle girdiği eşya bilgisini doğrular; geçersizse null.
+function urunuDuzenle(u) {
+  if (!u || typeof u !== 'object' || !KATEGORILER.includes(u.kategori)) return null
+  return {
+    kategori: u.kategori,
+    marka: metin(u.marka).slice(0, 40),
+    model: metin(u.model).slice(0, 60),
+    esya: metin(u.esya).slice(0, 40),
+  }
+}
+
 // Yapay zekanın cevabını sözleşmeye uygun, güvenli bir şekle getirir.
-function duzenle(c, gecmis) {
+// urun varsa genç eşyayı kendisi söylemiştir: kategori, marka ve model ondan alınır.
+function duzenle(ham, gecmis, urun) {
+  const c = urun
+    ? {
+        ...ham,
+        kategori: urun.kategori,
+        marka: urun.marka,
+        model: urun.model,
+        ...(urun.esya && { esya: urun.esya }),
+      }
+    : ham
   const fotografUygun = c.fotografUygun !== false
   const kategori = KATEGORILER.includes(c.kategori) ? c.kategori : 'diger'
   const eminlik = fotografUygun ? Math.min(100, sayi(c.eminlik)) : 0
@@ -170,7 +192,9 @@ export default async (istek) => {
     return hataYaniti(400, 'girdi', 'İstek okunamadı.')
   }
 
-  const { gorsel, aciklama, gecmis: hamGecmis = [], kronik: hamKronik } = girdi ?? {}
+  const { gorsel, aciklama, gecmis: hamGecmis = [], kronik: hamKronik, urun: hamUrun } = girdi ?? {}
+  const urun = hamUrun == null ? null : urunuDuzenle(hamUrun)
+  if (hamUrun != null && !urun) return hataYaniti(400, 'girdi', 'Eşya bilgisi geçersiz.')
   // Bu modelin internetten taranmış kronik arızaları (/api/kronik): teşhisi yönlendirmek için
   const kronik = (Array.isArray(hamKronik) ? hamKronik : [])
     .slice(0, 4)
@@ -204,6 +228,20 @@ export default async (istek) => {
   const not = metin(aciklama).slice(0, 300)
   parcalar.push({ text: not ? `Gencin açıklaması: "${not}"` : 'Genç açıklama yazmadı, sadece fotoğrafa bak.' })
 
+  if (urun) {
+    const ad = [urun.marka, urun.model].filter(Boolean).join(' ')
+    parcalar.push({
+      text:
+        `ÖNEMLİ: Fotoğraftaki eşyayı yanlış tanımış olabilirsin. Genç eşyasının ne olduğunu kendisi söyledi: ` +
+        `kategori "${urun.kategori}"` +
+        (urun.esya ? `, eşya "${urun.esya}"` : '') +
+        (ad ? `, marka/model "${ad}"` : ', marka ve modelini bilmiyor') +
+        '. Bunu kesin doğru kabul et. Arızayı, soruları, fiyatları, malzemeleri ve rehber arama terimini bu eşyaya göre ver. ' +
+        '"esya" alanına bu eşyanın genel Türkçe adını yaz. Fotoğrafı arızayı ve hasarı anlamak için kullan; ' +
+        'fotoğraf bu eşyayla hiç ilgisizse ya da arıza için fazla bulanık/karanlıksa "fotografUygun" false olsun.',
+    })
+  }
+
   if (kronik.length > 0) {
     parcalar.push({
       text:
@@ -234,8 +272,8 @@ export default async (istek) => {
 
   try {
     const { cevap, model } = await yapayZekayaSor({ sistem: SISTEM, parcalar, sema: SEMA })
-    console.log(`[teshis] model=${model} soru=${gecmis.length}`)
-    return Response.json(duzenle(cevap, gecmis))
+    console.log(`[teshis] model=${model} soru=${gecmis.length}${urun ? ' elle' : ''}`)
+    return Response.json(duzenle(cevap, gecmis, urun))
   } catch (e) {
     console.error('[teshis]', e.kod ?? '', e.message)
     if (e instanceof YapayZekaHatasi && e.kod === 'anahtar') {

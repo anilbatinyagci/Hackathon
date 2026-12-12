@@ -31,9 +31,11 @@ function onbellekOku() {
  * @param {Array<{soru: string, cevap: string, gorsel?: {base64: string, mimeType: string}}>} gecmis
  *        Önceki soruların cevapları (yakın fotoğraf istenmişse gorsel ile)
  * @param {Array<{baslik: string, belirti: string}>} [kronik] Bu modelin bilinen kronik arızaları (kronikTara)
+ * @param {{kategori: string, marka?: string, model?: string, esya?: string} | null} [urun]
+ *        Gencin elle girdiği eşya (yapay zekanın tanıdığı eşya yanlışsa). Verilirse sunucu bunu esas alır.
  * @returns Teşhis sonucu + soru (sorulacak soru yoksa null). docs/SOZLESMELER.md 6. bölüm.
  */
-export async function teshisIste(fotograf, aciklama, gecmis = [], kronik = []) {
+export async function teshisIste(fotograf, aciklama, gecmis = [], kronik = [], urun = null) {
   const istek = {
     gorsel: { base64: fotograf.base64, mimeType: fotograf.mimeType },
     aciklama: aciklama.trim(),
@@ -41,6 +43,7 @@ export async function teshisIste(fotograf, aciklama, gecmis = [], kronik = []) {
       gorsel ? { soru, cevap, gorsel: { base64: gorsel.base64, mimeType: gorsel.mimeType } } : { soru, cevap },
     ),
     ...(kronik.length > 0 && { kronik: kronik.map(({ baslik, belirti }) => ({ baslik, belirti })) }),
+    ...(urun && { urun }),
   }
   const anahtar = ozet(JSON.stringify(istek))
   const onbellek = onbellekOku()
