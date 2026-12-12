@@ -52,3 +52,6 @@ export const OnarLogo = ({ className = 'brand-logo' }) => (
 export const IconArrow = () => (
   <svg {...base}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
 )
+export const IconSearch = () => (
+  <svg {...base}><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg>
+)

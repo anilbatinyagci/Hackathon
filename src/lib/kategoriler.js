@@ -10,3 +10,14 @@ export const KATEGORI_ADLARI = {
 }
 
 export const kategoriAdi = (kimlik) => KATEGORI_ADLARI[kimlik] ?? KATEGORI_ADLARI.diger
+
+// Ana sayfadaki kategori kutularından teşhise gelince açıklama alanında görünen örnekler
+export const KATEGORI_ORNEKLERI = {
+  telefon: 'Örnek: Şarj kablosunu takınca şarj olmuyor, kablo gevşek oturuyor.',
+  kulaklik: 'Örnek: Sol kulaklıktan ses gelmiyor, kutunun ışığı yanmıyor.',
+  'sarj-kablosu': 'Örnek: Kablo fişin dibinden kırılmış, ancak eğince şarj ediyor.',
+  'sarj-adaptoru': 'Örnek: Adaptör çok ısınıyor ve bazen şarj kesiliyor.',
+  bisiklet: 'Örnek: Arka lastik sürekli iniyor, zincir vites değiştirirken atıyor.',
+  scooter: 'Örnek: Fren zayıf tutuyor, gidonda hafif boşluk var.',
+  diger: 'Örnek: Akıllı saatin kayışı kopmuş, düğmesi basılı kalıyor.',
+}
