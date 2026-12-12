@@ -2,7 +2,7 @@
 
 > Dönem sonu eşya ve tecrübe devri
 > Tema: Yapay Zeka ile Sürdürülebilir Gelecek Tasarlamak
-> Önceki fikir (tamir uygulaması) ESKI-FIKIR-TAMIR.md dosyasında duruyor.
+> **Bu fikir rafa kaldırıldı.** Seçilen proje tamir uygulaması, ayrıntıları PLAN.md dosyasında.
 
 ## 1. Tek cümlede proje
 
