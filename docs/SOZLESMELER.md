@@ -156,6 +156,7 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 | `eminlik` | 0–100 arası teşhis eminliği |
 | `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |
 | `sorular` | Teşhis sorularına gencin verdiği cevaplar (G-08). Soru sorulmadıysa boş liste |
+| `kronik` | İsteğe bağlı. Marka biliniyorsa `/api/kronik` ile internetten taranan kronik arızalar: `{ cihaz, arizalar: [{ baslik, belirti, soruSayisi, kaynaklar: [{ baslik, url }] }], uyusan, kaynakSayisi }`. `uyusan` gencin arızasına benzeyen maddenin sırası, yoksa -1. Tarama bitmediyse ya da marka bilinmiyorsa alan yoktur |
 
 `zorluk` değeri `yardim` ya da `usta` ise kullanıcı Yardım ekranına yönlendirilir.
 

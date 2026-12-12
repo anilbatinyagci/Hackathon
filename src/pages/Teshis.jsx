@@ -8,6 +8,8 @@ import TeshisSonucu from '../components/TeshisSonucu.jsx'
 import TeshisSorusu from '../components/TeshisSorusu.jsx'
 import { useKamera } from '../components/Kamera.jsx'
 import Urun3D from '../components/Urun3D.jsx'
+import KronikArizalar from '../components/KronikArizalar.jsx'
+import { kronikTara } from '../lib/kronik.js'
 import { KATEGORI_ORNEKLERI, kategoriAdi } from '../lib/kategoriler.js'
 import './Teshis.css'
 
@@ -32,6 +34,9 @@ export default function Teshis() {
   const [beklemeSirasi, setBeklemeSirasi] = useState(0)
   const [hata, setHata] = useState('')
   const [sonuc, setSonuc] = useState(() => (yeniBaslangic ? null : sonTeshisiGetir()))
+  // Modelin internetten taranan kronik arızaları: { durum: 'taraniyor' | 'hazir' | 'hata', veri }
+  const [kronik, setKronik] = useState(() => (sonuc?.kronik ? { durum: 'hazir', veri: sonuc.kronik } : null))
+  const kronikIstendi = useRef(false)
   // Soru aşaması: yanitlar[i], i soru cevaplandıktan sonraki teşhistir. gecmis = verilen cevaplar.
   const [yanitlar, setYanitlar] = useState([])
   const [gecmis, setGecmis] = useState([])
@@ -50,6 +55,25 @@ export default function Teshis() {
     )
     return () => clearInterval(zamanlayici)
   }, [teshisEdiliyor])
+
+  // Marka bilinince modelin kronik arızalarını bir kez tara (teşhisi bekletmeden, arka planda)
+  function kronikBaslat(teshis) {
+    if (kronikIstendi.current || !teshis?.marka || teshis.marka === 'Bilinmiyor' || teshis.fotografUygun === false) return
+    kronikIstendi.current = true
+    setKronik({ durum: 'taraniyor' })
+    kronikTara(teshis, aciklama)
+      .then((veri) => setKronik(veri ? { durum: 'hazir', veri } : null))
+      .catch(() => setKronik({ durum: 'hata' }))
+  }
+
+  // Tarama, teşhis bittikten sonra gelirse son teşhise eklenir (sayfa yenilense de görünsün)
+  useEffect(() => {
+    if (sonuc && kronik?.durum === 'hazir' && !sonuc.kronik) {
+      const yeni = { ...sonuc, kronik: kronik.veri }
+      sonTeshisiKaydet(yeni)
+      setSonuc(yeni)
+    }
+  }, [sonuc, kronik])
 
   function dosyaSecildi(olay) {
     const dosya = olay.target.files?.[0]
@@ -78,6 +102,7 @@ export default function Teshis() {
       const ilk = await teshisIste(fotograf, aciklama)
       setGecmis([])
       setYanitlar([ilk])
+      kronikBaslat(ilk)
       if (!ilk.soru) bitir(ilk, [])
       yukariKaydir()
     } catch (e) {
@@ -93,9 +118,10 @@ export default function Teshis() {
     setSoruHatasi('')
     setCevapBekleniyor(true)
     try {
-      const yeni = await teshisIste(fotograf, aciklama, yeniGecmis)
+      const yeni = await teshisIste(fotograf, aciklama, yeniGecmis, kronik?.veri?.arizalar ?? [])
       setGecmis(yeniGecmis)
       setYanitlar((y) => [...y, yeni])
+      kronikBaslat(yeni)
       if (!yeni.soru) bitir(yeni, yeniGecmis)
       yukariKaydir()
     } catch (e) {
@@ -112,7 +138,12 @@ export default function Teshis() {
   }
 
   function bitir(son = guncel, cevaplar = gecmis) {
-    const sonTeshis = { ...son, soru: null, sorular: cevaplar.map(({ soru, cevap }) => ({ soru, cevap })) }
+    const sonTeshis = {
+      ...son,
+      soru: null,
+      sorular: cevaplar.map(({ soru, cevap }) => ({ soru, cevap })),
+      ...(kronik?.durum === 'hazir' && { kronik: kronik.veri }),
+    }
     sonTeshisiKaydet(sonTeshis)
     setSonuc(sonTeshis)
     yukariKaydir()
@@ -126,6 +157,8 @@ export default function Teshis() {
     setAciklama('')
     setHata('')
     setSoruHatasi('')
+    setKronik(null)
+    kronikIstendi.current = false
     sonTeshisiKaydet(null)
     yukariKaydir()
   }
@@ -137,7 +170,10 @@ export default function Teshis() {
       <aside className="teshis-ikili-model">
         <Urun3D kategori={teshis.kategori} bicim={teshis.bicim} foto={fotograf?.dataUrl} ad={esyaAdi(teshis)} />
       </aside>
-      <div className="teshis-ikili-icerik">{icerik}</div>
+      <div className="teshis-ikili-icerik">
+        {icerik}
+        <KronikArizalar kronik={kronik} />
+      </div>
     </section>
   )
 
