@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { fotografiHazirla, GorselHatasi } from '../lib/gorsel.js'
-import { teshisIste, sonTeshisiKaydet, sonTeshisiGetir } from '../lib/teshis.js'
+import { teshisIste, sonTeshisiKaydet, sonTeshisiGetir, esyaAdi } from '../lib/teshis.js'
 import { ApiHatasi } from '../lib/api.js'
 import { IconCamera, IconSpark, IconCheck, IconShield } from '../components/Icons.jsx'
 import TeshisSonucu from '../components/TeshisSonucu.jsx'
@@ -140,7 +140,7 @@ export default function Teshis() {
           {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
           <div>
             <h1>Birkaç kısa soru</h1>
-            <p className="lead">{guncel.esya} · Cevabına göre teşhisi netleştiriyorum.</p>
+            <p className="lead">{esyaAdi(guncel)} · Cevabına göre teşhisi netleştiriyorum.</p>
           </div>
         </div>
         <TeshisSorusu

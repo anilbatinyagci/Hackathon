@@ -66,6 +66,20 @@ export function sonTeshisiKaydet(sonuc) {
   sessionStorage.setItem(SON_TESHIS, JSON.stringify(teshis))
 }
 
+/**
+ * Eşyanın ekranda gösterilecek adı: marka ve model biliniyorsa "Apple Watch Series 9",
+ * sadece marka biliniyorsa "Xiaomi akıllı saat", hiçbiri yoksa "Akıllı saat".
+ */
+export function esyaAdi(teshis) {
+  if (!teshis) return ''
+  const esya = teshis.esya ?? ''
+  const marka = teshis.marka && teshis.marka !== 'Bilinmiyor' ? teshis.marka.trim() : ''
+  const model = teshis.model?.trim() ?? ''
+  if (!marka) return model || esya
+  if (!model) return esya ? `${marka} ${esya.toLocaleLowerCase('tr-TR')}` : marka
+  return model.toLocaleLowerCase('tr-TR').startsWith(marka.toLocaleLowerCase('tr-TR')) ? model : `${marka} ${model}`
+}
+
 export function sonTeshisiGetir() {
   try {
     return JSON.parse(sessionStorage.getItem(SON_TESHIS) ?? 'null')

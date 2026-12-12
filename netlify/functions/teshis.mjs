@@ -23,7 +23,7 @@ Görevin arızayı teşhis etmek. Gerçek bir usta gibi, emin olmadığın nokta
 GENEL KURALLAR
 - Bütün metinleri sade, anlaşılır Türkçe yaz. Teknik terim kullanırsan kısaca açıkla. Gence her yerde "sen" diye hitap et ("kullanın" değil "kullan").
 - Fotoğrafta tamir edilebilecek bir eşya yoksa ya da fotoğraf çok bulanık/karanlıksa "fotografUygun" false olsun ve "uygunsuzlukMesaji" alanında gence ne yapması gerektiğini bir cümleyle söyle. Diğer alanları yine doldur ama "eminlik" 0 olsun, soru sorma.
-- Görmediğin şeyi uydurma. Marka ya da model fotoğrafta net değilse "marka" için "Bilinmiyor", "model" için boş metin yaz.
+- Görmediğin şeyi uydurma.
 - "kategori" şu kimliklerden biri olmalı: ${KATEGORILER.join(', ')}. Adaptör kutusu olan şarj aletleri (laptop şarj aleti dahil) "sarj-adaptoru", sadece kablo olanlar "sarj-kablosu" olur.
 - "zorluk":
   - "kendin": Sadece güvenli ve kolay işler. Örnek: şarj girişini plastik kürdanla temizlemek, kulaklık ızgarasını kuru fırçayla temizlemek, yazılımsal sıfırlama, bisiklet lastiği yamamak, zincir temizleyip yağlamak, iç telleri SAĞLAM ve sadece dış kılıfı açılmış kabloyu makaronla kaplamak.
@@ -34,6 +34,9 @@ GENEL KURALLAR
 - "tahminiTamirMaliyetiTL" ve "yeniFiyatiTL": Türkiye'deki güncel yaklaşık fiyatlar, Türk lirası, tam sayı. Kendin yapılacak işte malzeme gerekmiyorsa 0.
 - "malzemeler": Tamir için gereken malzeme ve aletler, kısa adlarla.
 - "rehberAramaTerimi": Bu tamir için iFixit sitesinde arama yapılacak 2-4 kelimelik İngilizce terim; önce cihaz/parça, sonra iş. Örnek: "iPhone Lightning port clean", "bicycle tube patch", "bike chain rust", "headphone cable frayed".
+- "marka" ve "model" (arıza teşhisinden sonra gelen, ikinci planda bir iş; arıza teşhisini etkilemesin): Logo, yazı ya da çok bilinen bir tasarım sayesinde tanıyorsan doldur; gencin açıklamasında geçiyorsa onu kullan. "marka" sadece marka adıdır (örnek: "Apple", "Samsung", "Xiaomi"). "model" marka adı olmadan modeldir (örnek: "Redmi Watch 4", "Galaxy A54"); tam modeli bilemiyor ama seriden eminsen seriyi yaz ("iPhone 13 serisi"). Emin değilsen model yazma, markayı da göremiyorsan "marka" için "Bilinmiyor" yaz. Yanlış model yazmak, hiç yazmamaktan kötüdür.
+- "esya" eşyanın genel Türkçe adıdır (örnek: "Akıllı saat", "Kablosuz kulaklık"); içine marka ya da model yazma.
+- Bütün metinlerde Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) doğru kullan.
 
 EMİNLİK
 - "eminlik" 0 ile 100 arasında bir tam sayıdır: arızayı ne kadar kesin bildiğin.
@@ -91,6 +94,7 @@ const hataYaniti = (durum, kod, hata) => Response.json({ kod, hata }, { status: 
 
 const metin = (d, varsayilan = '') => (typeof d === 'string' ? d.trim() : varsayilan)
 const sayi = (d) => (Number.isFinite(d) ? Math.max(0, Math.round(d)) : 0)
+const bilinmiyorMu = (d) => !metin(d) || /^(bilinmiyor|belirsiz|bilinmeyen|yok|-|unknown|n\/a)$/i.test(metin(d))
 const liste = (d) => (Array.isArray(d) ? d.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()) : [])
 
 function gorselGecerliMi(g) {
@@ -125,8 +129,8 @@ function duzenle(c, gecmis) {
     uygunsuzlukMesaji: fotografUygun ? '' : metin(c.uygunsuzlukMesaji, 'Eşyayı net gösteren yeni bir fotoğraf çek.'),
     esya: metin(c.esya, 'Bilinmeyen eşya'),
     kategori: KATEGORILER.includes(c.kategori) ? c.kategori : 'diger',
-    marka: metin(c.marka, 'Bilinmiyor') || 'Bilinmiyor',
-    model: metin(c.model) || null,
+    marka: bilinmiyorMu(c.marka) ? 'Bilinmiyor' : metin(c.marka),
+    model: bilinmiyorMu(c.model) ? null : metin(c.model),
     ariza: metin(c.ariza),
     zorluk: ZORLUKLAR.includes(c.zorluk) ? c.zorluk : 'yardim',
     // Hâlâ soru soruluyorsa teşhis kesinleşmemiştir: çubuk cevaplarla birlikte yükselsin

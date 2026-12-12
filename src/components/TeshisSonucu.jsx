@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { kategoriAdi } from '../lib/kategoriler.js'
+import { esyaAdi } from '../lib/teshis.js'
 import { IconWrench, IconPeople } from './Icons.jsx'
 import EminlikCubugu from './EminlikCubugu.jsx'
 
@@ -25,14 +26,15 @@ export default function TeshisSonucu({ sonuc, yenidenBasla }) {
 
   const zorluk = ZORLUK[sonuc.zorluk]
   const tasarruf = sonuc.yeniFiyatiTL - sonuc.tahminiTamirMaliyetiTL
-  const markaModel = [sonuc.marka !== 'Bilinmiyor' && sonuc.marka, sonuc.model].filter(Boolean).join(' ')
+  const ad = esyaAdi(sonuc)
+  const genelAd = ad !== sonuc.esya && sonuc.esya
 
   return (
     <article className="card sonuc" aria-live="polite">
       <header className="sonuc-baslik">
         <p className="sonuc-kategori">{kategoriAdi(sonuc.kategori)}</p>
-        <h2>{sonuc.esya}</h2>
-        {markaModel && <p className="sonuc-marka">{markaModel}</p>}
+        <h2>{ad}</h2>
+        {genelAd && <p className="sonuc-marka">{genelAd}</p>}
       </header>
 
       <section className="sonuc-bolum">
