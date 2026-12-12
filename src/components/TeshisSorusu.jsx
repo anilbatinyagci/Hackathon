@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { fotografiHazirla, GorselHatasi } from '../lib/gorsel.js'
 import { IconCamera } from './Icons.jsx'
 import EminlikCubugu from './EminlikCubugu.jsx'
+import { useKamera } from './Kamera.jsx'
 
 export const FOTOGRAF_CEVABI = 'Yakından fotoğraf çekti'
 const FOTOGRAF_YOK = 'Fotoğraf çekemedi'
@@ -23,10 +24,13 @@ export default function TeshisSorusu({ yanit, soruNo, enFazla, bekleniyor, hata,
     cevapla(cevap, gorsel)
   }
 
-  async function fotografSecildi(olay) {
+  function fotografSecildi(olay) {
     const dosya = olay.target.files?.[0]
     olay.target.value = ''
-    if (!dosya) return
+    if (dosya) fotografIsle(dosya)
+  }
+
+  async function fotografIsle(dosya) {
     setFotoHatasi('')
     setFotoHazirlaniyor(true)
     try {
@@ -39,6 +43,7 @@ export default function TeshisSorusu({ yanit, soruNo, enFazla, bekleniyor, hata,
     }
   }
 
+  const kameraPenceresi = useKamera((dosya) => fotografIsle(dosya), kamera, galeri)
   const kilitli = bekleniyor || fotoHazirlaniyor
 
   return (
@@ -62,7 +67,8 @@ export default function TeshisSorusu({ yanit, soruNo, enFazla, bekleniyor, hata,
           <div className="soru-secenekler">
             <input ref={kamera} type="file" accept="image/*" capture="environment" onChange={fotografSecildi} hidden />
             <input ref={galeri} type="file" accept="image/*" onChange={fotografSecildi} hidden />
-            <button type="button" className="btn btn-primary" disabled={kilitli} onClick={() => kamera.current.click()}>
+            {kameraPenceresi.pencere}
+            <button type="button" className="btn btn-primary" disabled={kilitli} onClick={kameraPenceresi.ac}>
               {bekleniyor && secilen === FOTOGRAF_CEVABI ? <span className="donen" aria-hidden="true" /> : <IconCamera />}
               {fotoHazirlaniyor ? 'Fotoğraf hazırlanıyor…' : 'Yakından fotoğraf çek'}
             </button>

@@ -4,6 +4,7 @@ import { takildimSor } from '../lib/rehber.js'
 import { fotografiHazirla, GorselHatasi } from '../lib/gorsel.js'
 import { ApiHatasi } from '../lib/api.js'
 import { IconQuestion, IconCamera, IconPeople } from './Icons.jsx'
+import { useKamera } from './Kamera.jsx'
 
 const HAZIR_SORULAR = ['Bu adımı anlamadım', 'Elimde bu alet yok', 'Parçayı bulamıyorum', 'Bir şey ters gitti']
 const SORU_SINIRI = 300
@@ -18,6 +19,8 @@ export default function TakildimPaneli({ teshis, rehber, adimSirasi }) {
   const [bekleniyor, setBekleniyor] = useState(false)
   const [hata, setHata] = useState('')
   const fotoGirdisi = useRef(null)
+  const galeriGirdisi = useRef(null)
+  const kamera = useKamera((dosya) => fotoIsle(dosya), fotoGirdisi, galeriGirdisi)
 
   async function sor(metin) {
     const temiz = metin.trim() || (foto ? 'Fotoğrafa bakar mısın, doğru mu yapıyorum?' : '')
@@ -36,10 +39,13 @@ export default function TakildimPaneli({ teshis, rehber, adimSirasi }) {
     }
   }
 
-  async function fotoSecildi(olay) {
+  function fotoSecildi(olay) {
     const dosya = olay.target.files?.[0]
     olay.target.value = ''
-    if (!dosya) return
+    if (dosya) fotoIsle(dosya)
+  }
+
+  async function fotoIsle(dosya) {
     setHata('')
     try {
       setFoto(await fotografiHazirla(dosya))
@@ -137,11 +143,13 @@ export default function TakildimPaneli({ teshis, rehber, adimSirasi }) {
             />
             <div className="takildim-dugmeler">
               <input ref={fotoGirdisi} type="file" accept="image/*" capture="environment" onChange={fotoSecildi} hidden />
+              <input ref={galeriGirdisi} type="file" accept="image/*" onChange={fotoSecildi} hidden />
+              {kamera.pencere}
               <button
                 type="button"
                 className="btn btn-secondary"
                 disabled={bekleniyor}
-                onClick={() => fotoGirdisi.current.click()}
+                onClick={kamera.ac}
                 aria-label="Fotoğraf ekle"
                 title="Ne gördüğünü fotoğrafla göster"
               >

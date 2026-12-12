@@ -273,6 +273,66 @@ svg { display: block; }
 
 .link-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* Bilgisayar kamerası penceresi (src/components/Kamera.jsx) */
+.kamera-arka {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  background: rgb(15 23 42 / 70%);
+}
+
+.kamera-pencere {
+  display: grid;
+  gap: var(--s-3);
+  width: min(720px, 100%);
+  max-height: 100%;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+}
+
+.kamera-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kamera-goruntu {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - 180px);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: #000;
+}
+
+.kamera-goruntu video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kamera-yukleniyor {
+  position: absolute;
+  color: #fff;
+  font-weight: 600;
+}
+
+.kamera-dugmeler {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2);
+}
+
+.kamera-dugmeler .btn-lg { width: 100%; }
+
+.kamera-hata { display: grid; gap: var(--s-3); }
+
 /* Dönen bekleme işareti (koyu: açık zeminde) */
 .donen {
   flex: none;
