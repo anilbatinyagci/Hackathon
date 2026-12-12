@@ -6,9 +6,10 @@
 
 ## 1. Güncel durum
 
-- **Fikir henüz kesinleşmedi.** Tamir fikri yedekte bekliyor. Daha özgün, güçlü ve sürdürülebilir bir fikir çıkmazsa tamir yapılacak.
-- **Masadaki adaylar:** Tamir (yedek), Kampüs Patileri, Etkinlik İzi. Ayrıntılar 4. bölümde.
-- **Taslağı Yiğit hazırlıyor.** Yiğit "tamam bitti" diyene kadar kod yazılmayacak, sadece bu tür md dosyaları hazırlanacak.
+- **Fikir kesinleşti: Tamir.** Sadece bu proje üzerinde çalışılıyor. Ayrıntılı planı 7. bölümde.
+- **Görev dağılımı GOREVLER.md dosyasında.** Her görevin sahibi, dalı ve "bitti" ölçütü orada.
+- Kampüs Patileri ve Etkinlik İzi elendi. 4. bölüm sadece kayıt amacıyla duruyor.
+- **Kod yazmaya Yiğit'in onayıyla başlanacak.** O zamana kadar sadece md dosyaları hazırlanıyor.
 - **Kodlamaya başlamadan önce gerekenler** 5. bölümde.
 
 ## 2. Ekip
@@ -16,9 +17,11 @@
 | Kişi | Rol |
 |---|---|
 | **Yiğit** | Proje yöneticisi. Taslağı hazırlar, görevleri dağıtır, her PR'ın son kontrolünü yapar ve main'e birleştirir. |
-| **Anıl** | GitHub deposunun sahibi. Görevi fikir kesinleşince Yiğit tarafından atanacak. |
-| **Arda** | Görevi fikir kesinleşince Yiğit tarafından atanacak. |
-| **Muhammed** | Görevi fikir kesinleşince Yiğit tarafından atanacak. |
+| **Anıl** | GitHub deposunun sahibi. Depo ve Vercel kurulumu, uygulamanın ekranları (yardım eşleştirme, tamir buluşmaları, etki paneli). |
+| **Arda** | Araştırma ve veri: anket, elektronik atık ve karbon kaynakları, örnek tamirci profilleri, tamir buluşmaları, mentor notları. |
+| **Muhammed** | Tasarım, test ve sunum: demo eşyaları, test listesi, slaytlar, yedek demo videosu. |
+
+Yiğit ayrıca uygulamanın yapay zeka çekirdeğini (teşhis, teşhis soruları, tamir rehberi) Claude ile yazar. Ayrıntılı görevler GOREVLER.md'de.
 
 **İlke:** Fikir kesinleşince yapılacak her iş, dört kişiden birine **adıyla** atanır. Bir sorun çıktığında kimin işinde olduğu hemen bilinir, sorun daha hızlı bulunur.
 
@@ -42,9 +45,11 @@
 1. **main'i korumak:** GitHub'ın ücretsiz planında gizli depolarda "PR olmadan main'e kod gönderilemez" kuralı konamayabilir. Konamazsa kurala ekipçe uyulur ya da depo açık (Public) yapılır.
 2. **Vercel ücretsiz planı:** Gizli depolarda başka kişilerin gönderdiği kodun yayımlanması kısıtlı olabilir. Kurulumda kontrol edilecek. Gerekirse depo açık yapılır ya da Vercel hesabı PR'ları birleştiren kişiye (Yiğit) bağlanır.
 
-## 4. Fikir adayları
+## 4. Fikir seçimi (kayıt)
 
-### Tamir (yedek fikir)
+Bu bölüm, seçimin nasıl yapıldığını göstermek için duruyor. **Seçilen fikir: Tamir.**
+
+### Tamir (seçildi)
 
 Gençlerin bozulan eşyalarını fotoğrafla teşhis edip tamir ettiren, gerekirse onları tamirden anlayan başka gençlerle eşleştiren uygulama. **Ayrıntılı planı hazır, 7. bölümde.**
 
@@ -103,7 +108,7 @@ Fikre özel ayrıntılı mentor soruları seçilen fikrin planında yer alır. T
 
 ---
 
-## 7. Yedek fikrin ayrıntılı planı: Tamir
+## 7. Seçilen fikrin ayrıntılı planı: Tamir
 
 > Çalışma adı: **Onar** (sunumdan önce kesinleştirilecek)
 
@@ -167,14 +172,9 @@ Bozulan eşyasını atmak üzere olan genç, fotoğrafını çeker. Yapay zeka a
 - **Yayın:** Vercel, sunumda telefon ve bilgisayardan açılacak
 - **Kod:** Ekibin GitHub deposu, 3. bölümdeki çalışma düzeniyle
 
-### 7.5 Görev alanları (kişilere atamayı Yiğit yapacak)
+### 7.5 Görev dağılımı
 
-| Görev alanı | Kim | İçerik |
-|---|---|---|
-| **Ana kod** | Atanacak | Uygulamanın kodunu Claude ile yazar, PR açar. |
-| **Tasarım ve test** | Atanacak | Ekranları telefonda ve bilgisayarda dener, hataları bildirir. **Demo için gerçek bozuk eşyalar toplar** (kopuk kablo, bozuk kulaklık, patlak bisiklet lastiği vb.) ve fotoğraflarını çeker. |
-| **Sunum** | Atanacak | Slaytları, demo senaryosunu ve yedek demo videosunu hazırlar. Sunumu prova ettirir. |
-| **Araştırma ve veri** | Atanacak | Türkiye ve dünya elektronik atık verilerini kaynaklarıyla toplar. **Yarışmadaki gençlerle 5 soruluk hızlı bir anket yapar** ("Son bir yılda kaç eşyanı attın? Tamir etmeyi denedin mi?"). Örnek tamirci profillerini ve tamir buluşmalarını hazırlar. Jürinin soracağı sorulara cevap hazırlar. |
+Ayrıntılı görev listesi, sahipleri ve "bitti" ölçütleri **GOREVLER.md** dosyasında.
 
 ### 7.6 Zaman planı (36 saat)
 
