@@ -260,6 +260,19 @@ svg { display: block; }
 .uyari-dikkat { background: var(--c-accent-soft); color: var(--c-text); }
 .uyari ul { margin: var(--s-2) 0 0; padding-left: var(--s-5); font-weight: 400; }
 
+/* Yazı gibi görünen düğme (Kaldır, Kapat, Başka bir eşya…) */
+.link-btn {
+  padding: var(--s-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+
+.link-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
 /* Dönen bekleme işareti (koyu: açık zeminde) */
 .donen {
   flex: none;
