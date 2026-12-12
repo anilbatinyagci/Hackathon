@@ -177,6 +177,36 @@
   }
 }
 
+/* ---------- Haritada tamirci bul ---------- */
+
+.yardim-harita-karti {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  background: var(--c-surface);
+}
+
+.yardim-harita-karti p {
+  margin: var(--s-1) 0 0;
+  font-size: 0.92rem;
+  color: var(--c-text-muted);
+}
+
+.yardim-harita-btn {
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .yardim-harita-karti {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
 /* ---------- Bildirim ---------- */
 
 .yardim-bildirim {
