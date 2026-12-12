@@ -9,6 +9,20 @@ import { kategoriAdi } from '../lib/kategoriler.js'
 import { IconArrow, IconCamera, IconLeaf, IconPeople, IconWrench } from '../components/Icons.jsx'
 
 const VARSAYILAN_KONUM = { lat: 40.9903, lng: 29.029 }
+// Konum paylaşılınca en yakın tamirci genç bu mesafeden uzaksa harita kartı sayfanın üstüne çıkar
+const UZAK_TAMIRCI_KM = 25
+
+// Haritada aranacak tamirci türü ve ekranda görünen adı (eşyanın kategorisine göre)
+const HARITA_ARAMALARI = {
+  telefon: ['telefon tamircisi', 'telefon tamircilerini'],
+  kulaklik: ['kulaklık tamiri', 'kulaklık tamircilerini'],
+  'sarj-kablosu': ['telefon tamircisi', 'telefon tamircilerini'],
+  'sarj-adaptoru': ['elektronik tamircisi', 'elektronik tamircilerini'],
+  bisiklet: ['bisiklet tamircisi', 'bisiklet tamircilerini'],
+  scooter: ['elektrikli scooter tamiri', 'scooter tamircilerini'],
+  diger: ['elektronik tamircisi', 'elektronik tamircilerini'],
+}
+const haritaAramasi = (kategori) => HARITA_ARAMALARI[kategori] ?? HARITA_ARAMALARI.diger
 const TALEP_DEPOLAMA_ANAHTARI = 'onar.yardimTalepleri'
 
 const ZORLUK_ETIKETLERI = {
@@ -176,6 +190,12 @@ function yolTarifiUrl(konum) {
   return `https://www.google.com/maps/dir/?api=1&destination=${konum.lat},${konum.lng}`
 }
 
+// Google Haritalar'da çevredeki tamircileri arar. Konum adrese yazılmaz; harita, açıldığı cihazın konumunu kullanır.
+function haritaAramaUrl(kategori) {
+  const [arama] = haritaAramasi(kategori)
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(arama)}`
+}
+
 function gecerliKaynakUrl(url) {
   if (typeof url !== 'string' || !url.trim()) return null
   try {
@@ -209,6 +229,7 @@ function teshisBilgisiCoz(locationState, searchParams, sonTeshis) {
   const stateZorluk = typeof kaynak?.zorluk === 'string' ? kaynak.zorluk : ''
   const stateMarka = typeof kaynak?.marka === 'string' ? kaynak.marka : ''
   const stateModel = typeof kaynak?.model === 'string' ? kaynak.model : ''
+  const tamirUcreti = Number.isFinite(kaynak?.tahminiTamirMaliyetiTL) ? kaynak.tahminiTamirMaliyetiTL : 0
 
   const queryKategori = searchParams.get('kategori') || ''
   const queryEsya = searchParams.get('esya') || ''
@@ -233,6 +254,7 @@ function teshisBilgisiCoz(locationState, searchParams, sonTeshis) {
     zorluk,
     marka,
     model,
+    tamirUcreti,
   }
 }
 
@@ -517,6 +539,36 @@ export default function Yardim() {
     setBildirim(`Yardım talebin iletildi (${tamirci.ad}).`)
   }
 
+  // Yakında tamirci genç yoksa (81 ilin çoğu): çevredeki tamircileri haritada göster
+  const enYakinTamirciKm = siraliTamirciler.reduce(
+    (en, t) => (t.mesafeKm != null && t.mesafeKm < en ? t.mesafeKm : en),
+    Number.POSITIVE_INFINITY,
+  )
+  const yakindaTamirciYok = konumDurumu === 'gercek' && enYakinTamirciKm > UZAK_TAMIRCI_KM
+  const haritaKategori = teshis?.kategori || 'diger'
+  const haritaKarti = (
+    <aside className="card yardim-harita-karti" aria-label="Haritada tamirci bul">
+      <div>
+        <strong>{yakindaTamirciYok ? 'Yakınında tamirci genç yok' : 'Yakınında tamirci genç ya da buluşma yok mu?'}</strong>
+        <p>
+          Her şehirde tamirci var. Çevrendeki {haritaAramasi(haritaKategori)[1]} haritada gör.
+          {teshis?.tamirUcreti > 0 &&
+            ` Teşhise göre tahmini tamir ücreti ~${teshis.tamirUcreti.toLocaleString('tr-TR')} TL; çok daha yüksek fiyat isteyen olursa başka bir yere de sor.`}
+          {teshis?.zorluk === 'usta' && ' Faturalı ve garantili iş yapan bir yer seç.'}
+        </p>
+      </div>
+      <a
+        href={haritaAramaUrl(haritaKategori)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-secondary yardim-harita-btn"
+      >
+        <IconPin />
+        <span>Haritada tamirci bul</span>
+      </a>
+    </aside>
+  )
+
   const seciliKaynak = seciliBulusma ? gecerliKaynakUrl(seciliBulusma.kaynak) : null
   const seciliYolTarifi = seciliBulusma ? yolTarifiUrl(seciliBulusma.konum) : null
 
@@ -617,6 +669,8 @@ export default function Yardim() {
           </Link>
         </aside>
       )}
+
+      {yakindaTamirciYok && haritaKarti}
 
       {bildirim && (
         <div className="yardim-bildirim" role="status" aria-live="polite">
@@ -1083,6 +1137,8 @@ export default function Yardim() {
           )}
         </div>
       )}
+
+      {!yakindaTamirciYok && haritaKarti}
     </section>
   )
 }
