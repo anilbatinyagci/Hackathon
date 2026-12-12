@@ -7,6 +7,14 @@
     <meta name="description" content="Onar: Bozulan eşyanı atma. Fotoğrafını çek, yapay zeka arızayı bulsun, birlikte onaralım." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Onar · Atma, onar</title>
+    <script>
+      // Kayıtlı temayı ilk boyamadan önce uygula (src/lib/tema.js ile aynı anahtar)
+      try {
+        var t = localStorage.getItem('onar.tema')
+        if (t !== 'acik' && t !== 'koyu') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik'
+        document.documentElement.dataset.tema = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

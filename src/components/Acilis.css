@@ -1,142 +1,75 @@
-/* Açılış animasyonu (src/components/Acilis.jsx) — toplam ~2,5 sn, bir kez */
+/* Açılış yükleme ekranı (src/components/Acilis.jsx) */
 
 .acilis {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 40%, var(--c-ink-soft) 0%, var(--c-ink) 70%);
-  color: #fff;
-  cursor: pointer;
-}
-
-.acilis.kalkiyor {
-  animation: acilis-kalk 0.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
-  pointer-events: none;
-}
-
-@keyframes acilis-kalk {
-  to { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 12% 12%; }
-}
-
-.acilis.kalkiyor .acilis-orta { animation: acilis-orta-cik 0.45s ease-in forwards; }
-
-@keyframes acilis-orta-cik {
-  to { opacity: 0; transform: translateY(-30px) scale(0.96); }
-}
-
-.acilis-isik {
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: var(--r-full);
-  background: radial-gradient(circle, rgb(11 122 85 / 55%) 0%, transparent 65%);
-  animation: acilis-isik 1.8s ease-out both;
-}
-
-@keyframes acilis-isik {
-  from { opacity: 0; transform: scale(0.4); }
-}
-
-.acilis-orta { position: relative; display: grid; justify-items: center; gap: var(--s-3); }
-
-.acilis-logo { width: 88px; height: 88px; overflow: visible; }
-
-.acilis-kare {
-  fill: var(--c-primary);
-  transform-origin: 20px 20px;
-  animation: acilis-kare 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-
-@keyframes acilis-kare {
-  from { transform: scale(0.2) rotate(-30deg); opacity: 0; }
-}
-
-.acilis-yay {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: acilis-ciz 0.7s 0.35s ease-in-out both;
-}
-
-/* Çizim başlamadan yuvarlak uç nokta görünmesin diye ilk anda saydam */
-@keyframes acilis-ciz {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  2% { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 1; }
-}
-
-.acilis-yaprak {
-  fill: var(--c-accent);
-  transform-origin: 27.6px 15.6px;
-  animation: acilis-yaprak 0.5s 0.95s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-
-@keyframes acilis-yaprak {
-  from { transform: scale(0) rotate(-60deg); }
-}
-
-.acilis-nokta {
-  fill: #fff;
-  transform-origin: 20px 20px;
-  animation: acilis-nokta 0.4s 0.8s cubic-bezier(0.3, 1.8, 0.5, 1) both;
-}
-
-@keyframes acilis-nokta {
-  from { transform: scale(0); }
-}
-
-.acilis-ad {
   display: flex;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 2.6rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  /* Sayfa arkadan hafifçe seçilir */
+  background: radial-gradient(circle at 50% 46%, rgb(14 42 32 / 86%) 0%, rgb(8 26 20 / 94%) 55%);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+  transition: opacity 0.7s ease, visibility 0.7s;
 }
 
-.acilis-ad span {
-  display: inline-block;
-  animation: acilis-harf 0.5s calc(0.9s + var(--i) * 0.07s) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.acilis.kayboluyor { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.acilis-logo {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  animation: acilis-nabiz 1.4s ease-in-out infinite;
 }
 
-@keyframes acilis-harf {
-  from { opacity: 0; transform: translateY(70%); filter: blur(6px); }
-}
-
-.acilis-slogan {
-  margin: 0;
-  color: rgb(255 255 255 / 70%);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  animation: acilis-slogan 0.6s 1.3s ease-out both;
-}
-
-@keyframes acilis-slogan {
-  from { opacity: 0; letter-spacing: 0.3em; }
-}
-
-.acilis-cizgi {
-  width: 120px;
-  height: 3px;
-  margin-top: var(--s-2);
+/* Logonun arkasındaki ışıltı */
+.acilis-logo::before {
+  content: '';
+  position: absolute;
+  inset: -60px;
   border-radius: var(--r-full);
+  background: radial-gradient(circle, rgb(11 122 85 / 55%) 0%, rgb(242 165 22 / 12%) 40%, transparent 70%);
+  z-index: -1;
+}
+
+.acilis-logo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 24px 50px rgb(11 122 85 / 45%));
+}
+
+@keyframes acilis-nabiz {
+  50% { transform: scale(1.07); }
+}
+
+.acilis-cubuk {
+  position: relative;
+  width: 240px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--r-full);
+  background: rgb(255 255 255 / 10%);
+}
+
+.acilis-cubuk::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  border-radius: inherit;
   background: var(--g-vurgu);
-  transform-origin: left;
-  animation: acilis-cizgi 1.5s 0.3s cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation: acilis-yukle 1.2s ease-in-out infinite;
 }
 
-@keyframes acilis-cizgi {
-  from { transform: scaleX(0); }
+@keyframes acilis-yukle {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(260%); }
 }
 
-/* Açılış sürerken arkadaki sayfa beklesin; perde kalkınca yükselerek gelsin */
-.acilis-var .sayfa-gecis,
-.acilis-var .sayfa-gecis > * > * { animation-play-state: paused; }
+/* Sayfa arkadan seçilsin; sadece başlık kelimeleri ve örnek telefon ekran kaybolunca gelsin */
+.acilis-var .kelimeli > span,
+.acilis-var .ornek { animation-play-state: paused; }

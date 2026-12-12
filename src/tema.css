@@ -1,0 +1,97 @@
+/* ==========================================================
+   Açık / koyu tema (src/lib/tema.js)
+   Koyu temada sadece renk değişkenleri değişir; birkaç yerde
+   sabit açık renk kullanıldığı için onlar da burada karşılanır.
+   ========================================================== */
+
+/* Tema düğmesi (üst çubuk) */
+.tema-dugme {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.tema-dugme:hover { transform: translateY(-2px) rotate(-12deg); border-color: var(--c-primary); color: var(--c-primary); }
+.tema-dugme:active { transform: scale(0.94); }
+.tema-dugme svg { width: 20px; height: 20px; }
+
+/* Simge değişince dönerek gelir */
+.tema-ikon { display: grid; animation: tema-don 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+@keyframes tema-don {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+}
+
+/* Düğmeye basınca renkler yumuşakça geçer */
+.tema-gecisi,
+.tema-gecisi *,
+.tema-gecisi *::before,
+.tema-gecisi *::after {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, fill 0.4s ease !important;
+}
+
+/* ---------- Koyu tema ---------- */
+:root[data-tema='koyu'] {
+  color-scheme: dark;
+
+  --c-primary: #22a574;
+  --c-primary-dark: #74dbb1;     /* koyu temada yazı vurgusu olarak açık nane */
+  --c-primary-soft: #153529;
+  --c-accent: #f5b335;
+  --c-accent-soft: #3a2c10;
+  --c-danger: #ff6b61;
+  --c-danger-soft: #3b1815;
+  --c-text: #e6eee9;
+  --c-text-muted: #9db0a6;
+  --c-bg: #0c1612;
+  --c-surface: #14211b;
+  --c-border: #26392f;
+  --c-ink: #07100c;
+  --c-ink-soft: #10271d;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 6px 20px -6px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 30%), 0 24px 48px -16px rgb(0 0 0 / 60%);
+
+  --g-ana: linear-gradient(135deg, #22a574 0%, #0f6b4b 100%);
+  --g-baslik: linear-gradient(100deg, var(--c-text) 20%, #5fd3a3 70%, var(--c-accent) 115%);
+  --parilti: 0 8px 24px -10px rgb(34 165 116 / 55%);
+}
+
+/* Üst çubuk ve alt menü yarı saydam zeminleri */
+[data-tema='koyu'] .topbar { background: rgb(12 22 18 / 82%); border-bottom-color: rgb(255 255 255 / 6%); box-shadow: none; }
+[data-tema='koyu'] .topbar.kaydirildi { box-shadow: 0 14px 40px -18px rgb(0 0 0 / 70%); }
+[data-tema='koyu'] .bottomnav { background: rgb(20 33 27 / 94%); }
+
+/* Koyu zeminde düğme üzerine gelme rengi (açık nane yerine koyu yeşil) */
+[data-tema='koyu'] .btn-primary:hover { background: var(--g-ana); }
+
+/* Kartlardaki ışık ve özellik görselinin parlaması koyu zeminde daha yumuşak */
+[data-tema='koyu'] .isik-acik::after {
+  background: radial-gradient(260px circle at var(--isik-x) var(--isik-y), rgb(255 255 255 / 8%), transparent 60%);
+}
+
+[data-tema='koyu'] .ana-ozellik-gorsel {
+  background: radial-gradient(circle at 50% 120%, rgb(255 255 255 / 10%), transparent 60%), var(--c-primary-soft);
+}
+
+/* Beyaz çağrı düğmesinde yazı koyu kalsın */
+[data-tema='koyu'] .ana-cagri-btn { color: var(--c-ink-soft); }
+
+/* Örnek telefondaki fotoğraf alanı ve çağrı bandı: açık nane yerine koyu yeşil */
+[data-tema='koyu'] .ornek-foto { background: linear-gradient(135deg, var(--c-ink-soft), #0f6b4b); }
+[data-tema='koyu'] .ana-cagri {
+  background: linear-gradient(120deg, #0f6b4b, var(--c-primary), #12946a, #0f6b4b);
+  background-size: 300% 300%;
+}
+
+/* Logo: koyu zeminde gölge yerine hafif ışıltı */
+[data-tema='koyu'] .brand-logo { filter: drop-shadow(0 4px 14px rgb(34 165 116 / 45%)); }

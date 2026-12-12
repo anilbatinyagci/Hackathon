@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
-import { IconHome, IconCamera, IconPeople, IconLeaf, IconShield, OnarLogo } from './Icons.jsx'
+import { IconHome, IconCamera, IconPeople, IconLeaf, IconShield, IconSun, IconMoon, OnarLogo } from './Icons.jsx'
 import AramaKutusu from './AramaKutusu.jsx'
 import Acilis from './Acilis.jsx'
 import { useHareketler } from '../lib/hareketler.js'
+import { useTema } from '../lib/tema.js'
 
 const NAV = [
   { to: '/', label: 'Ana sayfa', icon: IconHome, end: true },
@@ -16,6 +17,7 @@ export default function Layout() {
   const { pathname, hash, key } = useLocation()
   const anaSayfa = pathname === '/'
   useHareketler(pathname)
+  const { tema, degistir } = useTema()
 
   // Sayfa değişince en üstten başla (bağlantı bir bölümü gösteriyorsa oraya git)
   useEffect(() => {
@@ -55,6 +57,15 @@ export default function Layout() {
               Teşhis et
             </Link>
           )}
+          <button
+            type="button"
+            className="tema-dugme"
+            onClick={degistir}
+            aria-label={tema === 'koyu' ? 'Açık temaya geç' : 'Koyu temaya geç'}
+            title={tema === 'koyu' ? 'Açık tema' : 'Koyu tema'}
+          >
+            <span key={tema} className="tema-ikon">{tema === 'koyu' ? <IconSun /> : <IconMoon />}</span>
+          </button>
         </div>
         <span className="kaydirma-cizgi" aria-hidden="true" />
       </header>
