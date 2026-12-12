@@ -1,0 +1,118 @@
+/* Kronik arızalar kartı (src/components/KronikArizalar.jsx) */
+
+.kronik { display: grid; gap: var(--s-3); padding: var(--s-4); margin-top: var(--s-4); }
+.kronik h2 { margin: 0; font-size: 1.05rem; }
+
+.kronik-ust {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.kronik-ust svg { flex: none; width: 16px; height: 16px; color: var(--c-primary); }
+
+.kronik-liste { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+
+.kronik-liste > li {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+  animation: kronik-gel 0.4s ease-out both;
+}
+
+.kronik-liste > li:nth-child(2) { animation-delay: 0.08s; }
+.kronik-liste > li:nth-child(3) { animation-delay: 0.16s; }
+.kronik-liste > li:nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes kronik-gel {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.kronik-liste > li.uyusan {
+  border-color: var(--c-primary);
+  background: linear-gradient(120deg, var(--c-primary-soft), var(--c-surface));
+  box-shadow: 0 10px 24px -16px rgb(11 122 85 / 50%);
+}
+
+.kronik-madde-ust { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2); }
+.kronik-madde-ust strong { font-size: 0.95rem; }
+
+.kronik-sayi {
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: var(--c-accent-soft);
+  color: var(--c-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kronik-liste p { margin: 0; color: var(--c-text-muted); font-size: 0.88rem; }
+
+.kronik-liste .kronik-uyusan {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-primary-dark);
+  font-weight: 700;
+}
+
+.kronik-uyusan svg { flex: none; width: 16px; height: 16px; }
+
+.kronik details { font-size: 0.82rem; }
+.kronik summary { cursor: pointer; color: var(--c-primary); font-weight: 650; }
+.kronik details ul { margin: var(--s-1) 0 0; padding-left: var(--s-4); }
+.kronik details a { color: var(--c-text-muted); overflow-wrap: anywhere; }
+
+.kronik-not { margin: 0; color: var(--c-text-muted); font-size: 0.75rem; }
+
+/* Taranırken: radar ve iskelet satırlar */
+.kronik-radar {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-full);
+  background: var(--c-primary);
+}
+
+.kronik-radar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--c-primary);
+  animation: kronik-radar 1.4s ease-out infinite;
+}
+
+@keyframes kronik-radar {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+.kronik-iskelet {
+  display: block;
+  height: 44px;
+  border-radius: var(--r-md);
+  background: linear-gradient(90deg, var(--c-bg) 25%, var(--c-border) 50%, var(--c-bg) 75%);
+  background-size: 200% 100%;
+  animation: kronik-iskelet 1.3s linear infinite;
+}
+
+.kronik-iskelet.kisa { width: 70%; }
+
+@keyframes kronik-iskelet {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kronik-liste > li,
+  .kronik-radar::after,
+  .kronik-iskelet { animation: none; }
+}

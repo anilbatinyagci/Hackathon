@@ -170,7 +170,12 @@ export default async (istek) => {
     return hataYaniti(400, 'girdi', 'İstek okunamadı.')
   }
 
-  const { gorsel, aciklama, gecmis: hamGecmis = [] } = girdi ?? {}
+  const { gorsel, aciklama, gecmis: hamGecmis = [], kronik: hamKronik } = girdi ?? {}
+  // Bu modelin internetten taranmış kronik arızaları (/api/kronik): teşhisi yönlendirmek için
+  const kronik = (Array.isArray(hamKronik) ? hamKronik : [])
+    .slice(0, 4)
+    .map((k) => ({ baslik: metin(k?.baslik).slice(0, 80), belirti: metin(k?.belirti).slice(0, 200) }))
+    .filter((k) => k.baslik)
   if (!gorsel || typeof gorsel.base64 !== 'string' || !gorsel.base64) {
     return hataYaniti(400, 'girdi', 'Fotoğraf gönderilmedi.')
   }
@@ -198,6 +203,16 @@ export default async (istek) => {
   const parcalar = [{ inlineData: { mimeType: gorsel.mimeType, data: gorsel.base64 } }]
   const not = metin(aciklama).slice(0, 300)
   parcalar.push({ text: not ? `Gencin açıklaması: "${not}"` : 'Genç açıklama yazmadı, sadece fotoğrafa bak.' })
+
+  if (kronik.length > 0) {
+    parcalar.push({
+      text:
+        'Bu marka/model için tamir topluluğunda tekrar tekrar bildirilen KRONİK arızalar:\n' +
+        kronik.map((k, i) => `${i + 1}. ${k.baslik}: ${k.belirti}`).join('\n') +
+        '\nFotoğraf, açıklama ya da cevaplar bunlardan biriyle uyuşuyorsa teşhisi o yönde ilerlet ve bir sonraki sorunu onu doğrulamak için seç. ' +
+        'Uyuşmuyorsa ya da fotoğraf başka bir arıza gösteriyorsa kronik arızaya zorlama; zorluk ve güvenlik kuralları aynen geçerli.',
+    })
+  }
 
   gecmis.forEach((g, i) => {
     parcalar.push({ text: `Senin ${i + 1}. sorun: "${g.soru}"\nGencin cevabı: "${g.cevap}"` })
