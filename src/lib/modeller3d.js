@@ -41,41 +41,49 @@ function boru(a, b, r, malzeme) {
   return m
 }
 
-/** Fotoğrafı, düzlemi kaplayacak şekilde (object-fit: cover) doku olarak hazırlar. */
-function fotoDokusu(url, genislik, yukseklik) {
-  const doku = new THREE.TextureLoader().load(url, (d) => {
-    const resim = d.image.width / d.image.height
-    const yuzey = genislik / yukseklik
-    if (resim > yuzey) {
-      d.repeat.set(yuzey / resim, 1)
-      d.offset.set((1 - d.repeat.x) / 2, 0)
-    } else {
-      d.repeat.set(1, resim / yuzey)
-      d.offset.set(0, (1 - d.repeat.y) / 2)
-    }
-    d.needsUpdate = true
-  })
-  doku.colorSpace = THREE.SRGBColorSpace
-  return doku
+/** Arka kamera merceği: cam ve metal halka */
+function mercek(g, M, x, y, r = 0.052, z = -0.085) {
+  g.add(yatay(parca(new THREE.CylinderGeometry(r, r, 0.03, 24), M.cam, x, y, z)))
+  g.add(parca(new THREE.TorusGeometry(r + 0.003, 0.008, 8, 24), M.metal, x, y, z - 0.015))
 }
 
-function telefon(M, foto, bicim) {
-  if (bicim === 'katlanir') return katlanirTelefon(M, foto)
+const markaAnahtari3d = (marka) => {
+  const m = (marka ?? '').toLocaleLowerCase('tr-TR')
+  if (/apple|iphone/.test(m)) return 'apple'
+  if (/samsung|galaxy/.test(m)) return 'samsung'
+  return 'diger'
+}
+
+/**
+ * Akıllı telefon. Ekran koyu camdır (fotoğraf yapıştırılmaz: fotoğraf telefonun arkası da olabilir).
+ * Arka kamera düzeni markaya göre değişir; logo çizilmez.
+ */
+function telefon(M, urun, bicim) {
+  if (bicim === 'katlanir') return katlanirTelefon(M)
   const g = new THREE.Group()
+  const marka = markaAnahtari3d(urun?.marka)
   g.add(parca(new RoundedBoxGeometry(0.8, 1.64, 0.09, 4, 0.11), M.koyu))
-  const ekranMalzeme = foto
-    ? new THREE.MeshBasicMaterial({ map: fotoDokusu(foto, 0.72, 1.54) })
-    : M.cam
-  g.add(parca(new THREE.PlaneGeometry(0.72, 1.54), ekranMalzeme, 0, 0, 0.0465))
-  // Arka kamera modülü
-  g.add(parca(new RoundedBoxGeometry(0.32, 0.32, 0.04, 3, 0.06), M.koyu, -0.18, 0.56, -0.06))
-  for (const [x, y] of [[-0.25, 0.63], [-0.11, 0.63], [-0.25, 0.49]]) {
-    const lens = parca(new THREE.CylinderGeometry(0.052, 0.052, 0.03, 24), M.cam, x, y, -0.085)
-    lens.rotation.x = Math.PI / 2
-    g.add(lens)
-    const halka = parca(new THREE.TorusGeometry(0.055, 0.008, 8, 24), M.metal, x, y, -0.1)
-    g.add(halka)
+  g.add(parca(new THREE.PlaneGeometry(0.72, 1.54), M.cam, 0, 0, 0.0465))
+  const siyah = new THREE.MeshBasicMaterial({ color: 0x000000 })
+  if (marka === 'apple') {
+    g.add(parca(new RoundedBoxGeometry(0.2, 0.055, 0.004, 2, 0.027), siyah, 0, 0.69, 0.048)) // ön kamera adası
+    g.add(parca(new RoundedBoxGeometry(0.36, 0.36, 0.04, 3, 0.08), M.koyu, 0.17, 0.55, -0.06))
+    const pro = /pro/i.test(urun?.model ?? '')
+    const lensler = pro ? [[0.26, 0.64], [0.26, 0.46], [0.1, 0.55]] : [[0.25, 0.63], [0.11, 0.48]]
+    for (const [x, y] of lensler) mercek(g, M, x, y, 0.058)
+    g.add(parca(new THREE.SphereGeometry(0.022, 12, 12), M.govde, 0.1, pro ? 0.66 : 0.63, -0.082)) // flaş
+  } else if (marka === 'samsung') {
+    g.add(yatay(parca(new THREE.CylinderGeometry(0.018, 0.018, 0.004, 16), siyah, 0, 0.71, 0.048))) // ön kamera deliği
+    for (const y of [0.64, 0.5, 0.36]) mercek(g, M, 0.26, y, 0.055, -0.06)
+    g.add(parca(new THREE.SphereGeometry(0.02, 12, 12), M.govde, 0.15, 0.64, -0.05))
+  } else {
+    g.add(yatay(parca(new THREE.CylinderGeometry(0.018, 0.018, 0.004, 16), siyah, 0, 0.71, 0.048)))
+    g.add(parca(new RoundedBoxGeometry(0.22, 0.44, 0.035, 3, 0.07), M.koyu, 0.22, 0.5, -0.058))
+    for (const y of [0.63, 0.49]) mercek(g, M, 0.22, y, 0.06, -0.08)
+    mercek(g, M, 0.22, 0.37, 0.035, -0.08)
+    g.add(parca(new THREE.SphereGeometry(0.02, 12, 12), M.govde, 0.1, 0.63, -0.055))
   }
+  // Arka kamera, arkadan bakınca sol üstte (önden bakınca sağ üst, x > 0)
   // Yan tuşlar ve şarj girişi
   g.add(parca(new RoundedBoxGeometry(0.02, 0.2, 0.03, 2, 0.01), M.metal, 0.405, 0.35, 0))
   g.add(parca(new RoundedBoxGeometry(0.02, 0.12, 0.03, 2, 0.01), M.metal, -0.405, 0.4, 0))
@@ -83,8 +91,8 @@ function telefon(M, foto, bicim) {
   return g
 }
 
-/** Kapaklı / katlanır telefon: yarı açık durur, fotoğraf üst ekranda. */
-function katlanirTelefon(M, foto) {
+/** Kapaklı / katlanır telefon: yarı açık durur. */
+function katlanirTelefon(M) {
   const g = new THREE.Group()
   const alt = new THREE.Group()
   alt.add(parca(new RoundedBoxGeometry(0.8, 0.84, 0.08, 4, 0.1), M.koyu, 0, -0.42, 0))
@@ -93,9 +101,8 @@ function katlanirTelefon(M, foto) {
   g.add(alt)
   const ust = new THREE.Group()
   ust.add(parca(new RoundedBoxGeometry(0.8, 0.84, 0.08, 4, 0.1), M.koyu, 0, 0.42, 0))
-  const ekran = foto ? new THREE.MeshBasicMaterial({ map: fotoDokusu(foto, 0.72, 0.76) }) : M.cam
-  ust.add(parca(new THREE.PlaneGeometry(0.72, 0.76), ekran, 0, 0.42, 0.041))
-  for (const x of [-0.2, -0.05]) {
+  ust.add(parca(new THREE.PlaneGeometry(0.72, 0.76), M.cam, 0, 0.42, 0.041))
+  for (const x of [0.2, 0.05]) {
     const lens = parca(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 24), M.cam, x, 0.66, -0.05)
     lens.rotation.x = Math.PI / 2
     ust.add(lens)
@@ -108,21 +115,20 @@ function katlanirTelefon(M, foto) {
   return g
 }
 
-function kulaklik(M, foto, bicim) {
+function kulaklik(M, urun, bicim) {
   if (bicim === 'kulak-ustu') return kulakUstu(M)
   if (bicim === 'kablolu') return kabloluKulaklik(M)
+  // Kulak içi: kapalı şarj kutusu ve yanında ayakta duran iki kulaklık
   const g = new THREE.Group()
-  const kutu = parca(new RoundedBoxGeometry(0.9, 0.7, 0.42, 5, 0.2), M.beyaz, 0, -0.25, 0)
-  g.add(kutu)
-  g.add(parca(new THREE.BoxGeometry(0.86, 0.012, 0.425), M.koyu, 0, -0.05, 0)) // kapak çizgisi
-  g.add(parca(new THREE.SphereGeometry(0.025, 16, 16), M.ana, 0, -0.2, 0.21)) // ışık
-  for (const yon of [-1, 1]) {
+  g.add(parca(new RoundedBoxGeometry(0.9, 0.7, 0.42, 5, 0.2), M.govde, -0.35, -0.25, 0))
+  g.add(parca(new THREE.SphereGeometry(0.025, 16, 16), M.ana, -0.35, -0.2, 0.21)) // ışık
+  for (const [x, yon] of [[0.42, -1], [0.8, 1]]) {
     const tane = new THREE.Group()
-    tane.add(parca(new THREE.SphereGeometry(0.17, 32, 32), M.beyaz))
-    tane.add(parca(new THREE.SphereGeometry(0.09, 24, 24), M.koyu, 0, 0, 0.12)) // ızgara
-    tane.add(parca(new THREE.CapsuleGeometry(0.05, 0.36, 8, 16), M.beyaz, 0, -0.3, -0.02))
-    tane.position.set(yon * 0.28, 0.45, 0)
-    tane.rotation.z = yon * 0.35
+    tane.add(parca(new THREE.SphereGeometry(0.15, 32, 32), M.govde))
+    tane.add(parca(new THREE.SphereGeometry(0.075, 24, 24), M.koyu, yon * 0.1, 0.02, 0.06)) // kulağa giren uç
+    tane.add(parca(new THREE.CapsuleGeometry(0.045, 0.34, 8, 16), M.govde, 0, -0.28, 0))
+    tane.position.set(x, -0.08, 0)
+    tane.rotation.z = yon * 0.12
     g.add(tane)
   }
   return g
@@ -168,19 +174,19 @@ function kabloluKulaklik(M) {
   const ayrim = v(0, -0.12, 0.04)
   for (const yon of [-1, 1]) {
     const tane = new THREE.Group()
-    tane.add(parca(new THREE.SphereGeometry(0.19, 32, 32), M.beyaz))
+    tane.add(parca(new THREE.SphereGeometry(0.19, 32, 32), M.govde))
     tane.add(parca(new THREE.SphereGeometry(0.1, 24, 24), M.lastik, 0, 0.02, 0.13))
-    tane.add(parca(new THREE.CapsuleGeometry(0.06, 0.16, 8, 16), M.beyaz, 0, -0.22, -0.02))
+    tane.add(parca(new THREE.CapsuleGeometry(0.06, 0.16, 8, 16), M.govde, 0, -0.22, -0.02))
     tane.position.set(yon * 0.3, 0.5, 0)
     tane.rotation.z = yon * 0.3
     g.add(tane)
     const kol = new THREE.CatmullRomCurve3([v(yon * 0.36, 0.22), v(yon * 0.26, 0.04, 0.08), v(yon * 0.07, -0.06, 0.06), ayrim])
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(kol, 60, 0.03, 10, false), M.beyaz))
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(kol, 60, 0.03, 10, false), M.govde))
   }
   g.add(parca(new RoundedBoxGeometry(0.1, 0.16, 0.1, 2, 0.03), M.ana, ayrim.x, ayrim.y - 0.04, ayrim.z))
   const ana = new THREE.CatmullRomCurve3([ayrim, v(0.14, -0.35, 0.08), v(-0.08, -0.52, -0.04), v(0, -0.66, 0)])
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(ana, 80, 0.032, 10, false), M.beyaz))
-  g.add(boru(v(0, -0.66), v(0, -0.86), 0.06, M.beyaz))
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(ana, 80, 0.032, 10, false), M.govde))
+  g.add(boru(v(0, -0.66), v(0, -0.86), 0.06, M.govde))
   g.add(boru(v(0, -0.86), v(0, -1.06), 0.028, M.metal))
   for (const y of [-0.93, -0.99]) {
     const halka = parca(new THREE.TorusGeometry(0.029, 0.006, 6, 16), M.koyu, 0, y, 0)
@@ -202,7 +208,7 @@ function kabloUcu(M, bicim) {
   return parca(new RoundedBoxGeometry(0.11, 0.13, 0.045, 2, 0.022), M.metal, 0, 0.35, 0)
 }
 
-function sarjKablosu(M, foto, bicim) {
+function sarjKablosu(M, urun, bicim) {
   const g = new THREE.Group()
   const egri = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-0.7, -0.55, 0),
@@ -213,13 +219,13 @@ function sarjKablosu(M, foto, bicim) {
     new THREE.Vector3(0.48, -0.4, -0.16),
     new THREE.Vector3(0.7, 0.12, 0),
   ])
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(egri, 200, 0.06, 16, false), M.beyaz))
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(egri, 200, 0.06, 16, false), M.govde))
   g.add(parca(new THREE.TorusGeometry(0.07, 0.03, 10, 24), M.ana, egri.getPointAt(0.5).x, egri.getPointAt(0.5).y, egri.getPointAt(0.5).z)) // kablo bağı
   for (const t of [0, 1]) {
     const nokta = egri.getPointAt(t)
     const yon = egri.getTangentAt(t).multiplyScalar(t === 0 ? -1 : 1)
     const fis = new THREE.Group()
-    fis.add(parca(new RoundedBoxGeometry(0.16, 0.32, 0.1, 3, 0.04), M.beyaz, 0, 0.14, 0))
+    fis.add(parca(new RoundedBoxGeometry(0.16, 0.32, 0.1, 3, 0.04), M.govde, 0, 0.14, 0))
     // Bir uç USB-A (bilgisayar/adaptör tarafı), diğeri biçime göre
     fis.add(t === 0 ? parca(new RoundedBoxGeometry(0.15, 0.14, 0.06, 2, 0.006), M.metal, 0, 0.36, 0) : kabloUcu(M, bicim))
     fis.position.copy(nokta)
@@ -231,7 +237,7 @@ function sarjKablosu(M, foto, bicim) {
 
 function sarjAdaptoru(M) {
   const g = new THREE.Group()
-  g.add(parca(new RoundedBoxGeometry(0.75, 0.75, 0.62, 5, 0.12), M.beyaz))
+  g.add(parca(new RoundedBoxGeometry(0.75, 0.75, 0.62, 5, 0.12), M.govde))
   g.add(parca(new RoundedBoxGeometry(0.2, 0.08, 0.02, 2, 0.03), M.koyu, 0, 0, 0.312)) // USB-C girişi
   g.add(parca(new THREE.CircleGeometry(0.035, 20), M.ana, 0, -0.22, 0.311))
   for (const x of [-0.13, 0.13]) {
@@ -242,7 +248,7 @@ function sarjAdaptoru(M) {
   return g
 }
 
-function bisiklet(M, foto, bicim) {
+function bisiklet(M, urun, bicim) {
   const dag = bicim === 'dag'
   const g = new THREE.Group()
   const v = (x, y, z = 0) => new THREE.Vector3(x, y, z)
@@ -307,15 +313,9 @@ function scooter(M) {
   return g
 }
 
-function diger(M, foto) {
+function diger(M) {
   const g = new THREE.Group()
-  if (foto) {
-    g.add(parca(new RoundedBoxGeometry(1.15, 1.15, 0.1, 4, 0.08), M.beyaz))
-    g.add(parca(new THREE.PlaneGeometry(1.03, 1.03), new THREE.MeshBasicMaterial({ map: fotoDokusu(foto, 1, 1) }), 0, 0, 0.051))
-    g.add(parca(new RoundedBoxGeometry(1.15, 1.15, 0.02, 4, 0.01), M.ana, 0, 0, -0.06))
-    return g
-  }
-  // Fotoğraf yoksa: Onar'ın simgesi olan somun
+  // Onar'ın simgesi olan somun
   const somun = parca(new THREE.CylinderGeometry(0.6, 0.6, 0.32, 6), M.vurgu)
   somun.rotation.x = Math.PI / 2
   g.add(somun)
@@ -334,7 +334,7 @@ const v3 = (x, y, z = 0) => new THREE.Vector3(x, y, z)
 const yatay = (m) => { m.rotation.x = Math.PI / 2; return m }
 const yanYatay = (m) => { m.rotation.z = Math.PI / 2; return m }
 
-function dizustu(M, foto) {
+function dizustu(M) {
   const g = new THREE.Group()
   g.add(parca(new RoundedBoxGeometry(1.5, 0.06, 1.0, 3, 0.025), M.metal))
   g.add(parca(new THREE.BoxGeometry(1.3, 0.012, 0.46), M.koyu, 0, 0.033, -0.12))
@@ -346,8 +346,7 @@ function dizustu(M, foto) {
   g.add(parca(new RoundedBoxGeometry(0.46, 0.008, 0.26, 2, 0.004), M.cam, 0, 0.032, 0.3))
   const kapak = new THREE.Group()
   kapak.add(parca(new RoundedBoxGeometry(1.5, 0.98, 0.04, 3, 0.02), M.metal, 0, 0.49, 0))
-  const ekran = foto ? new THREE.MeshBasicMaterial({ map: fotoDokusu(foto, 1.38, 0.86) }) : M.cam
-  kapak.add(parca(new THREE.PlaneGeometry(1.38, 0.86), ekran, 0, 0.5, 0.021))
+  kapak.add(parca(new THREE.PlaneGeometry(1.38, 0.86), M.cam, 0, 0.5, 0.021))
   kapak.position.set(0, 0.03, -0.5)
   kapak.rotation.x = -0.22
   g.add(kapak)
@@ -729,9 +728,9 @@ const CIZIMLER = {
 }
 
 /** Kategoriye ve biçime uygun 3D modeli kurar. Bilinmeyen kategori için "diger", bilinmeyen biçim için kategorinin ilk modeli kullanılır. */
-export function modelKur(kategori, foto, bicim) {
+export function modelKur(kategori, urun, bicim) {
   const ev = EV_MODELLERI[kategori]?.[bicim]
-  if (ev) return ev(malzemeler(), foto)
+  if (ev) return ev(malzemeler(), urun)
   const ciz = CIZIMLER[kategori] ?? diger
-  return ciz(malzemeler(), foto, bicim)
+  return ciz(malzemeler(), urun, bicim)
 }

@@ -9,10 +9,12 @@ const Model3D = lazy(() => import('./Model3D.jsx'))
 /**
  * @param {string} kategori  docs/SOZLESMELER.md 1. bölümdeki kimlik
  * @param {string} [bicim]   Eşyanın biçimi (SOZLESMELER.md 6. bölüm), örn. kulak-ustu, buzdolabi
- * @param {string} [foto]    Fotoğrafın dataUrl'i (telefon ve dizüstü ekranına yansır; modeli olmayan eşyada gösterilir)
+ * @param {string} [foto]    Fotoğrafın dataUrl'i (sadece modeli olmayan eşyada gösterilir; modelin üstüne yapıştırılmaz)
+ * @param {string} [marka]   Telefonun arka kamera düzeni için
+ * @param {string} [model]
  * @param {string} ad        Ekranda gösterilecek eşya adı (esyaAdi)
  */
-export default function Urun3D({ kategori, bicim, foto, ad }) {
+export default function Urun3D({ kategori, bicim, foto, ad, marka, model }) {
   if (!modelVar(kategori, bicim)) {
     return (
       <figure className="card urun-3d">
@@ -36,7 +38,7 @@ export default function Urun3D({ kategori, bicim, foto, ad }) {
     <figure className="card urun-3d">
       <div className="urun-3d-alan" role="img" aria-label={`${ad} için döndürülebilir 3D model`}>
         <Suspense fallback={<span className="urun-3d-bekle donen donen-koyu" aria-hidden="true" />}>
-          <Model3D kategori={kategori} bicim={bicim} foto={foto} />
+          <Model3D kategori={kategori} bicim={bicim} marka={marka} model={model} />
         </Suspense>
       </div>
       <figcaption>

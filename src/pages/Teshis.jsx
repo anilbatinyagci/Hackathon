@@ -216,7 +216,7 @@ export default function Teshis() {
     <section className={`page teshis teshis-ikili ${ekSinif}`.trim()}>
       <div className="teshis-ikili-baslik">{baslik}</div>
       <aside className="teshis-ikili-model">
-        <Urun3D kategori={teshis.kategori} bicim={teshis.bicim} foto={fotograf?.dataUrl} ad={esyaAdi(teshis)} />
+        <Urun3D kategori={teshis.kategori} bicim={teshis.bicim} marka={teshis.marka} model={teshis.model} foto={fotograf?.dataUrl} ad={esyaAdi(teshis)} />
       </aside>
       <div className="teshis-ikili-icerik">
         {icerik}
