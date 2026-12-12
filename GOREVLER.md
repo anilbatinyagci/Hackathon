@@ -1,4 +1,4 @@
-# Görev Dağılımı: Onar (Gençler İçin Yapay Zeka Destekli Tamir)
+﻿# Görev Dağılımı: Onar (Gençler İçin Yapay Zeka Destekli Tamir)
 
 > Proje planı: PLAN.md · Son güncelleme: 12 Aralık 2026
 > Bu dağılım bir öneridir. Kimin hangi işi alacağını son olarak **Yiğit** belirler.
@@ -8,7 +8,7 @@
 - Her görevin **tek bir sahibi** var. Bir sorun çıkınca önce o kişiye gidilir.
 - Her görev kendi dalında yapılır: `isim/gorev`. Örnek: `arda/etki-verileri`.
 - İş bitince PR açılır. PR açıklamasına görev numarası yazılır (örnek: "G-07").
-- **Yiğit** her PR'ı kontrol eder, Vercel önizleme adresinde dener, main'e birleştirir.
+- **Yiğit** her PR'ı kontrol eder, kendi bilgisayarında çalıştırıp dener (Netlify proje sonunda kurulacak), main'e birleştirir.
 - Bir görev başka bir görevi bekliyorsa "Bekler" sütununda yazılı. Beklenen iş bitmeden başlanmaz, ama hazırlık yapılabilir.
 - Görev bitince bu dosyada kutusu işaretlenir: `[x]`.
 - Saatler, kod yazmaya başlanan andan itibaren sayılır (Saat 0).
@@ -17,8 +17,8 @@
 
 | Kişi | Ana sorumluluk |
 |---|---|
-| **Yiğit** | Proje yönetimi, PR kontrolleri, uygulamanın yapay zeka çekirdeği (Claude ile): fotoğrafla teşhis, teşhis soruları, tamir rehberi |
-| **Anıl** | Depo ve Vercel kurulumu, uygulamanın ekranları: yardım eşleştirme, tamir buluşmaları, etki paneli |
+| **Yiğit** | Proje yönetimi, PR kontrolleri, Netlify kurulumu, uygulamanın yapay zeka çekirdeği (Claude ile): fotoğrafla teşhis, teşhis soruları, tamir rehberi |
+| **Anıl** | Depo ayarları, uygulamanın ekranları: yardım eşleştirme, tamir buluşmaları, etki paneli |
 | **Arda** | Araştırma ve veri: anket, elektronik atık ve karbon kaynakları, örnek tamirci profilleri, tamir buluşmaları |
 | **Muhammed** | Tasarım, test ve sunum: demo eşyaları, test listesi, slaytlar, yedek demo videosu |
 
@@ -29,9 +29,9 @@
 | No | Görev | Sahip | Bekler | Bitti sayılması için |
 |---|---|---|---|---|
 | G-01 | [ ] Depo ayarları: main'in korunması kontrol edilir (gizli depoda olmuyorsa ekip kuralı ya da depoyu açık yapma kararı). Herkesin erişimi doğrulanır. | Anıl | – | Dört kişi de depoya dal açıp PR açabiliyor |
-| G-02 | [ ] Vercel hesabı açılır, depo bağlanır. Ücretsiz planda başkalarının PR'ları yayımlanabiliyor mu kontrol edilir. | Anıl | G-01 | Bir test PR'ı için önizleme adresi oluşuyor |
-| G-03 | [ ] Claude API anahtarı alınır. Anahtar sadece Vercel ayarlarına ve herkesin kendi bilgisayarındaki gizli ayar dosyasına girilir. Hiçbir dosyaya, sohbete ya da PR'a yazılmaz. | Yiğit | – | Anahtar Vercel'de tanımlı |
-| G-04 | [ ] Uygulama iskeleti: boş ama çalışan web uygulaması, ana sayfa, ekranlar arası geçiş, ortak tasarım kuralları | Yiğit | G-02 | Vercel'de açılan boş uygulama telefonda ve bilgisayarda düzgün görünüyor |
+| G-02 | [ ] Depo, Yiğit'in Netlify hesabına bağlanır. Depo Anıl'ın olduğu için Netlify'ın depoya erişim isteğini **Anıl onaylar**. Ücretsiz planda başkalarının PR'ları yayımlanabiliyor ve PR önizleme adresi oluşuyor mu kontrol edilir. **Proje bittiğinde yapılacak** (Saat 28–30 civarı, son kontrolden önce). O zamana kadar herkes kendi bilgisayarında dener. | Yiğit (onay: Anıl) | G-01 | main canlı adreste açılıyor |
+| G-03 | [ ] Yapay zeka anahtarı: Google Gemini ücretsiz planından anahtar alınır (**alındı**). Organizatörlere yapay zeka kredisi soruldu: **kredi yok**, ücretsiz planla devam. Anahtar sadece Netlify ayarlarına ve gizli ayar dosyasına girilir. Hiçbir dosyaya, sohbete ya da PR'a yazılmaz. | Yiğit | G-02 (Netlify'a girmek için) | Anahtar Netlify'da tanımlı |
+| G-04 | [ ] Uygulama iskeleti: boş ama çalışan web uygulaması, ana sayfa, ekranlar arası geçiş, ortak tasarım kuralları | Yiğit | – | Boş uygulama bilgisayarda çalışıyor, telefon ve bilgisayar ekran boyutlarında düzgün görünüyor. |
 | G-05 | [ ] Ekip kuralları dosyası: kod yazarken uyulacak sade kurallar (gereksiz kütüphane yok, sadece isteneni yaz vb.) | Yiğit | – | Dosya depoda |
 
 ### Yapay zeka çekirdeği (Saat 2–10)

@@ -1,4 +1,4 @@
-# Hackathon Proje Planı
+﻿# Hackathon Proje Planı
 
 > Tema: Yapay Zeka ile Sürdürülebilir Gelecek Tasarlamak
 > Süre: 36 saat · Teslim: GitHub deposu ve canlı sunum
@@ -16,8 +16,8 @@
 
 | Kişi | Rol |
 |---|---|
-| **Yiğit** | Proje yöneticisi. Taslağı hazırlar, görevleri dağıtır, her PR'ın son kontrolünü yapar ve main'e birleştirir. |
-| **Anıl** | GitHub deposunun sahibi. Depo ve Vercel kurulumu, uygulamanın ekranları (yardım eşleştirme, tamir buluşmaları, etki paneli). |
+| **Yiğit** | Proje yöneticisi. Netlify kurulumunu kendi hesabıyla yapar. Taslağı hazırlar, görevleri dağıtır, her PR'ın son kontrolünü yapar ve main'e birleştirir. |
+| **Anıl** | GitHub deposunun sahibi. Depo ayarları, Netlify'ın depoya erişim onayı, uygulamanın ekranları (yardım eşleştirme, tamir buluşmaları, etki paneli). |
 | **Arda** | Araştırma ve veri: anket, elektronik atık ve karbon kaynakları, örnek tamirci profilleri, tamir buluşmaları, mentor notları. |
 | **Muhammed** | Tasarım, test ve sunum: demo eşyaları, test listesi, slaytlar, yedek demo videosu. |
 
@@ -35,15 +35,16 @@ Yiğit ayrıca uygulamanın yapay zeka çekirdeğini (teşhis, teşhis soruları
 - **Yiğit** her PR'ı kontrol eder, main'e birleştirir ve dalı siler.
 - Daha ağır modeller (GitFlow, ayrı develop ve release dalları) 36 saat için gereksiz, kullanılmayacak.
 
-### Yayın: Vercel
+### Yayın: Netlify
 
-- Her PR için Vercel otomatik bir **önizleme adresi** oluşturur. Yiğit, PR'ı birleştirmeden önce değişikliği bu adreste telefonda ve bilgisayarda dener.
+- Kod yazmak ve denemek için yayın servisi gerekmez; herkes kendi bilgisayarında çalışır.
+- **Netlify proje bittiğinde kurulacak** (Saat 28–30 civarı). O zamana kadar Yiğit, PR'ları birleştirmeden önce kendi bilgisayarında çalıştırıp dener.
 - PR main'e birleşince son hâl otomatik olarak canlıya çıkar.
 
 ### Kurulumda kontrol edilecekler
 
 1. **main'i korumak:** GitHub'ın ücretsiz planında gizli depolarda "PR olmadan main'e kod gönderilemez" kuralı konamayabilir. Konamazsa kurala ekipçe uyulur ya da depo açık (Public) yapılır.
-2. **Vercel ücretsiz planı:** Gizli depolarda başka kişilerin gönderdiği kodun yayımlanması kısıtlı olabilir. Kurulumda kontrol edilecek. Gerekirse depo açık yapılır ya da Vercel hesabı PR'ları birleştiren kişiye (Yiğit) bağlanır.
+2. **Netlify ücretsiz planı:** Gizli depolarda ekip dışı kişilerin gönderdiği kodun yayımlanması kısıtlı olabilir. Kurulumda kontrol edilecek. Gerekirse depo açık yapılır ya da yayım sadece main'e birleştirilen kodla yapılır.
 
 ## 4. Fikir seçimi (kayıt)
 
@@ -93,8 +94,8 @@ Gençlerin kampüs ve mahalle hayvanlarına bakımını düzenleyen ağ.
 - [ ] Fikrin kesinleşmesi (gerekirse mentorlere danışılarak)
 - [ ] Yiğit'in taslağı bitirip "tamam bitti" demesi
 - [ ] Görevlerin dört kişiye adıyla dağıtılması
-- [ ] **Claude API anahtarı:** Fotoğraf tanıma ve yapay zeka özellikleri için. Ekipten biri açar. Anahtar hiçbir dosyaya ya da sohbete yazılmaz.
-- [ ] **Ücretsiz Vercel hesabı** ve depoya bağlanması
+- [x] **Yapay zeka anahtarı:** Google Gemini ücretsiz planından alındı (Yiğit). Kod, yapay zeka servisi tek bir ayarla değiştirilebilecek şekilde yazılacak; organizatörlerden kredi gelirse başka servise geçilebilir. Anahtar hiçbir dosyaya ya da sohbete yazılmaz.
+- [ ] **Netlify kurulumu:** Proje bittiğinde yapılacak (Yiğit'in hesabı, Anıl'ın erişim onayı)
 - [ ] Herkesin depoya erişimi (Anıl, Yiğit, Arda, Muhammed) ve bilgisayarında Node.js ile Git'in kurulu olması
 - [ ] 3. bölümdeki iki kurulum kontrolü
 
@@ -164,12 +165,12 @@ Bozulan eşyasını atmak üzere olan genç, fotoğrafını çeker. Yapay zeka a
 ### 7.4 Teknik yapı (öneri, kesinleşecek)
 
 - **Uygulama:** Telefonda ve bilgisayarda çalışan web uygulaması
-- **Yapay zeka:** Görüntü tanıyabilen bir yapay zeka modeli (teşhis ve rehber için)
+- **Yapay zeka:** Google Gemini (ücretsiz plan), görüntü tanıyabilen model (teşhis ve rehber için). Servis tek ayarla değiştirilebilir olacak.
 - **Tamir rehberleri:** Tek bir markaya bağlı değil. iFixit'in herkese açık arayüzünden, eşyanın markası ve modeli ne olursa olsun otomatik çekilir (örnek: tek bir telefon modeli için 48 rehber var), yapay zeka Türkçeye çevirir. Lisans CC BY-NC-SA: her rehberde iFixit'e kaynak bağlantısı verilir. Üreticilerin resmî tamir kılavuzları varsa bağlantı verilir. Sızdırılmış devre şemaları kesinlikle kullanılmaz.
 - **Odak eşyalar:** Gençlerin en çok kullandığı eşya türleri: telefon, kablosuz kulaklık, şarj kablosu ve adaptörü, bisiklet ve elektrikli scooter. Hangi marka ve modellerin öne çıkacağı ankete ve araştırmaya göre belirlenecek.
 - **Güvenlik:** Batarya ve ekran değişimi "yardım al" seviyesinde gösterilir (lityum batarya yangın riski). Bazı üreticilerin onaysız parça takılınca uyarı verebileceği belirtilir.
 - **Veri:** Örnek tamirci profilleri, tamir buluşmaları ve etki hesabı için kategori bazında ortalama değerler
-- **Yayın:** Vercel, sunumda telefon ve bilgisayardan açılacak
+- **Yayın:** Netlify, sunumda telefon ve bilgisayardan açılacak
 - **Kod:** Ekibin GitHub deposu, 3. bölümdeki çalışma düzeniyle
 
 ### 7.5 Görev dağılımı
