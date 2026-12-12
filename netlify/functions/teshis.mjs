@@ -17,6 +17,13 @@ const BICIMLER = {
   kulaklik: ['kulak-ici', 'kulak-ustu', 'kablolu'],
   'sarj-kablosu': ['usb-c', 'lightning', 'micro-usb'],
   bisiklet: ['sehir', 'dag'],
+  bilgisayar: ['dizustu', 'klavye', 'mouse', 'monitor', 'baska'],
+  'beyaz-esya': ['camasir-makinesi', 'buzdolabi', 'bulasik-makinesi', 'firin', 'baska'],
+  'ev-aleti': ['su-isitici', 'supurge', 'utu', 'televizyon', 'baska'],
+  tesisat: ['musluk', 'lavabo', 'klozet', 'kombi', 'baska'],
+  elektrik: ['priz', 'ampul', 'lamba', 'baska'],
+  mobilya: ['dolap', 'masa', 'sandalye', 'raf', 'baska'],
+  giyim: ['ayakkabi', 'mont', 'canta', 'bavul', 'baska'],
 }
 const TUM_BICIMLER = [...new Set(Object.values(BICIMLER).flat())]
 const ZORLUKLAR = ['kendin', 'yardim', 'usta']
@@ -68,6 +75,14 @@ GENEL KURALLAR
   - kulaklik: "kulak-ici" (kutulu kablosuz kulak içi), "kulak-ustu" (kafa bantlı, kulağı kaplayan ya da kulağa oturan), "kablolu" (kablolu kulak içi).
   - sarj-kablosu: "usb-c", "lightning" ya da "micro-usb" (uç görünmüyorsa "usb-c").
   - bisiklet: "sehir" (şehir, yol, katlanır bisiklet) ya da "dag" (kalın tırtıllı lastik, amortisörlü çatal).
+  - bilgisayar: "dizustu" (dizüstü bilgisayar), "klavye", "mouse", "monitor"; tablet, masaüstü kasa, yazıcı, konsol gibi diğerleri "baska".
+  - beyaz-esya: "camasir-makinesi" (kurutma makinesi dahil), "buzdolabi" (derin dondurucu dahil), "bulasik-makinesi", "firin" (ocak dahil); klima ve diğerleri "baska".
+  - ev-aleti: "su-isitici", "supurge", "utu", "televizyon"; diğerleri "baska".
+  - tesisat: "musluk" (batarya, duş bataryası dahil), "lavabo" (lavabo, evye, gider, sifon), "klozet" (rezervuar dahil), "kombi" (şofben dahil); diğerleri "baska".
+  - elektrik: "priz", "ampul", "lamba" (avize, masa ve tavan lambası); düğme, sigorta, uzatma ve diğerleri "baska".
+  - mobilya: "dolap" (gardırop, mutfak dolabı, komodin), "masa", "sandalye" (koltuk, tabure dahil), "raf" (kitaplık dahil); kapı, yatak, kanepe ve diğerleri "baska".
+  - giyim: "ayakkabi", "mont" (ceket, kazak, gömlek gibi üst giysiler), "canta" (sırt çantası dahil), "bavul"; diğerleri "baska".
+  - Emin değilsen ya da eşya bu biçimlerin hiçbirine benzemiyorsa "baska" yaz; yanlış biçim yanlış görsel demektir.
 - "marka" ve "model" (arıza teşhisinden sonra gelen, ikinci planda bir iş; arıza teşhisini etkilemesin): Logo, yazı ya da çok bilinen bir tasarım sayesinde tanıyorsan doldur; gencin açıklamasında geçiyorsa onu kullan. Eşyanın üstünde okunabilen bir model yazısı varsa (kafa bandında, kulaklık kabında, kutuda, telefonun arkasında; örnek "TUNE 520BT") modeli oradan aynen yaz. "marka" sadece marka adıdır (örnek: "Apple", "Samsung", "Xiaomi"). "model" marka adı olmadan modeldir (örnek: "Redmi Watch 4", "Galaxy A54"); tam modeli bilemiyor ama seriden eminsen seriyi yaz ("iPhone 13 serisi"). Emin değilsen model yazma, markayı da göremiyorsan "marka" için "Bilinmiyor" yaz. Yanlış model yazmak, hiç yazmamaktan kötüdür.
 - "esya" eşyanın genel Türkçe adıdır (örnek: "Akıllı saat", "Kablosuz kulaklık", "Mutfak bataryası", "Gardırop kapağı", "Çamaşır makinesi"); içine marka ya da model yazma.
 - Bütün metinlerde Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) doğru kullan.
@@ -152,6 +167,14 @@ function soruyuDuzenle(s, fotografSoruldu) {
   return secenekler.length >= 2 ? { ...temel, secenekler } : null
 }
 
+// Biçim kategoriye uymuyorsa: "baska" seçeneği olan kategoride "baska" (fotoğraf gösterilir), yoksa ilk biçim
+function bicimSec(kategori, bicim) {
+  const liste = BICIMLER[kategori]
+  if (!liste) return null
+  if (liste.includes(bicim)) return bicim
+  return liste.includes('baska') ? 'baska' : liste[0]
+}
+
 // Gencin elle girdiği eşya bilgisini doğrular; geçersizse null.
 function urunuDuzenle(u) {
   if (!u || typeof u !== 'object' || !KATEGORILER.includes(u.kategori)) return null
@@ -186,7 +209,7 @@ function duzenle(ham, gecmis, urun) {
     uygunsuzlukMesaji: fotografUygun ? '' : metin(c.uygunsuzlukMesaji, 'Eşyayı net gösteren yeni bir fotoğraf çek.'),
     esya: metin(c.esya, 'Bilinmeyen eşya'),
     kategori,
-    bicim: BICIMLER[kategori] ? (BICIMLER[kategori].includes(c.bicim) ? c.bicim : BICIMLER[kategori][0]) : null,
+    bicim: bicimSec(kategori, c.bicim),
     marka: bilinmiyorMu(c.marka) ? 'Bilinmiyor' : metin(c.marka),
     model: bilinmiyorMu(c.model) ? null : metin(c.model),
     ariza: metin(c.ariza),

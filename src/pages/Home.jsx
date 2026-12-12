@@ -12,6 +12,7 @@ import {
 } from '../components/Icons.jsx'
 import AramaKutusu from '../components/AramaKutusu.jsx'
 import KategoriIkonu from '../components/KategoriIkonu.jsx'
+import ParcaAnimasyonu from '../components/ParcaAnimasyonu.jsx'
 import { KATEGORI_ADLARI } from '../lib/kategoriler.js'
 import tamirciler from '../data/tamirciler.json'
 import bulusmalar from '../data/bulusmalar.json'
@@ -226,6 +227,9 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      {/* Parçalarına ayrılan eşyalar */}
+      <ParcaAnimasyonu />
 
       {/* Nasıl çalışır */}
       <section id="nasil" className="ana-kap ana-bolum">

@@ -145,12 +145,12 @@
   {
     "kategori": "mobilya",
     "ortalamaAgirlikKg": 12.6,
-    "yeniFiyatiTL": 0,
+    "yeniFiyatiTL": 12999,
     "uretimKarbonuKg": 75,
     "kaynak": "https://info.nsf.org/Certified/Sustain/ProdCert/EPD11370.pdf",
     "kaynaklar": {
       "agirlik": "Steelcase Series 1 ofis sandalyesi EPD11370: 12,6 kg · https://info.nsf.org/Certified/Sustain/ProdCert/EPD11370.pdf",
-      "fiyat": "Doğrulanmış Türkiye fiyatı bulunamadı; 0 TL sayılır (Arda: kaynaklı bir fiyat eklenmeli)",
+      "fiyat": "IKEA MARKUS çalışma sandalyesi (orta, vissle koyu gri), IKEA Türkiye, 13.12.2026 · https://www.ikea.com.tr/urun/markus-vissle-koyu-gri-orta-calisma-sandalyesi-70261150",
       "karbon": "Steelcase Series 1 EPD11370, A1-A3: 75,8 kg CO2e → 75 kg"
     },
     "ornek": false

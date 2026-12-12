@@ -772,3 +772,64 @@
 
 /* Eğik şerit ve ışıklar sayfayı yana taşırmasın */
 .ana { overflow-x: clip; }
+
+/* ==========================================================
+   İçine bakalım: parçalarına ayrılıp birleşen eşyalar
+   ========================================================== */
+
+.ana-parca {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .ana-parca { grid-template-columns: 1fr 1.1fr; gap: var(--s-8); }
+}
+
+.ana-parca .ana-baslik { margin-bottom: var(--s-4); }
+
+.ana-parca-aciklama {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: 1.05rem;
+}
+
+.ana-parca-kart {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ana-parca-alan {
+  position: relative;
+  height: 300px;
+  background: var(--c-bg);
+}
+
+@media (min-width: 768px) {
+  .ana-parca-alan { height: 380px; }
+}
+
+.parca-sahne {
+  position: absolute;
+  inset: 0;
+}
+
+.parca-sahne canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ana-parca-kart figcaption {
+  display: grid;
+  gap: 2px;
+  min-height: 5.2rem;
+  padding: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+.ana-parca-kart figcaption strong { font-family: var(--font-display); color: var(--c-text); }
+.ana-parca-kart figcaption span { color: var(--c-text-muted); font-size: 0.92rem; }

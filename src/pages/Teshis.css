@@ -506,6 +506,17 @@
 
 .urun-3d-bekle { width: 28px; height: 28px; }
 
+/* Modeli olmayan eşya: gencin kendi fotoğrafı */
+.urun-foto-alan { padding: var(--s-3); }
+.urun-foto-alan img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--r-md);
+}
+.urun-foto-ikon { width: 96px; height: 96px; color: var(--c-primary); }
+.urun-foto-ikon svg { width: 100%; height: 100%; }
+
 .urun-3d-yok {
   margin: 0;
   padding: var(--s-4);

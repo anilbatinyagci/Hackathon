@@ -158,7 +158,7 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 |---|---|
 | `fotografUygun` | `false` ise fotoğrafta tamir edilecek bir eşya seçilemedi; `uygunsuzlukMesaji` gence ne yapacağını söyler, diğer alanlar kullanılmaz |
 | `kategori` | 1. bölümdeki kimliklerden biri |
-| `bicim` | Eşyanın biçimi, 3D modeli seçer. `telefon`: `duz`, `katlanir` · `kulaklik`: `kulak-ici`, `kulak-ustu`, `kablolu` · `sarj-kablosu`: `usb-c`, `lightning`, `micro-usb` · `bisiklet`: `sehir`, `dag`. Diğer kategorilerde `null` |
+| `bicim` | Eşyanın biçimi, 3D modeli seçer. `telefon`: `duz`, `katlanir` · `kulaklik`: `kulak-ici`, `kulak-ustu`, `kablolu` · `sarj-kablosu`: `usb-c`, `lightning`, `micro-usb` · `bisiklet`: `sehir`, `dag` · `bilgisayar`: `dizustu`, `klavye`, `mouse`, `monitor` · `beyaz-esya`: `camasir-makinesi`, `buzdolabi`, `bulasik-makinesi`, `firin` · `ev-aleti`: `su-isitici`, `supurge`, `utu`, `televizyon` · `tesisat`: `musluk`, `lavabo`, `klozet`, `kombi` · `elektrik`: `priz`, `ampul`, `lamba` · `mobilya`: `dolap`, `masa`, `sandalye`, `raf` · `giyim`: `ayakkabi`, `mont`, `canta`, `bavul`. Bu son yedi kategoride biçime uymayan eşya `baska` olur ve 3D model yerine fotoğraf gösterilir. `scooter`, `sarj-adaptoru` ve `diger` kategorilerinde `null` |
 | `zorluk` | `kendin` (kendin onarabilirsin), `yardim` (yardım al), `usta` (usta gerekir) |
 | `eminlik` | 0–100 arası teşhis eminliği |
 | `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |
