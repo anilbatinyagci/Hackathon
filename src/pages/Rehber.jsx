@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import KelimeKelime from '../components/KelimeKelime.jsx'
 import { Link } from 'react-router-dom'
 import { sonTeshisiGetir, sonTeshisiKaydet, esyaAdi } from '../lib/teshis.js'
 import { rehberIste, kayitliRehber, kayitliAdim, adimKaydet } from '../lib/rehber.js'
@@ -204,7 +205,7 @@ export default function Rehber() {
 function Sayfa({ esya, children }) {
   return (
     <section className="page rehber">
-      <h1>Tamir rehberi</h1>
+      <h1><KelimeKelime>Tamir rehberi</KelimeKelime></h1>
       <p className="lead">{esya ? `${esya} · adım adım, sade Türkçe` : 'Adım adım, sade Türkçe tamir talimatları.'}</p>
       <div className="rehber-icerik">{children}</div>
     </section>

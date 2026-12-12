@@ -128,8 +128,9 @@ export default function Home() {
               <IconLeaf />
               Gençler için yapay zeka destekli tamir
             </p>
-            <h1>
-              Atma, <span>onar.</span>
+            <h1 className="kelimeli" aria-label="Atma, onar.">
+              <span aria-hidden="true" style={{ '--i': 0 }}>Atma,</span>{' '}
+              <span aria-hidden="true" style={{ '--i': 1 }}>onar.</span>
             </h1>
             <p className="lead">
               Bozulan kulaklığın, şarj olmayan telefonun ya da patlak bisiklet lastiğin çöpe gitmesin. Fotoğrafını

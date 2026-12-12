@@ -3,6 +3,7 @@ import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { IconHome, IconCamera, IconPeople, IconLeaf, IconShield, OnarLogo } from './Icons.jsx'
 import AramaKutusu from './AramaKutusu.jsx'
 import Acilis from './Acilis.jsx'
+import { useHareketler } from '../lib/hareketler.js'
 
 const NAV = [
   { to: '/', label: 'Ana sayfa', icon: IconHome, end: true },
@@ -14,6 +15,7 @@ const NAV = [
 export default function Layout() {
   const { pathname, hash, key } = useLocation()
   const anaSayfa = pathname === '/'
+  useHareketler(pathname)
 
   // Sayfa değişince en üstten başla (bağlantı bir bölümü gösteriyorsa oraya git)
   useEffect(() => {
@@ -54,6 +56,7 @@ export default function Layout() {
             </Link>
           )}
         </div>
+        <span className="kaydirma-cizgi" aria-hidden="true" />
       </header>
 
       <main className={`content${anaSayfa ? ' genis' : ''}`}>
