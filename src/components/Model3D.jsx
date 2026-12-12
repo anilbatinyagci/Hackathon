@@ -25,7 +25,7 @@ function golgeDokusu() {
   return new THREE.CanvasTexture(tuval)
 }
 
-export default function Model3D({ kategori, foto }) {
+export default function Model3D({ kategori, foto, bicim }) {
   const kap = useRef(null)
   const [destekYok, setDestekYok] = useState(false)
 
@@ -56,7 +56,7 @@ export default function Model3D({ kategori, foto }) {
     sahne.add(isik, new THREE.HemisphereLight(0xffffff, 0x445544, 0.6))
 
     // Model: ortala ve boyutuna göre kamera uzaklığını ayarla
-    const model = modelKur(kategori, foto)
+    const model = modelKur(kategori, foto, bicim)
     const kutu = new THREE.Box3().setFromObject(model)
     const merkez = kutu.getCenter(new THREE.Vector3())
     model.position.sub(merkez)
@@ -143,7 +143,7 @@ export default function Model3D({ kategori, foto }) {
       renderer.dispose()
       renderer.domElement.remove()
     }
-  }, [kategori, foto])
+  }, [kategori, foto, bicim])
 
   if (destekYok) {
     return <p className="urun-3d-yok">Bu cihaz 3D görünümü desteklemiyor.</p>
