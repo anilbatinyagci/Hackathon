@@ -1,0 +1,82 @@
+[
+  {
+    "id": "kadikoy-repair-cafe",
+    "ad": "Kadıköy Repair Café",
+    "tur": "repair-cafe",
+    "sehir": "İstanbul",
+    "semt": "Kadıköy",
+    "adres": null,
+    "koordinat": {
+      "lat": null,
+      "lng": null
+    },
+    "zamanBilgisi": null,
+    "guncellikDurumu": "donemsel-veya-iletisim-gerekli",
+    "odakKategoriler": [
+      "telefon",
+      "kablosuz-kulaklik",
+      "sarj-kablosu-adaptor",
+      "bisiklet"
+    ],
+    "kaynak": {
+      "baslik": "TODO_ARDA: Kadıköy Repair Café etkinlik duyuru bağlantısı doğrulanacak",
+      "kurumVeyaSite": "TODO_ARDA: Kaynak kurum veya site girilecek",
+      "url": null,
+      "dogrulandiMi": false
+    },
+    "not": "TODO_ARDA: Kadıköy Repair Café için güncellik durumu, tam adres, koordinat, zaman bilgisi, odak kategoriler ve etkinlik duyuru bağlantısı doğrulanacak."
+  },
+  {
+    "id": "bursa-nilufer-tamirhane",
+    "ad": "Bursa Nilüfer Tamirhane",
+    "tur": "atolye",
+    "sehir": "Bursa",
+    "semt": "Nilüfer",
+    "adres": null,
+    "koordinat": {
+      "lat": null,
+      "lng": null
+    },
+    "zamanBilgisi": null,
+    "guncellikDurumu": "donemsel-veya-iletisim-gerekli",
+    "odakKategoriler": [
+      "telefon",
+      "sarj-kablosu-adaptor",
+      "bisiklet",
+      "elektrikli-scooter"
+    ],
+    "kaynak": {
+      "baslik": "TODO_ARDA: Bursa Nilüfer Tamirhane etkinlik duyuru bağlantısı doğrulanacak",
+      "kurumVeyaSite": "TODO_ARDA: Kaynak kurum veya site girilecek",
+      "url": null,
+      "dogrulandiMi": false
+    },
+    "not": "TODO_ARDA: Bursa Nilüfer Tamirhane için güncellik durumu, tam adres, koordinat, zaman bilgisi, odak kategoriler ve etkinlik duyuru bağlantısı doğrulanacak."
+  },
+  {
+    "id": "tedu-repairtedu",
+    "ad": "TEDU RepairTEDU",
+    "tur": "kampus-bulusmasi",
+    "sehir": "Ankara",
+    "semt": "Çankaya",
+    "adres": null,
+    "koordinat": {
+      "lat": null,
+      "lng": null
+    },
+    "zamanBilgisi": null,
+    "guncellikDurumu": "donemsel-veya-iletisim-gerekli",
+    "odakKategoriler": [
+      "telefon",
+      "kablosuz-kulaklik",
+      "sarj-kablosu-adaptor"
+    ],
+    "kaynak": {
+      "baslik": "TODO_ARDA: TEDU RepairTEDU etkinlik duyuru bağlantısı doğrulanacak",
+      "kurumVeyaSite": "TODO_ARDA: Kaynak kurum veya site girilecek",
+      "url": null,
+      "dogrulandiMi": false
+    },
+    "not": "TODO_ARDA: TEDU RepairTEDU için güncellik durumu, kampüs adresi, koordinat, zaman bilgisi, odak kategoriler ve etkinlik duyuru bağlantısı doğrulanacak."
+  }
+]
