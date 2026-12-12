@@ -1,0 +1,758 @@
+.yardim-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+/* ---------- Başlık ve konum ---------- */
+
+.yardim-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.yardim-header .lead {
+  margin-bottom: 0;
+}
+
+.yardim-konum-kutusu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.yardim-konum-btn {
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  font-size: 0.92rem;
+}
+
+.yardim-konum-notu {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--c-text-muted);
+}
+
+@media (min-width: 768px) {
+  .yardim-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-5);
+  }
+
+  .yardim-konum-kutusu {
+    align-items: flex-end;
+    text-align: right;
+    flex-shrink: 0;
+  }
+}
+
+/* ---------- Teşhis özet bandı ---------- */
+
+.yardim-teshis-bandi {
+  border-color: var(--c-primary);
+  background: color-mix(in srgb, var(--c-primary-soft) 55%, var(--c-surface));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.yardim-teshis-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.yardim-teshis-etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.yardim-zorluk-rozet {
+  display: inline-block;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--c-accent-soft);
+  color: var(--c-text);
+}
+
+.yardim-zorluk-usta {
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+
+.yardim-usta-uyari {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.yardim-temizle-btn {
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  border-radius: var(--r-full);
+  padding: var(--s-1) var(--s-3);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yardim-temizle-btn:hover {
+  background: var(--c-bg);
+}
+
+.yardim-teshis-baslik {
+  margin: 0;
+}
+
+.yardim-teshis-ariza,
+.yardim-teshis-bilgi {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--c-text-muted);
+}
+
+/* ---------- Bildirim ---------- */
+
+.yardim-bildirim {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-primary);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-weight: 600;
+}
+
+.yardim-bildirim-ikon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.yardim-bildirim-kapat {
+  margin-left: auto;
+  border: 1px solid var(--c-primary);
+  background: var(--c-surface);
+  color: var(--c-primary-dark);
+  border-radius: var(--r-sm);
+  padding: var(--s-1) var(--s-2);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Sekmeler ---------- */
+
+.yardim-sekmeler {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  padding: var(--s-1);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+}
+
+.yardim-sekme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: var(--s-2) var(--s-3);
+  border: none;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--c-text-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.yardim-sekme:hover {
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+.yardim-sekme.aktif {
+  background: var(--c-primary);
+  color: var(--c-surface);
+}
+
+.yardim-sekme svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.yardim-sekme-sayi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-full);
+  font-size: 0.8rem;
+  background: color-mix(in srgb, var(--c-text) 10%, transparent);
+}
+
+.yardim-sekme.aktif .yardim-sekme-sayi {
+  background: color-mix(in srgb, var(--c-surface) 22%, transparent);
+}
+
+.yardim-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.yardim-veri-notu {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 45%, var(--c-border));
+  font-size: 0.88rem;
+  color: var(--c-text);
+}
+
+/* ---------- Filtre çipleri ---------- */
+
+.yardim-filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.yardim-filtre-btn {
+  min-height: 40px;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  color: var(--c-text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.yardim-filtre-btn:hover {
+  border-color: var(--c-primary);
+  color: var(--c-text);
+}
+
+.yardim-filtre-btn.aktif {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+  color: var(--c-primary-dark);
+}
+
+/* ---------- Boş durum ---------- */
+
+.yardim-bos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.yardim-bos h3,
+.yardim-bos p {
+  margin: 0;
+}
+
+.yardim-bos p {
+  color: var(--c-text-muted);
+}
+
+.yardim-bos-aksiyonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* ---------- G-11 Tamirci kartları ---------- */
+
+.yardim-kart-izgarasi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+}
+
+@media (min-width: 768px) {
+  .yardim-kart-izgarasi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.yardim-tamirci-kart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.yardim-tamirci-kart.uygun {
+  border-color: var(--c-primary);
+}
+
+.yardim-kart-ust {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.yardim-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-full);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.yardim-kimlik {
+  flex: 1;
+  min-width: 0;
+}
+
+.yardim-ad-satir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.yardim-ad-satir h3 {
+  margin: 0;
+}
+
+.yardim-uygun-rozet {
+  display: inline-block;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-full);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.yardim-konum-satir {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin: var(--s-1) 0 0;
+  font-size: 0.88rem;
+  color: var(--c-text-muted);
+}
+
+.yardim-konum-satir svg {
+  flex-shrink: 0;
+}
+
+.yardim-puan-kutu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-1);
+  flex-shrink: 0;
+}
+
+.yardim-puan {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-weight: 800;
+  color: var(--c-text);
+}
+
+.yardim-puan svg {
+  color: var(--c-accent);
+}
+
+.yardim-tamir-sayisi {
+  font-size: 0.8rem;
+  color: var(--c-text-muted);
+}
+
+.yardim-hakkinda {
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: 0.95rem;
+}
+
+.yardim-beceri-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.yardim-beceri-etiket {
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.yardim-beceri-etiket.vurgulu {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+  color: var(--c-primary-dark);
+}
+
+.yardim-kart-alt {
+  margin-top: auto;
+  padding-top: var(--s-1);
+}
+
+.yardim-iste-btn,
+.yardim-gonderildi-btn {
+  width: 100%;
+}
+
+.yardim-gonderildi-btn,
+.yardim-gonderildi-btn:disabled {
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  border-color: var(--c-primary);
+  opacity: 1;
+  cursor: default;
+}
+
+.yardim-talep-ozeti {
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font-size: 0.9rem;
+}
+
+.yardim-talep-ozeti p {
+  margin: 0;
+}
+
+.yardim-talep-ozet-baslik {
+  font-weight: 700;
+  color: var(--c-primary-dark);
+}
+
+.yardim-talep-meta {
+  font-size: 0.82rem;
+  color: var(--c-text-muted);
+}
+
+/* ---------- Kart içi mini form ---------- */
+
+.yardim-mini-form {
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.yardim-alan-etiket {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.yardim-textarea,
+.yardim-select {
+  width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.yardim-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.yardim-form-ikili {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+@media (min-width: 480px) {
+  .yardim-form-ikili {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.yardim-form-hata {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--c-danger);
+}
+
+.yardim-form-aksiyonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.yardim-form-aksiyonlar .btn {
+  flex: 1 1 130px;
+}
+
+/* ---------- G-12 Tamir Buluşmaları Haritası ---------- */
+
+.yardim-bulusma-duzeni {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+}
+
+@media (min-width: 768px) {
+  .yardim-bulusma-duzeni {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.yardim-harita-kart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.yardim-nokta-seridi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.yardim-nokta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yardim-nokta-btn.aktif {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: var(--c-surface);
+}
+
+.yardim-nokta-no,
+.yardim-nokta-rozet {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  flex-shrink: 0;
+}
+
+.yardim-nokta-btn.aktif .yardim-nokta-no {
+  background: var(--c-surface);
+  color: var(--c-primary-dark);
+}
+
+.yardim-harita-cerceve {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 240px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  background: var(--c-bg);
+}
+
+.yardim-harita-cerceve iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yardim-harita-detay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.yardim-harita-detay h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.yardim-detay-rozetler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.yardim-dogrulama {
+  display: inline-block;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--c-accent-soft);
+  color: var(--c-text);
+}
+
+.yardim-dogrulama.dogrulandi {
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+}
+
+.yardim-detay-liste {
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.yardim-detay-liste dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.yardim-detay-liste dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.yardim-detay-linkler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.yardim-detay-linkler .btn {
+  flex: 1 1 160px;
+}
+
+/* ---------- Buluşma kartları listesi ---------- */
+
+.yardim-bulusma-listesi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.yardim-bulusma-kart {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.yardim-bulusma-kart:hover {
+  border-color: var(--c-primary);
+}
+
+.yardim-bulusma-kart.secili {
+  border-color: var(--c-primary);
+  background: color-mix(in srgb, var(--c-primary-soft) 35%, var(--c-surface));
+}
+
+.yardim-bulusma-kart h3 {
+  margin: 0;
+}
+
+.yardim-bulusma-kart-ust {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.yardim-bulusma-tur {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--c-primary-dark);
+}
+
+.yardim-bulusma-mesafe {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--c-text-muted);
+}
+
+.yardim-bulusma-adres,
+.yardim-bulusma-zaman {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  font-size: 0.9rem;
+  color: var(--c-text-muted);
+}
+
+.yardim-bulusma-adres svg,
+.yardim-bulusma-zaman svg {
+  flex-shrink: 0;
+  margin-top: var(--s-1);
+}
