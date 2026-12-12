@@ -3,6 +3,7 @@ import { kategoriAdi } from '../lib/kategoriler.js'
 import { esyaAdi } from '../lib/teshis.js'
 import { IconWrench, IconPeople } from './Icons.jsx'
 import EminlikCubugu from './EminlikCubugu.jsx'
+import EnYakinYer from './EnYakinYer.jsx'
 
 const ZORLUK = {
   kendin: { etiket: 'Kendin onarabilirsin', aciklama: 'Güvenli ve kolay bir iş. Adım adım birlikte yapalım.', sinif: 'kolay' },
@@ -105,6 +106,8 @@ export default function TeshisSonucu({ sonuc, yenidenBasla }) {
           </ol>
         </details>
       )}
+
+      {sonuc.zorluk !== 'kendin' && <EnYakinYer sonuc={sonuc} />}
 
       <div className="sonuc-eylemler">
         {sonuc.zorluk === 'kendin' ? (
