@@ -123,6 +123,8 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 
 ```json
 {
+  "fotografUygun": true,
+  "uygunsuzlukMesaji": "",
   "esya": "Kablosuz kulaklık",
   "kategori": "kulaklik",
   "marka": "Bilinmiyor",
@@ -140,12 +142,22 @@ Yapay zekanın teşhis cevabı her zaman bu şekle çevrilir:
 
 | Alan | Açıklama |
 |---|---|
+| `fotografUygun` | `false` ise fotoğrafta tamir edilecek bir eşya seçilemedi; `uygunsuzlukMesaji` gence ne yapacağını söyler, diğer alanlar kullanılmaz |
 | `kategori` | 1. bölümdeki kimliklerden biri |
 | `zorluk` | `kendin` (kendin onarabilirsin), `yardim` (yardım al), `usta` (usta gerekir) |
 | `eminlik` | 0–100 arası teşhis eminliği |
 | `rehberAramaTerimi` | iFixit'te rehber aramak için İngilizce terim |
 
 `zorluk` değeri `yardim` ya da `usta` ise kullanıcı Yardım ekranına yönlendirilir.
+
+**Son teşhisi okumak:** Rehber ve Yardım ekranları, gencin son teşhisini şöyle okur (yoksa `null` döner):
+
+```js
+import { sonTeshisiGetir } from '../lib/teshis.js'
+const teshis = sonTeshisiGetir()
+```
+
+Ekranda kategori adı göstermek için: `import { kategoriAdi } from '../lib/kategoriler.js'`
 
 ---
 

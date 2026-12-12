@@ -1,9 +1,13 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { fotografiHazirla, GorselHatasi } from '../lib/gorsel.js'
+import { teshisIste, sonTeshisiKaydet, sonTeshisiGetir } from '../lib/teshis.js'
+import { ApiHatasi } from '../lib/api.js'
 import { IconCamera } from '../components/Icons.jsx'
+import TeshisSonucu from '../components/TeshisSonucu.jsx'
 import './Teshis.css'
 
 const ACIKLAMA_SINIRI = 300
+const BEKLEME_MESAJLARI = ['Fotoğraf inceleniyor…', 'Eşya tanınıyor…', 'Arıza aranıyor…', 'Neredeyse hazır…']
 
 export default function Teshis() {
   const kameraGirdisi = useRef(null)
@@ -11,15 +15,27 @@ export default function Teshis() {
   const [fotograf, setFotograf] = useState(null)
   const [aciklama, setAciklama] = useState('')
   const [hazirlaniyor, setHazirlaniyor] = useState(false)
+  const [teshisEdiliyor, setTeshisEdiliyor] = useState(false)
+  const [beklemeSirasi, setBeklemeSirasi] = useState(0)
   const [hata, setHata] = useState('')
-  const [bilgi, setBilgi] = useState('')
+  const [sonuc, setSonuc] = useState(() => sonTeshisiGetir())
+
+  // Teşhis sürerken bekleme mesajını değiştir
+  useEffect(() => {
+    if (!teshisEdiliyor) return
+    setBeklemeSirasi(0)
+    const zamanlayici = setInterval(
+      () => setBeklemeSirasi((s) => Math.min(s + 1, BEKLEME_MESAJLARI.length - 1)),
+      1800,
+    )
+    return () => clearInterval(zamanlayici)
+  }, [teshisEdiliyor])
 
   async function dosyaSecildi(olay) {
     const dosya = olay.target.files?.[0]
     olay.target.value = '' // aynı fotoğraf tekrar seçilebilsin
     if (!dosya) return
     setHata('')
-    setBilgi('')
     setHazirlaniyor(true)
     try {
       setFotograf(await fotografiHazirla(dosya))
@@ -30,16 +46,43 @@ export default function Teshis() {
     }
   }
 
-  function fotografiKaldir() {
-    setFotograf(null)
-    setBilgi('')
+  async function teshisEt(olay) {
+    olay.preventDefault()
+    if (!fotograf || teshisEdiliyor) return
+    setHata('')
+    setTeshisEdiliyor(true)
+    try {
+      const yeniSonuc = await teshisIste(fotograf, aciklama)
+      sonTeshisiKaydet(yeniSonuc)
+      setSonuc(yeniSonuc)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch (e) {
+      setHata(e instanceof ApiHatasi ? e.message : 'Beklenmeyen bir sorun oldu. Tekrar dene.')
+    } finally {
+      setTeshisEdiliyor(false)
+    }
   }
 
-  function teshisEt(olay) {
-    olay.preventDefault()
-    // Yapay zeka teşhisi G-07 görevinde buraya bağlanacak.
-    setBilgi('Fotoğraf hazır. Yapay zeka teşhisi bir sonraki adımda (G-07) eklenecek.')
+  function yenidenBasla() {
+    setSonuc(null)
+    setFotograf(null)
+    setAciklama('')
+    setHata('')
+    sonTeshisiKaydet(null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
+
+  if (sonuc) {
+    return (
+      <section className="page teshis">
+        <h1>Teşhis sonucu</h1>
+        {fotograf && <img className="sonuc-foto" src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
+        <TeshisSonucu sonuc={sonuc} yenidenBasla={yenidenBasla} />
+      </section>
+    )
+  }
+
+  const mesgul = hazirlaniyor || teshisEdiliyor
 
   return (
     <section className="page teshis">
@@ -58,19 +101,24 @@ export default function Teshis() {
 
       <form onSubmit={teshisEt} className="teshis-form">
         {fotograf ? (
-          <figure className="card foto-onizleme">
-            <img src={fotograf.dataUrl} alt="Teşhis için seçilen fotoğraf" />
-            <figcaption>
-              <button type="button" className="btn btn-secondary" onClick={() => kameraGirdisi.current.click()}>
-                Yeniden çek
-              </button>
-              <button type="button" className="btn btn-secondary" onClick={() => galeriGirdisi.current.click()}>
-                Başka fotoğraf seç
-              </button>
-              <button type="button" className="link-btn" onClick={fotografiKaldir}>
-                Kaldır
-              </button>
-            </figcaption>
+          <figure className={`card foto-onizleme${teshisEdiliyor ? ' inceleniyor' : ''}`}>
+            <div className="foto-cerceve">
+              <img src={fotograf.dataUrl} alt="Teşhis için seçilen fotoğraf" />
+              {teshisEdiliyor && <span className="tarama" aria-hidden="true" />}
+            </div>
+            {!teshisEdiliyor && (
+              <figcaption>
+                <button type="button" className="btn btn-secondary" onClick={() => kameraGirdisi.current.click()}>
+                  Yeniden çek
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={() => galeriGirdisi.current.click()}>
+                  Başka fotoğraf seç
+                </button>
+                <button type="button" className="link-btn" onClick={() => setFotograf(null)}>
+                  Kaldır
+                </button>
+              </figcaption>
+            )}
           </figure>
         ) : (
           <div className="card foto-sec">
@@ -108,16 +156,22 @@ export default function Teshis() {
             value={aciklama}
             onChange={(e) => setAciklama(e.target.value.slice(0, ACIKLAMA_SINIRI))}
             rows={3}
+            disabled={teshisEdiliyor}
             placeholder="Örnek: Sol kulaklık ses vermiyor, şarj kutusunda ışık yanmıyor."
           />
           <span className="alan-sayac">{aciklama.length}/{ACIKLAMA_SINIRI}</span>
         </label>
 
-        <button type="submit" className="btn btn-primary btn-lg" disabled={!fotograf || hazirlaniyor}>
-          Teşhis et
+        <button type="submit" className="btn btn-primary btn-lg" disabled={!fotograf || mesgul}>
+          {teshisEdiliyor ? (
+            <>
+              <span className="donen" aria-hidden="true" />
+              <span role="status">{BEKLEME_MESAJLARI[beklemeSirasi]}</span>
+            </>
+          ) : (
+            'Teşhis et'
+          )}
         </button>
-
-        {bilgi && <p className="uyari uyari-bilgi" role="status">{bilgi}</p>}
       </form>
     </section>
   )
