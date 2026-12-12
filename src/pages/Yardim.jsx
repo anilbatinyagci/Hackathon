@@ -6,23 +6,13 @@ import bulusmalarVerisi from '../data/bulusmalar.json'
 import { tamirKaydet } from '../lib/tamirKayitlari.js'
 import { sonTeshisiGetir, sonTeshisiKaydet, esyaAdi } from '../lib/teshis.js'
 import { kategoriAdi } from '../lib/kategoriler.js'
+import { haritaAramasi, haritaAramaUrl } from '../lib/enYakin.js'
 import { IconArrow, IconCamera, IconLeaf, IconPeople, IconWrench } from '../components/Icons.jsx'
 
 const VARSAYILAN_KONUM = { lat: 40.9903, lng: 29.029 }
 // Konum paylaşılınca en yakın tamirci genç bu mesafeden uzaksa harita kartı sayfanın üstüne çıkar
 const UZAK_TAMIRCI_KM = 25
 
-// Haritada aranacak tamirci türü ve ekranda görünen adı (eşyanın kategorisine göre)
-const HARITA_ARAMALARI = {
-  telefon: ['telefon tamircisi', 'telefon tamircilerini'],
-  kulaklik: ['kulaklık tamiri', 'kulaklık tamircilerini'],
-  'sarj-kablosu': ['telefon tamircisi', 'telefon tamircilerini'],
-  'sarj-adaptoru': ['elektronik tamircisi', 'elektronik tamircilerini'],
-  bisiklet: ['bisiklet tamircisi', 'bisiklet tamircilerini'],
-  scooter: ['elektrikli scooter tamiri', 'scooter tamircilerini'],
-  diger: ['elektronik tamircisi', 'elektronik tamircilerini'],
-}
-const haritaAramasi = (kategori) => HARITA_ARAMALARI[kategori] ?? HARITA_ARAMALARI.diger
 const TALEP_DEPOLAMA_ANAHTARI = 'onar.yardimTalepleri'
 
 const ZORLUK_ETIKETLERI = {
@@ -188,12 +178,6 @@ function osmEmbedUrl(konum) {
 function yolTarifiUrl(konum) {
   if (!gecerliKonumMu(konum)) return null
   return `https://www.google.com/maps/dir/?api=1&destination=${konum.lat},${konum.lng}`
-}
-
-// Google Haritalar'da çevredeki tamircileri arar. Konum adrese yazılmaz; harita, açıldığı cihazın konumunu kullanır.
-function haritaAramaUrl(kategori) {
-  const [arama] = haritaAramasi(kategori)
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(arama)}`
 }
 
 function gecerliKaynakUrl(url) {
