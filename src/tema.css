@@ -140,7 +140,7 @@
   z-index: 100;
   display: grid;
   place-items: end center;
-  padding: var(--s-4);
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
   background: rgb(8 20 14 / 55%);
   backdrop-filter: blur(4px);
   animation: indir-sol 0.2s ease-out;
