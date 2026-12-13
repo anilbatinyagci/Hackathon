@@ -112,10 +112,11 @@
 .indir-dugme:hover { transform: translateY(-2px); background: var(--c-primary); color: #fff; }
 .indir-dugme:active { transform: scale(0.96); }
 .indir-uzun { display: none; }
-@media (min-width: 768px) {
+@media (min-width: 1440px) {
   .indir-uzun { display: inline; }
   .indir-kisa { display: none; }
 }
+.topbar .topbar-cta, .topnav a { white-space: nowrap; }
 .indir-nokta {
   position: absolute;
   top: -2px;
