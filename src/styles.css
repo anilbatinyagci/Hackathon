@@ -251,13 +251,15 @@ svg { display: block; }
 
 .altbilgi-sutun ul {
   display: grid;
-  gap: var(--s-2);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .altbilgi-sutun a {
+  display: inline-block;
+  padding: 6px 0; /* telefonda parmakla rahat dokunulsun */
   color: var(--c-text-muted);
   text-decoration: none;
   transition: color 0.15s;
@@ -291,6 +293,8 @@ svg { display: block; }
 
 @media (min-width: 1024px) {
   .topbar-arama { display: block; }
+  /* Tablet genişliğinde üst çubuk sığsın diye bu düğme sadece geniş ekranda (menüde zaten Teşhis var) */
+  .topbar .topbar-cta { display: inline-flex; }
 }
 
 /* Arama kutusu (src/components/AramaKutusu.jsx) */
@@ -387,7 +391,6 @@ svg { display: block; }
 
 @media (min-width: 768px) {
   .topnav { display: flex; }
-  .topbar .topbar-cta { display: inline-flex; }
   .bottomnav { display: none; }
   .content { padding-bottom: var(--s-8); padding-top: var(--s-6); }
   .content.genis { padding-top: 0; }

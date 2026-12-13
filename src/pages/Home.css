@@ -48,6 +48,7 @@
 .ana-giris-link {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: var(--s-2);
   color: #fff;
   font-weight: 700;
@@ -687,6 +688,7 @@
 .ana-cagri-link {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 6px;
   color: #fff;
   font-weight: 700;
