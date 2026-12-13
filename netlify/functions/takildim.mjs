@@ -5,6 +5,7 @@
 // Çıktı:  { cevap, uyari, yardimOner }  (docs/SOZLESMELER.md 9. bölüm)
 import { yapayZekayaSor, YapayZekaHatasi } from '../lib/yapayZeka.mjs'
 import { adimGorseliGetir } from '../lib/ifixit.mjs'
+import { sinirAsildiMi, SINIR_MESAJI } from '../lib/istekSiniri.mjs'
 
 const EN_FAZLA_SORU = 5 // bir adımda
 const IZINLI_BICIMLER = ['image/jpeg', 'image/png', 'image/webp']
@@ -37,8 +38,9 @@ const SEMA = {
 const hataYaniti = (durum, kod, hata) => Response.json({ kod, hata }, { status: durum })
 const metin = (d, sinir = 300) => (typeof d === 'string' ? d.trim().slice(0, sinir) : '')
 
-export default async (istek) => {
+export default async (istek, baglam) => {
   if (istek.method !== 'POST') return hataYaniti(405, 'yontem', 'Bu adres sadece POST kabul eder.')
+  if (sinirAsildiMi(baglam, 'takildim', 15)) return hataYaniti(429, 'sinir', SINIR_MESAJI)
 
   let g
   try {

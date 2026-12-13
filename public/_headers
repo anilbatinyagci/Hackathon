@@ -1,0 +1,11 @@
+# Güvenlik başlıkları (Netlify her sayfaya ekler)
+# - Site başka bir sitenin içine gömülemez (tıklama tuzağına karşı)
+# - Tarayıcı dosya türünü tahmin etmez
+# - Başka sitelere giden bağlantılarda sadece alan adı paylaşılır
+# - Kamera ve konum sadece Onar'ın kendisine açık; mikrofon kapalı
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), geolocation=(self), microphone=()

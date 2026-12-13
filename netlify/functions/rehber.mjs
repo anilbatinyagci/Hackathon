@@ -147,4 +147,8 @@ export default async (istek) => {
   }
 }
 
-export const config = { path: '/api/rehber' }
+// IP başına dakikada en fazla 10 rehber isteği (Netlify uygular, aşan 429 alır)
+export const config = {
+  path: '/api/rehber',
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+}

@@ -326,4 +326,8 @@ export default async (istek) => {
   }
 }
 
-export const config = { path: '/api/teshis' }
+// IP başına dakikada en fazla 20 teşhis isteği (Netlify uygular, aşan 429 alır)
+export const config = {
+  path: '/api/teshis',
+  rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+}

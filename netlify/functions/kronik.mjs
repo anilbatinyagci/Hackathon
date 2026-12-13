@@ -6,6 +6,7 @@
 // açık tamir topluluğundaki gerçek kullanıcı sorularını çeker, yapay zekaya tekrar eden
 // arızaları Türkçe özetletir ve gencin arızasının bunlardan biriyle uyuşup uyuşmadığını sorar.
 import { yapayZekayaSor, YapayZekaHatasi } from '../lib/yapayZeka.mjs'
+import { sinirAsildiMi, SINIR_MESAJI } from '../lib/istekSiniri.mjs'
 
 const ARAMA_ADRESI = 'https://www.ifixit.com/api/2.0/search/'
 const ARAMA_SURESI_MS = 6000
@@ -86,8 +87,9 @@ async function sorulariTopla(marka, model) {
     .slice(0, EN_FAZLA_SORU)
 }
 
-export default async (istek) => {
+export default async (istek, baglam) => {
   if (istek.method !== 'POST') return hataYaniti(405, 'yontem', 'Bu adres sadece POST kabul eder.')
+  if (sinirAsildiMi(baglam, 'kronik', 10)) return hataYaniti(429, 'sinir', SINIR_MESAJI)
 
   let girdi
   try {
