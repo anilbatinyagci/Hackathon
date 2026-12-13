@@ -15,13 +15,14 @@
 
 ## 2. Türkiye
 
-| Bilgi | Değer | Durum |
-|---|---|---|
-| Yıllık toplam e-atık | yaklaşık 1,08 milyon ton | Doğrulanacak (raporun ülke tablosundan kontrol edilmeli) |
-| Kişi başına e-atık | yaklaşık 12,7 kg | Doğrulanacak |
-| Kayıt altında toplanma oranı | yaklaşık %6,2 | Doğrulanacak |
+| Bilgi | Değer | Durum | Kaynak |
+|---|---|---|---|
+| 2022'de oluşan e-atık | yaklaşık 1,1 milyon ton (1.100 milyon kg); Batı Asya'da 1. sırada | Doğrulandı (13.12.2026) | [Küresel E-Atık Raporu 2024, Batı Asya bölümü](https://ewastemonitor.info/wp-content/uploads/2024/12/GEM_2024_EN_11_NOV-web.pdf) |
+| Geri dönüşüm durumu | "Yasal çerçeveye rağmen Türkiye'de e-atık geri dönüşüm oranı düşük." | Doğrulandı (nitel ifade, rakam yok) | [Küresel E-Atık Raporu 2024, Batı Asya bölümü](https://ewastemonitor.info/wp-content/uploads/2024/12/GEM_2024_EN_11_NOV-web.pdf) |
+| Kişi başına e-atık | yaklaşık 12,7 kg | Kaynak bulunamadı: raporda Türkiye için kişi başı değer yok. Sunumda kullanılmaz. | – |
+| Kayıt altında toplanma oranı | yaklaşık %6,2 | Kaynak bulunamadı: raporda Türkiye için oran yok. Sunumda kullanılmaz. | – |
 
-Gençlerin her gün kullandığı telefon, kulaklık, şarj kablosu, adaptör ve scooter gibi eşyalar küçük arızalarda bile çoğu zaman yenisiyle değiştiriliyor. Tozlanan şarj girişi ya da kopan kablo gibi kolay sorunlar gereksiz yere e-atığa dönüşüyor.
+Telefondan çamaşır makinesine, musluktan mobilyaya evdeki eşyalar küçük arızalarda bile çoğu zaman yenisiyle değiştiriliyor. Tozlanan şarj girişi ya da kopan kablo gibi kolay sorunlar gereksiz yere e-atığa dönüşüyor.
 
 ## 3. Tamirin önündeki engeller ve Onar'ın cevabı
 
