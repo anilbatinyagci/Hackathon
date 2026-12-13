@@ -1,6 +1,8 @@
 # Onar · Atma, onar
 
-Gençler için yapay zeka destekli tamir uygulaması. Bozulan eşyanın fotoğrafını çekersin, yapay zeka arızayı bulur. Kolaysa adım adım kendin onarırsın, zorsa tamirden anlayan başka gençlerle buluşursun.
+Bozulan her şey için yapay zeka destekli tamir uygulaması: telefondan musluğa, dolaptan çamaşır makinesine. Bozulan eşyanın fotoğrafını çekersin, yapay zeka arızayı bulur. Kolaysa adım adım kendin onarırsın, zorsa yakındaki gönüllü tamircilere ya da en yakın ustaya yönlendirilirsin.
+
+**Canlı site:** https://hackathon-xors.netlify.app
 
 > Hackathon teması: Yapay Zeka ile Sürdürülebilir Gelecek Tasarlamak
 > Ekip: Yiğit, Anıl, Arda, Muhammed
