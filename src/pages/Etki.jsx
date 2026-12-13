@@ -336,9 +336,7 @@ export default function Etki() {
       <header className="etki-header">
         <div>
           <h1>Etkim</h1>
-          <p className="lead">
-            Çöpe atmadan onardığın her eşya cebinde kalan para, önlenen atık ve karbon olarak birikir.
-          </p>
+          <p className="lead">Onardıkların burada birikir.</p>
         </div>
         {yardimKayitlari.length > 0 && (
           <Link to="/yardim" className="etki-yardim-rozet">
@@ -422,7 +420,7 @@ export default function Etki() {
 
       {ornekKatsayiVar && (
         <p className="etki-veri-notu">
-          Bazı etki katsayıları henüz örnek değerlerle hesaplanıyor; kaynaklı veriler girildikçe tutarlar otomatik güncellenir.
+          Bazı değerler henüz örnek.
         </p>
       )}
 
@@ -446,7 +444,6 @@ export default function Etki() {
               <IconWrench />
               <div>
                 <h2 id="tamir-ekle-baslik">Tamirini kaydet</h2>
-                <p>Tamamladığın bir onarımı ekleyip etki rakamlarını anında güncelleyebilirsin.</p>
               </div>
             </div>
 
@@ -499,7 +496,7 @@ export default function Etki() {
             {kayitlar.length === 0 ? (
               <div className="etki-bos">
                 <p>
-                  Henüz kayıtlı bir tamirin yok. İlk eşyanı fotoğrafla teşhis edip onararak etkinin arttığını burada görebilirsin.
+                  Henüz tamirin yok. İlk eşyanı onar, etkin burada görünsün.
                 </p>
                 <Link to="/teshis" className="btn btn-primary">
                   <IconCamera />
@@ -589,7 +586,6 @@ export default function Etki() {
         <section className="card etki-siralama-karti" aria-labelledby="siralama-baslik">
           <div className="etki-siralama-ust">
             <h2 id="siralama-baslik">Topluluk sıralaması</h2>
-            <p>Tamir ettikçe okulunun ve şehrinin sırası yükselir.</p>
           </div>
 
           <div className="etki-okul-secici">

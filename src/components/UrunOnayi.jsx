@@ -71,7 +71,6 @@ export default function UrunOnayi({ tahmin, elleMi, setElleMi, bekleniyor, hata,
           <strong>{ad}</strong>
           {genelAd && <span>{genelAd}</span>}
         </div>
-        <p className="soru-neden">Eşyanı doğru bilirsem arızayı, fiyatı ve tamir yolunu daha doğru bulurum.</p>
         <div className="urun-onay-dugmeler">
           <button type="button" className="btn btn-primary btn-lg" onClick={onayla}>
             <IconCheck />
@@ -89,7 +88,7 @@ export default function UrunOnayi({ tahmin, elleMi, setElleMi, bekleniyor, hata,
     <form className="card soru-kart urun-elle" onSubmit={gonder} aria-live="polite">
       <p className="soru-sayac">Eşyanı kendin yaz</p>
       <h2>Eşyan ne?</h2>
-      <p className="soru-neden">Yazdığın eşyaya göre teşhise devam ederim. Marka ve modeli bilmiyorsan boş bırak.</p>
+      <p className="soru-neden">Marka ve modeli bilmiyorsan boş bırak.</p>
 
       <label className="alan">
         <span className="alan-baslik">Ne tür bir eşya?</span>

@@ -83,7 +83,7 @@ export default function Layout() {
               <OnarLogo />
               <span>Onar</span>
             </Link>
-            <p>Bozulan eşyanı çöpe atma. Fotoğrafını çek, yapay zekayla teşhis et, adım adım onar.</p>
+            <p>Fotoğrafını çek, adım adım onar.</p>
           </div>
           <nav className="altbilgi-sutun" aria-label="Uygulama">
             <h2>Uygulama</h2>
@@ -104,11 +104,11 @@ export default function Layout() {
           </nav>
           <div className="altbilgi-sutun altbilgi-guvenlik">
             <h2><IconShield />Önce güvenlik</h2>
-            <p>Şişmiş batarya, yanık kokusu ya da kıvılcım varsa eşyayı kullanma, prizden çek ve uzmana danış.</p>
+            <p>Şişme, yanık kokusu ya da kıvılcımda eşyayı kullanma.</p>
           </div>
           <div className="altbilgi-alt">
-            <p>© 2026 Onar · Atma, onar. Yapay zeka ile sürdürülebilir bir gelecek için.</p>
-            <p>Tamir rehberleri CC BY-NC-SA lisanslı açık kaynaklardan Türkçeye uyarlanır.</p>
+            <p>© 2026 Onar</p>
+            <p>Rehberler CC BY-NC-SA lisanslı kaynaklardan uyarlanır.</p>
           </div>
         </div>
       </footer>

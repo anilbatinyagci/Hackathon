@@ -45,8 +45,7 @@ export default function ParcaAnimasyonu() {
         <p className="ana-ust-baslik">İçine bakalım</p>
         <h2 id="parca-baslik" className="ana-baslik">Her eşya parçalardan oluşur. Çoğu zaman bozulan tek bir parçadır.</h2>
         <p className="ana-parca-aciklama">
-          Bütün eşyayı atmak yerine o parçayı bulup onarmak çoğu zaman mümkün. Onar, fotoğraftan hangi parçanın sorunlu
-          olduğunu bulur ve ne yapacağını adım adım anlatır.
+          Onar, bozuk parçayı fotoğraftan bulur.
         </p>
       </div>
       <figure className="card ana-parca-kart" ref={kap}>

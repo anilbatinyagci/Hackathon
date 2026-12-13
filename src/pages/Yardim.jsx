@@ -563,9 +563,7 @@ export default function Yardim() {
       <header className="yardim-header">
         <div className="yardim-header-metin">
           <h1>Yardım al</h1>
-          <p className="lead">
-            Tek başına çözemediğin arızalar için yakınındaki tamirci gençlerle eşleş veya gerçek tamir buluşmalarına katıl.
-          </p>
+          <p className="lead">Yakındaki tamirciler ve tamir buluşmaları.</p>
         </div>
 
         <div className="yardim-konum-kutusu">
@@ -585,7 +583,7 @@ export default function Yardim() {
             </span>
           </button>
           <p className="yardim-konum-notu">
-            {konumMesaji || 'Mesafeler varsayılan olarak Kadıköy merkezine göre hesaplanır.'}
+            {konumMesaji || 'Mesafeler Kadıköy merkezine göre.'}
           </p>
         </div>
       </header>
@@ -626,7 +624,7 @@ export default function Yardim() {
           {teshis.ariza && <p className="yardim-teshis-ariza">{teshis.ariza}</p>}
           {teshis.zorluk === 'usta' && (
             <p className="yardim-usta-uyari">
-              Bu arıza uzmanlık gerektiriyor; cihazı kendin açmadan önce bir tamirciyle görüş.
+              Uzman işi: kendin açma, bir tamirciye göster.
             </p>
           )}
           <p className="yardim-teshis-bilgi">
@@ -647,7 +645,7 @@ export default function Yardim() {
         <aside className="card yardim-teshis-cagri" aria-label="Teşhis başlat">
           <div>
             <strong>Hangi arıza için yardım aradığını biliyor musun?</strong>
-            <p>Önce eşyanın fotoğrafını çek; yapay zeka arızayı netleştirip sana en uygun tamircileri öne çıkarsın.</p>
+            <p>Teşhis et, uygun tamirciler öne çıksın.</p>
           </div>
           <Link to="/teshis" className="btn btn-secondary yardim-teshis-cagri-btn">
             <IconCamera />
@@ -729,7 +727,7 @@ export default function Yardim() {
         >
           {ornekTamirciVar && (
             <p className="yardim-veri-notu">
-              Şu anda örnek tamirci profilleri gösteriliyor; veri dosyası güncellendiğinde gerçek kayıtlar otomatik yüklenir.
+              Örnek tamirci profilleri gösteriliyor.
             </p>
           )}
 
@@ -959,7 +957,7 @@ export default function Yardim() {
         >
           {ornekBulusmaVar && (
             <p className="yardim-veri-notu">
-              Şu anda varsayılan buluşma listesi gösteriliyor; veri dosyası güncellendiğinde yeni noktalar otomatik eklenir.
+              Varsayılan buluşma listesi gösteriliyor.
             </p>
           )}
 
@@ -993,7 +991,6 @@ export default function Yardim() {
           {filtreliBulusmalar.length === 0 ? (
             <div className="card yardim-bos">
               <h3>Bu türde buluşma noktası bulunamadı</h3>
-              <p>Tüm tamir kafeleri ve kampüs buluşmalarını görmek için filtreyi sıfırlayabilirsin.</p>
               <button
                 type="button"
                 className="btn btn-primary"
