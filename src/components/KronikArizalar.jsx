@@ -25,7 +25,7 @@ function GenelSorunlar({ genel }) {
           </li>
         ))}
       </ol>
-      <p className="kronik-not">Kaynak: üreticilerin destek sayfaları ve tamir topluluklarında sık anlatılan sorunlar. Genel bilgidir, teşhisin yerine geçmez.</p>
+      <p className="kronik-not">Genel bilgidir, teşhisin yerine geçmez.</p>
     </>
   )
 }

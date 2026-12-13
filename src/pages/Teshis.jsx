@@ -243,7 +243,6 @@ export default function Teshis() {
         {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
         <div>
           <h1><KelimeKelime>{onay === 'elle' ? 'Eşyanı yaz' : 'Eşyanı tanıdım'}</KelimeKelime></h1>
-          <p className="lead">Teşhise geçmeden önce doğru eşyaya baktığımdan emin olalım.</p>
         </div>
       </div>,
       <UrunOnayi
@@ -269,7 +268,7 @@ export default function Teshis() {
         {fotograf && <img src={fotograf.dataUrl} alt="Teşhis edilen eşya" />}
         <div>
           <h1><KelimeKelime>Birkaç kısa soru</KelimeKelime></h1>
-          <p className="lead">{esyaAdi(guncel)} · Cevabına göre teşhisi netleştiriyorum.</p>
+          <p className="lead">{esyaAdi(guncel)}</p>
         </div>
       </div>,
       <TeshisSorusu

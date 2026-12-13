@@ -62,7 +62,7 @@ export default function Rehber() {
     return (
       <Sayfa>
         <div className="card rehber-bos">
-          <p>Rehber, teşhis edilen eşyaya göre hazırlanır. Önce bozuk eşyanın fotoğrafını çek.</p>
+          <p>Önce eşyanın fotoğrafını çek.</p>
           <Link to="/teshis" className="btn btn-primary btn-lg">
             <IconCamera />
             Teşhise başla
@@ -215,7 +215,7 @@ function Sayfa({ esya, children }) {
 // iFixit lisansı (CC BY-NC-SA 3.0) kaynak gösterimini zorunlu kılar.
 function Kaynak({ kaynak }) {
   if (!kaynak) {
-    return <p className="rehber-kaynak">Bu adımları yapay zeka hazırladı; fotoğraf yok. Emin olmadığın adımda dur ve yardım iste.</p>
+    return <p className="rehber-kaynak">Adımları yapay zeka hazırladı. Emin değilsen dur, yardım iste.</p>
   }
   return (
     <p className="rehber-kaynak">

@@ -71,7 +71,7 @@ const OZELLIKLER = [
     to: '/teshis',
     rozet: `${KATEGORILER.length} eşya türü`,
     baslik: 'Fotoğrafla teşhis',
-    metin: 'Fotoğrafını çek, yapay zeka eşyayı ve arızayı bulsun, gerekirse kısa sorular sorsun.',
+    metin: 'Fotoğraftan arızayı bul.',
     dugme: 'Teşhise başla',
     ikonlar: ['telefon', 'tesisat', 'mobilya'],
     tema: 'yesil',
@@ -80,7 +80,7 @@ const OZELLIKLER = [
     to: '/yardim',
     rozet: `${tamirciler.length} gönüllü · ${bulusmalar.length} buluşma`,
     baslik: 'Yalnız onarma',
-    metin: 'Zor arızalarda yakınındaki gönüllülere, tamir buluşmalarına ya da doğru ustaya ulaş.',
+    metin: 'Zor arızada gönüllü ya da usta bul.',
     dugme: 'Yardım bul',
     ikonlar: ['beyaz-esya', 'bisiklet'],
     tema: 'sari',
@@ -89,7 +89,7 @@ const OZELLIKLER = [
     to: '/etki',
     rozet: 'TL · kg · CO₂',
     baslik: 'Etkini gör',
-    metin: 'Her tamir cebinde kalan parayı, çöpe gitmeyen eşyayı ve önlenen karbonu biriktirir.',
+    metin: 'Kazandığın para, atık ve karbon.',
     dugme: 'Etki panelim',
     ikonlar: ['giyim', 'bilgisayar'],
     tema: 'koyu',
@@ -111,10 +111,10 @@ const ARIZALAR = [
 ]
 
 const ADIMLAR = [
-  { icon: IconCamera, baslik: 'Fotoğrafını çek', metin: 'Bozuk eşyanın fotoğrafını çek, istersen sorunu bir cümleyle anlat.' },
-  { icon: IconQuestion, baslik: 'Birkaç soruya cevap ver', metin: 'Yapay zeka bir tamirci gibi kısa sorular sorar, arızayı netleştirir.' },
-  { icon: IconWrench, baslik: 'Kendin onar', metin: 'Kolay arızalarda fotoğraflı, sade Türkçe adım adım rehber alırsın.' },
-  { icon: IconPeople, baslik: 'Ya da yardım al', metin: 'Zor arızalarda seni yakınındaki gönüllülere ya da doğru ustaya götürürüz.' },
+  { icon: IconCamera, baslik: 'Fotoğrafını çek' },
+  { icon: IconQuestion, baslik: 'Birkaç soruya cevap ver' },
+  { icon: IconWrench, baslik: 'Kendin onar' },
+  { icon: IconPeople, baslik: 'Ya da yardım al' },
 ]
 
 export default function Home() {
@@ -133,8 +133,7 @@ export default function Home() {
               <span aria-hidden="true" style={{ '--i': 1 }}>onar.</span>
             </h1>
             <p className="lead">
-              Damlatan musluk, kapağı sarkan dolap, şarj olmayan telefon… Evde ne bozulursa fotoğrafını çek;
-              arızayı birlikte bulalım, adım adım onaralım ya da seni doğru ustaya götürelim.
+              Fotoğrafını çek; arızayı bulalım, birlikte onaralım.
             </p>
             <AramaKutusu oneriler={ONERILER} />
             <div className="ana-eylemler">
@@ -236,12 +235,11 @@ export default function Home() {
         <p className="ana-ust-baslik">Nasıl çalışır?</p>
         <h2 className="ana-baslik">Fotoğraftan tamire dört adım</h2>
         <ol className="ana-adimlar">
-          {ADIMLAR.map(({ icon: Icon, baslik, metin }, i) => (
+          {ADIMLAR.map(({ icon: Icon, baslik }, i) => (
             <li key={baslik} className="ana-adim gorun">
               <span className="ana-adim-ikon"><Icon /></span>
               <span className="ana-adim-no">{i + 1}</span>
               <h3>{baslik}</h3>
-              <p>{metin}</p>
             </li>
           ))}
         </ol>
@@ -256,7 +254,6 @@ export default function Home() {
             <article className="ana-yol gorun">
               <span className="ana-yol-ikon"><IconWrench /></span>
               <h3>Kendin onar</h3>
-              <p>Fotoğraflı adımlar, gereken aletler ve güvenlik uyarıları. Bir adımda takılırsan “Takıldım” de, yapay zeka o adıma özel cevap versin.</p>
               <ul>
                 <li><IconCheck />Sade Türkçe, adım adım</li>
                 <li><IconCheck />Fotoğraf çekip “doğru mu?” diye sor</li>
@@ -265,7 +262,6 @@ export default function Home() {
             <article className="ana-yol gorun">
               <span className="ana-yol-ikon ana-yol-ikon-sari"><IconPeople /></span>
               <h3>Yardım al</h3>
-              <p>Usta işi arızalarda seni yakınındaki gönüllülere, tamir buluşmalarına ya da haritada doğru ustaya (tesisatçı, elektrikçi, servis) götürürüz.</p>
               <ul>
                 <li><IconCheck />Tek dokunuşla en yakın usta</li>
                 <li><IconCheck />Tamir kafeler ve kampüs buluşmaları</li>
@@ -282,14 +278,13 @@ export default function Home() {
           <div>
             <h3>Önce güvenlik</h3>
             <p>
-              Şişmiş batarya, 220 volt, kırık ekran gibi riskli işlerde “kendin yap” demeyiz; seni doğrudan uzmana
-              yönlendiririz.
+              Batarya, 220 V gibi riskli işte “kendin yap” demeyiz.
             </p>
           </div>
         </article>
         <article className="card ana-veri gorun">
           <p className="ana-veri-sayi">62 milyon ton</p>
-          <p>2022’de dünyada oluşan elektronik atık. Çoğu kayıt dışı kalıyor.</p>
+          <p>2022’de dünyada oluşan elektronik atık.</p>
           <div
             className="ana-veri-cubuk"
             role="img"
@@ -316,7 +311,7 @@ export default function Home() {
         <div className="ana-cagri gorun">
           <div>
             <h2>Çekmecendeki bozuk eşya ne olacak?</h2>
-            <p>Bir fotoğraf yeter. Onarılabiliyorsa birlikte onaralım; her tamir etki panelinde birikir.</p>
+            <p>Bir fotoğraf yeter.</p>
           </div>
           <div className="ana-cagri-dugmeler">
             <Link to="/teshis" className="btn btn-lg ana-cagri-btn">
