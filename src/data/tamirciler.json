@@ -108,5 +108,71 @@
     "puan": 4.2,
     "tamirSayisi": 4,
     "hakkinda": "Kulaklık şarj kutusu ve kontak temizliği, scooter far ve zil bağlantısı. Pazar 14.00–18.00 arası müsaitim."
+  },
+  {
+    "id": "t11",
+    "ad": "Oğuz T.",
+    "sehir": "İstanbul",
+    "semt": "Maltepe",
+    "konum": { "lat": 40.9357, "lng": 29.1306 },
+    "beceriler": ["tesisat", "beyaz-esya"],
+    "puan": 4.8,
+    "tamirSayisi": 31,
+    "hakkinda": "Damlatan musluk kartuşu, sifon tıkanıklığı ve çamaşır makinesi filtresi temizliği yaparım. Gaz ve duvar içi boru işlerine girmem, ustaya yönlendiririm. Hafta sonu müsaitim."
+  },
+  {
+    "id": "t12",
+    "ad": "Elif Ç.",
+    "sehir": "Ankara",
+    "semt": "Çankaya",
+    "konum": { "lat": 39.9208, "lng": 32.8541 },
+    "beceriler": ["mobilya", "diger"],
+    "puan": 4.7,
+    "tamirSayisi": 18,
+    "hakkinda": "Sarkan dolap kapağı menteşesi, sallanan sandalye ve kırık çekmece rayı onarırım. Alet çantam yanımda gelir."
+  },
+  {
+    "id": "t13",
+    "ad": "Barış K.",
+    "sehir": "İzmir",
+    "semt": "Bornova",
+    "konum": { "lat": 38.4622, "lng": 27.2166 },
+    "beceriler": ["bilgisayar", "ev-aleti"],
+    "puan": 4.9,
+    "tamirSayisi": 27,
+    "hakkinda": "Dizüstü temizliği, termal macun, klavye tuşu ve elektrikli süpürge, su ısıtıcı gibi küçük ev aletlerinde fişi çekili arıza tespiti yaparım."
+  },
+  {
+    "id": "t14",
+    "ad": "Nazlı A.",
+    "sehir": "İstanbul",
+    "semt": "Beşiktaş",
+    "konum": { "lat": 41.0422, "lng": 29.0083 },
+    "beceriler": ["giyim", "diger"],
+    "puan": 5.0,
+    "tamirSayisi": 42,
+    "hakkinda": "Fermuar değişimi, söküklerin dikilmesi, paça ve ayakkabı tabanı yapıştırma. Dikiş makinemle buluşmalara gelirim."
+  },
+  {
+    "id": "t15",
+    "ad": "Serkan U.",
+    "sehir": "Bursa",
+    "semt": "Nilüfer",
+    "konum": { "lat": 40.2133, "lng": 28.9874 },
+    "beceriler": ["elektrik", "ev-aleti", "tesisat"],
+    "puan": 4.6,
+    "tamirSayisi": 22,
+    "hakkinda": "Elektrik teknikeri öğrencisiyim. Sigorta kapalıyken priz kapağı, ampul duyu ve lamba bağlantısı yaparım. Kıvılcım ya da yanık kokusu olan işlerde ruhsatlı elektrikçiye yönlendiririm."
+  },
+  {
+    "id": "t16",
+    "ad": "Gizem Y.",
+    "sehir": "Ankara",
+    "semt": "Yenimahalle",
+    "konum": { "lat": 39.9697, "lng": 32.8106 },
+    "beceriler": ["beyaz-esya", "mobilya", "bilgisayar"],
+    "puan": 4.8,
+    "tamirSayisi": 19,
+    "hakkinda": "Buzdolabı conta temizliği, bulaşık makinesi filtresi, raf montajı ve monitör ayağı onarımı yaparım. Akşamları ve pazar günleri müsaitim."
   }
 ]

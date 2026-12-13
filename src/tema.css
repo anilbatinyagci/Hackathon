@@ -20,7 +20,7 @@
   transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.tema-dugme:hover { transform: translateY(-2px) rotate(-12deg); border-color: var(--c-primary); color: var(--c-primary); }
+.tema-dugme:hover { transform: translateY(-2px) rotate(-12deg); border-color: var(--c-primary); color: var(--c-primary-yazi, var(--c-primary)); }
 .tema-dugme:active { transform: scale(0.94); }
 .tema-dugme svg { width: 20px; height: 20px; }
 
@@ -43,7 +43,8 @@
 :root[data-tema='koyu'] {
   color-scheme: dark;
 
-  --c-primary: #1d9468;         /* beyaz yazı bu zeminde okunur */
+  --c-primary: #17805a;         /* düğme zemini: beyaz yazıyla kontrast 4,9 */
+  --c-primary-yazi: #3fbf8c;    /* koyu zeminde yeşil yazı: kontrast 7 */
   --c-primary-dark: #74dbb1;     /* koyu temada yazı vurgusu olarak açık nane */
   --c-primary-soft: #153529;
   --c-accent: #f5b335;
@@ -69,7 +70,7 @@
 [data-tema='koyu'] .bottomnav { background: rgb(20 33 27 / 94%); }
 
 /* Koyu temada --c-primary-dark açık nane (yazı rengi); düğme zemini olarak koyu yeşil kullanılır */
-[data-tema='koyu'] .btn-primary:hover:not(:disabled) { background: #1b8a61; }
+[data-tema='koyu'] .btn-primary:hover:not(:disabled) { background: #136b4b; }
 
 /* Yeşil zeminli seçili öğelerde yazı rengi olarak "yüzey" rengi kullanılmış;
    koyu temada yüzey koyu olduğu için bu yazılar beyaz yapılır */

@@ -34,6 +34,8 @@ const UYGUN_ZAMAN_SECENEKLERI = [
 ]
 
 const BULUSMA_TERCIHI_SECENEKLERI = [
+  'Yakınımda buluşalım',
+  'Evime gelsin',
   'Kampüste buluşalım',
   'Tamir kafede buluşalım',
   'Görüntülü ön görüşme',

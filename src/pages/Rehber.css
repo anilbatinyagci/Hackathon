@@ -78,7 +78,7 @@
   margin: 0;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
 }
 
 .rehber-adim-no span { color: var(--c-text-muted); font-weight: 400; }
@@ -250,7 +250,7 @@
   height: 64px;
   border-radius: var(--r-full);
   background: var(--c-primary-soft);
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
 }
 
 /* Rehber tek, ortalanmış sütun */

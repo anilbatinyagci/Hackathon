@@ -3,7 +3,7 @@ import KelimeKelime from '../components/KelimeKelime.jsx'
 import { Link } from 'react-router-dom'
 import { sonTeshisiGetir, sonTeshisiKaydet, esyaAdi } from '../lib/teshis.js'
 import { rehberIste, kayitliRehber, kayitliAdim, adimKaydet } from '../lib/rehber.js'
-import { tamirKaydet } from '../lib/tamirKayitlari.js'
+import { tamirKaydet, teshisTasarrufu } from '../lib/tamirKayitlari.js'
 import { ApiHatasi } from '../lib/api.js'
 import { IconCamera, IconPeople, IconWrench, IconLeaf } from '../components/Icons.jsx'
 import TakildimPaneli from '../components/TakildimPaneli.jsx'
@@ -54,7 +54,7 @@ export default function Rehber() {
   }
 
   function onardim() {
-    tamirKaydet({ kategori: teshis.kategori, esya: esyaAdi(teshis), sonuc: 'onarildi' })
+    tamirKaydet({ kategori: teshis.kategori, esya: esyaAdi(teshis), sonuc: 'onarildi', tasarrufTL: teshisTasarrufu(teshis) ?? undefined })
     adimaGit('bitti')
   }
 
@@ -116,8 +116,8 @@ export default function Rehber() {
           <h2>Tebrikler, onardın!</h2>
           <p>
             {esyaAdi(teshis)} çöpe gitmedi.
-            {teshis.yeniFiyatiTL > 0 && (
-              <> Yenisini almadığın için cebinde yaklaşık <strong>{(teshis.yeniFiyatiTL - teshis.tahminiTamirMaliyetiTL).toLocaleString('tr-TR')} TL</strong> kaldı.</>
+            {teshisTasarrufu(teshis) && (
+              <> Yenisini almadığın için cebinde yaklaşık <strong>{teshisTasarrufu(teshis).toLocaleString('tr-TR')} TL</strong> kaldı.</>
             )}
           </p>
           <Link to="/etki" className="btn btn-primary btn-lg">

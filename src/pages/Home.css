@@ -14,7 +14,7 @@
 
 .ana-ust-baslik {
   margin: 0 0 var(--s-2);
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -175,7 +175,7 @@
   color: var(--c-text-muted);
 }
 
-.ornek-eminlik strong { color: var(--c-primary); }
+.ornek-eminlik strong { color: var(--c-primary-yazi, var(--c-primary)); }
 
 .ornek-cubuk {
   height: 8px;
@@ -250,7 +250,7 @@
   height: 34px;
   border-radius: 10px;
   background: var(--c-primary-soft);
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
 }
 
 .ornek-rozet .ornek-rozet-ikon-sari { background: var(--c-accent-soft); color: var(--c-accent); }
@@ -298,7 +298,7 @@
   justify-content: center;
   gap: var(--s-4);
   height: 150px;
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
   background: var(--c-primary-soft);
 }
 
@@ -338,7 +338,7 @@
   align-items: center;
   gap: 6px;
   margin-top: var(--s-3);
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
   font-weight: 750;
 }
 
@@ -413,7 +413,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
   font-size: 0.82rem;
   font-weight: 750;
   opacity: 0;
@@ -511,7 +511,7 @@
   height: 52px;
   border-radius: var(--r-md);
   background: var(--c-primary-soft);
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
 }
 
 .ana-adim-no {
@@ -651,7 +651,7 @@
 
 .ana-veri-dagilim dt { color: var(--c-text-muted); font-size: 0.82rem; }
 .ana-veri-dagilim dd { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; }
-.ana-veri-dagilim div:first-child dd { color: var(--c-primary); }
+.ana-veri-dagilim div:first-child dd { color: var(--c-primary-yazi, var(--c-primary)); }
 .ana-veri-dagilim div:last-child { text-align: right; }
 
 .ana-veri-kaynak { margin: 0; color: var(--c-text-muted); font-size: 0.8rem; }
@@ -743,7 +743,7 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
   font-variant-numeric: tabular-nums;
 }
 

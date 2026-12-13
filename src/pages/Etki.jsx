@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import etkiKatsayilariVerisi from '../data/etki-katsayilari.json'
 import okulSiralamasiVerisi from '../data/okul-siralamasi.json'
-import { tamirKaydet, tamirKayitlariniGetir } from '../lib/tamirKayitlari.js'
+import { kayitTasarrufu, tamirKaydet, tamirKayitlariniGetir } from '../lib/tamirKayitlari.js'
 import { sonTeshisiGetir, sonTeshisiKaydet, esyaAdi as teshisEsyaAdi } from '../lib/teshis.js'
 import { KATEGORI_ADLARI, kategoriAdi } from '../lib/kategoriler.js'
 import { IconArrow, IconCamera, IconLeaf, IconPeople, IconWrench } from '../components/Icons.jsx'
@@ -156,7 +156,7 @@ export default function Etki() {
     const fark = Date.now() - Date.parse(son.tarih)
     if (fark >= 0 && fark <= YENI_ONARIM_SURESI_MS) {
       const katsayi = katsayiHaritasi[son.kategori] ?? katsayiHaritasi.diger
-      const ekTL = tlBicimle(Number(katsayi?.yeniFiyatiTL) || 0)
+      const ekTL = tlBicimle(kayitTasarrufu(son, katsayi))
       const ekAtik = kgBicimle(Number(katsayi?.ortalamaAgirlikKg) || 0)
       const ekKarbon = kgBicimle(Number(katsayi?.uretimKarbonuKg) || 0, 1)
       setBildirim((onceki) =>
@@ -182,7 +182,7 @@ export default function Etki() {
         if (!katsayi) return acc
         return {
           kurtarilanEsya: acc.kurtarilanEsya + 1,
-          tasarrufTL: acc.tasarrufTL + (Number(katsayi.yeniFiyatiTL) || 0),
+          tasarrufTL: acc.tasarrufTL + kayitTasarrufu(kayit, katsayi),
           atikKg: acc.atikKg + (Number(katsayi.ortalamaAgirlikKg) || 0),
           karbonKg: acc.karbonKg + (Number(katsayi.uretimKarbonuKg) || 0),
         }
@@ -193,19 +193,18 @@ export default function Etki() {
 
   const kategoriDagilimi = useMemo(() => {
     const sayac = {}
+    const tasarruf = {}
     onarilanKayitlar.forEach((k) => {
       const kat = k.kategori || 'diger'
       sayac[kat] = (sayac[kat] || 0) + 1
+      tasarruf[kat] = (tasarruf[kat] || 0) + kayitTasarrufu(k, katsayiHaritasi[kat] ?? katsayiHaritasi.diger)
     })
-    const liste = Object.entries(sayac).map(([kategori, adet]) => {
-      const katsayi = katsayiHaritasi[kategori] ?? katsayiHaritasi.diger
-      return {
-        kategori,
-        ad: kategoriAdi(kategori),
-        adet,
-        tasarrufTL: adet * (Number(katsayi?.yeniFiyatiTL) || 0),
-      }
-    })
+    const liste = Object.entries(sayac).map(([kategori, adet]) => ({
+      kategori,
+      ad: kategoriAdi(kategori),
+      adet,
+      tasarrufTL: tasarruf[kategori],
+    }))
     liste.sort((a, b) => b.adet - a.adet || b.tasarrufTL - a.tasarrufTL)
     return liste
   }, [onarilanKayitlar, katsayiHaritasi])
@@ -550,7 +549,7 @@ export default function Etki() {
                           </span>
                           {onarildiMi && katsayi && (
                             <span className="etki-gecmis-katki">
-                              +{tlBicimle(Number(katsayi.yeniFiyatiTL) || 0)}
+                              +{tlBicimle(kayitTasarrufu(kayit, katsayi))}
                             </span>
                           )}
                           {!onarildiMi && !yardimTamamlandi && (

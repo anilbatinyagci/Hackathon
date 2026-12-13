@@ -220,6 +220,7 @@ Bir kaydın şekli:
 | Alan | Açıklama |
 |---|---|
 | `sonuc` | `onarildi` (kendi onardı), `yardim-istendi` (yardım talebi gönderdi) |
+| `tasarrufTL` | İsteğe bağlı. Teşhisteki yenisinin fiyatı eksi tamir maliyeti. Varsa etki paneli tasarrufu bundan alır, yoksa kategorinin yeni fiyatından. Böylece rehber sonundaki "cebinde kaldı" tutarı ile etki paneli aynı olur. |
 
 Etki paneli; kurtarılan eşya sayısını, tasarrufu, önlenen atığı ve karbonu, `sonuc` değeri `onarildi` olan kayıtları **etki katsayılarıyla** çarparak hesaplar.
 

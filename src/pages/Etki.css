@@ -249,7 +249,7 @@
 }
 
 .etki-bolum-baslik svg {
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
   flex-shrink: 0;
   margin-top: var(--s-1);
 }
@@ -646,7 +646,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--c-primary);
+  color: var(--c-primary-yazi, var(--c-primary));
 }
 
 .etki-kpi-vurgu { border: 2px solid var(--c-primary); }

@@ -98,7 +98,7 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
 
 p { margin: 0 0 var(--s-3); }
 
-a { color: var(--c-primary); }
+a { color: var(--c-primary-yazi, var(--c-primary)); }
 
 img,
 svg { display: block; }
@@ -246,7 +246,7 @@ svg { display: block; }
   text-transform: uppercase;
 }
 
-.altbilgi-sutun h2 svg { width: 16px; height: 16px; color: var(--c-primary); }
+.altbilgi-sutun h2 svg { width: 16px; height: 16px; color: var(--c-primary-yazi, var(--c-primary)); }
 
 .altbilgi-sutun ul {
   display: grid;
@@ -262,7 +262,7 @@ svg { display: block; }
   transition: color 0.15s;
 }
 
-.altbilgi-sutun a:hover { color: var(--c-primary); }
+.altbilgi-sutun a:hover { color: var(--c-primary-yazi, var(--c-primary)); }
 .altbilgi-guvenlik p { max-width: 30ch; }
 
 .altbilgi-alt {
