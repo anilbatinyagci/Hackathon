@@ -88,3 +88,99 @@
 
 /* Örnek telefondaki fotoğraf alanı: açık nane yerine koyu yeşil */
 [data-tema='koyu'] .ornek-foto { background: linear-gradient(135deg, var(--c-ink-soft), #0f6b4b); }
+
+/* Uygulamayı indir düğmesi ve yükleme penceresi (src/components/UygulamaIndir.jsx) */
+.indir-dugme {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  border: 1px solid var(--c-primary);
+  border-radius: var(--r-full);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font: inherit;
+  font-weight: 750;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+.indir-dugme svg { width: 18px; height: 18px; }
+.indir-dugme:hover { transform: translateY(-2px); background: var(--c-primary); color: #fff; }
+.indir-dugme:active { transform: scale(0.96); }
+.indir-uzun { display: none; }
+@media (min-width: 1440px) {
+  .indir-uzun { display: inline; }
+  .indir-kisa { display: none; }
+}
+.topbar .topbar-cta, .topnav a { white-space: nowrap; }
+.indir-nokta {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  border: 2px solid var(--c-surface);
+  animation: indir-nabiz 2s ease-out infinite;
+}
+@keyframes indir-nabiz {
+  0% { box-shadow: 0 0 0 0 rgb(242 165 22 / 60%); }
+  70%, 100% { box-shadow: 0 0 0 8px rgb(242 165 22 / 0%); }
+}
+:root[data-tema='koyu'] .indir-dugme { color: var(--c-primary-yazi, #3fbf8c); background: rgb(63 191 140 / 12%); border-color: rgb(63 191 140 / 55%); }
+:root[data-tema='koyu'] .indir-dugme:hover { background: var(--c-primary); color: #fff; }
+
+.indir-arka {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: end center;
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+  background: rgb(8 20 14 / 55%);
+  backdrop-filter: blur(4px);
+  animation: indir-sol 0.2s ease-out;
+}
+@media (min-width: 560px) { .indir-arka { place-items: center; } }
+.indir-pencere {
+  width: min(420px, 100%);
+  padding: var(--s-5, 24px);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  animation: indir-gel 0.3s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+.indir-ust { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.indir-logo { width: 52px; height: 52px; flex: none; }
+.indir-ust h2 { margin: 0; font-size: 1.25rem; }
+.indir-ust p { margin: 2px 0 0; color: var(--c-text-muted); font-size: 0.95rem; }
+.indir-adimlar { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
+.indir-adimlar li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.45; }
+.indir-adimlar svg { vertical-align: -4px; color: var(--c-primary-yazi, var(--c-primary)); }
+.indir-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+:root[data-tema='koyu'] .indir-no { background: rgb(63 191 140 / 15%); color: var(--c-primary-yazi, #3fbf8c); }
+.indir-tamam { width: 100%; }
+@keyframes indir-sol { from { opacity: 0; } }
+@keyframes indir-gel { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .indir-nokta, .indir-arka, .indir-pencere { animation: none; }
+}
