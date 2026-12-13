@@ -17,6 +17,10 @@ async function isle(yanit) {
     // Sunucu JSON dışı bir şey döndürdü
   }
   if (!yanit.ok) {
+    // Netlify'ın istek sınırı JSON döndürmez: Türkçe mesajı burada veriyoruz
+    if (yanit.status === 429 && !veri?.hata) {
+      throw new ApiHatasi('Çok kısa sürede çok fazla istek geldi. Bir dakika bekleyip tekrar dene.', 'sinir')
+    }
     throw new ApiHatasi(veri?.hata ?? `Sunucuya ulaşılamadı (${yanit.status}). Tekrar dene.`, veri?.kod)
   }
   return veri
