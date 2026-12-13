@@ -82,7 +82,8 @@ export default function TeshisSonucu({ sonuc, yenidenBasla }) {
         </section>
       )}
 
-      {sonuc.malzemeler.length > 0 && (
+      {/* Usta işinde alet listesi gösterilmez: kendin açmaya özendirmesin */}
+      {sonuc.zorluk !== 'usta' && sonuc.malzemeler.length > 0 && (
         <section className="sonuc-bolum">
           <h3>Gerekenler</h3>
           <ul className="etiketler">

@@ -13,7 +13,7 @@
   font-weight: 650;
 }
 
-.kronik-ust svg { flex: none; width: 16px; height: 16px; color: var(--c-primary); }
+.kronik-ust svg { flex: none; width: 16px; height: 16px; color: var(--c-primary-yazi, var(--c-primary)); }
 
 .kronik-liste { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 
@@ -66,7 +66,7 @@
 .kronik-uyusan svg { flex: none; width: 16px; height: 16px; }
 
 .kronik details { font-size: 0.82rem; }
-.kronik summary { cursor: pointer; color: var(--c-primary); font-weight: 650; }
+.kronik summary { cursor: pointer; color: var(--c-primary-yazi, var(--c-primary)); font-weight: 650; }
 .kronik details ul { margin: var(--s-1) 0 0; padding-left: var(--s-4); }
 .kronik details a { color: var(--c-text-muted); overflow-wrap: anywhere; }
 
