@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { IconHome, IconCamera, IconPeople, IconLeaf, IconShield, IconSun, IconMoon, OnarLogo } from './Icons.jsx'
 import AramaKutusu from './AramaKutusu.jsx'
+import UygulamaIndir from './UygulamaIndir.jsx'
 import Acilis from './Acilis.jsx'
 import { useHareketler } from '../lib/hareketler.js'
 import { useTema } from '../lib/tema.js'
@@ -57,6 +58,7 @@ export default function Layout() {
               Teşhis et
             </Link>
           )}
+          <UygulamaIndir />
           <button
             type="button"
             className="tema-dugme"
