@@ -47,6 +47,7 @@
   /* Ölçüler */
   --max-w: 1120px;
   --bottomnav-h: 68px;
+  --rozet-pay: 0px; /* Netlify rozeti varken alttaki öğeler bu kadar yukarı çıkar */
 }
 
 *,
@@ -182,7 +183,7 @@ svg { display: block; }
 /* Alt menü (telefon) */
 .bottomnav {
   position: fixed;
-  inset: auto var(--s-3) calc(var(--s-3) + env(safe-area-inset-bottom)) var(--s-3);
+  inset: auto var(--s-3) calc(var(--s-3) + var(--rozet-pay) + env(safe-area-inset-bottom)) var(--s-3);
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -215,7 +216,7 @@ svg { display: block; }
 /* Alt bilgi */
 .altbilgi {
   border-top: 1px solid var(--c-border);
-  padding: var(--s-7) var(--s-4) calc(var(--bottomnav-h) + var(--s-7) + env(safe-area-inset-bottom));
+  padding: var(--s-7) var(--s-4) calc(var(--bottomnav-h) + var(--s-7) + var(--rozet-pay) + env(safe-area-inset-bottom));
   color: var(--c-text-muted);
   font-size: 0.92rem;
 }
@@ -390,7 +391,7 @@ svg { display: block; }
   .bottomnav { display: none; }
   .content { padding-bottom: var(--s-8); padding-top: var(--s-6); }
   .content.genis { padding-top: 0; }
-  .altbilgi { padding-bottom: var(--s-6); }
+  .altbilgi { padding-bottom: calc(var(--s-6) + var(--rozet-pay)); }
 }
 
 /* ---------- Ortak bileşenler ---------- */
@@ -787,3 +788,8 @@ body { overflow-x: clip; }
 .altbilgi-sutun a { color: rgb(255 255 255 / 70%); }
 .altbilgi-sutun a:hover { color: var(--c-accent); }
 .altbilgi-alt { border-top-color: rgb(255 255 255 / 12%); }
+
+/* Netlify ücretsiz planda sağ alta "Powered by Netlify" rozeti ekler (gizlenemez).
+   Rozet sayfadaysa alt menü, alt bilgi ve alttan açılan pencereler onun üstünde kalır;
+   rozet yoksa (yerel ortam, ücretli plan) hiçbir şey değişmez. */
+:root:has(script[data-nf-variant='public']) { --rozet-pay: 56px; }
